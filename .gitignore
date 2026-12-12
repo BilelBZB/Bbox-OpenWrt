@@ -1,0 +1,5 @@
+cache/
+build/
+persistent/
+artifacts/
+__pycache__/
