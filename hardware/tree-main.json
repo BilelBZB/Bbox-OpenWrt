@@ -1,0 +1,11 @@
+﻿{
+    "url":  "https://api.github.com/repos/openwrt/openwrt/git/trees/main?recursive=1",
+    "ref":  "main",
+    "sha":  "2e42fc0fd297ffd7290d438edd038efcb2a629d6",
+    "truncated":  false,
+    "count":  13531,
+    "regex":  "5696|ederson|bbox|sagemcom",
+    "paths":  [
+
+              ]
+}

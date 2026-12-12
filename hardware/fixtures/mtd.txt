@@ -1,0 +1,2 @@
+dev:    size   erasesize  name
+mtd0: 00040000 00010000 "synthetic-private-value"

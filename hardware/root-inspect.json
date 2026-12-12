@@ -1,0 +1,5568 @@
+{
+  "size": 4828527,
+  "sha256": "55e52bb34de582a1ebe56bd50f94ff54ac7c77f5bca9cae807656d1930456da4",
+  "header": {
+    "format": "gzip"
+  },
+  "hardware_tested": false,
+  "flash_allowed": false,
+  "files": {
+    "bin/board_detect": {
+      "size": 490,
+      "sha256": "323b4b4b811de3448fda4ce6f20c05177dbf08030f56d697507e4e5b2c1d3f5e",
+      "header": {
+        "format": null
+      }
+    },
+    "bin/busybox": {
+      "size": 405522,
+      "sha256": "07076620df2e68e53bb187c0c85cf36214d65370cd4a62aab07b6f60cf3d4cf9",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "bin/config_generate": {
+      "size": 12190,
+      "sha256": "01166088aee15fc77c31249be3fd1e79a851c5541dc54652b1d4a70a28ec0174",
+      "header": {
+        "format": null
+      }
+    },
+    "bin/ipcalc.sh": {
+      "size": 3034,
+      "sha256": "5e9ba8f0741e69a4c12ee8d889b95624404ec95a5ddba3cd208330aa584ded63",
+      "header": {
+        "format": null
+      }
+    },
+    "bin/ubus": {
+      "size": 20493,
+      "sha256": "5bb2b170066b8451354bcc08717e06e790242ff3afbe24c0625a2d3ab70c35b1",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "bin/uclient-fetch": {
+      "size": 24619,
+      "sha256": "5a4a98993d66b5dbcea7ec8a06cee94002c208f3b44e4b12792e75a5bdbe5aec",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "etc/apk/arch": {
+      "size": 7,
+      "sha256": "aaf631698ae5160ceb04a97681a14887fdcab47cd6e0f163c87485b3b1340b62",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/apk/keys/openwrt-25.12.pem": {
+      "size": 178,
+      "sha256": "27d61d827d64ccf2f46dce5f52aec6279404d4a00686dafb22f52f3b4ee675f8",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/apk/repositories.d/customfeeds.list": {
+      "size": 91,
+      "sha256": "95e2e8deea49c3f2b70863e8bf80f2478c27e3a3528bb31dae9be041442718d5",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/apk/repositories.d/distfeeds.list": {
+      "size": 708,
+      "sha256": "19214bfeacf6eec7d2780f79a62fcd281c8f727f32eca7455f6309365f890ae9",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/apk/world": {
+      "size": 1784,
+      "sha256": "5e14c2b71a4f55c907499e02ec4b3e5807675ef20cbbf8f51de7b1da3f1cab2a",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/banner": {
+      "size": 411,
+      "sha256": "7ec63b7aaccf8bb247c1cf88b59370b1fbafdf4c67930e7cd113bf6ae9d24b9e",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/banner.failsafe": {
+      "size": 461,
+      "sha256": "fa1429cb2a86469f4ddf70f61e355b55788d33975992c6374f4c5ca7c03780f9",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/board.d/01_leds": {
+      "size": 1387,
+      "sha256": "137c2a5603f2f022806259f67e37cca93ea23f90318b8d756d5dff0c8a9e66c4",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/board.d/02_network": {
+      "size": 7252,
+      "sha256": "f0ee358c5a175675a564a341d225d8743020c13ee1d4f516843973a6229bd489",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/board.d/99-default_network": {
+      "size": 256,
+      "sha256": "86b966006324cffab7c9b948d77f42ab1ae8d85e0ba01bd9d7e6337fe7cc2668",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/capabilities/ntpd.json": {
+      "size": 317,
+      "sha256": "cd6968db25fe543ad48120335a498694fb17a935e01af450336c30ef4f4a171e",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/config/dhcp": {
+      "size": 1183,
+      "sha256": "a3ab720d8cd674dced9d6c22963a900e700480d9e666285c52c0cf0a418ba5bb",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/config/dropbear": {
+      "size": 286,
+      "sha256": "b80472937a530c79953f9f84168ed58aa8a7af2aa083ebba71f68488bf9f87a3",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/config/firewall": {
+      "size": 4064,
+      "sha256": "7ec1d9cd5cf448cf26e1360b9fb23f59f60c40cd40a65da6a7d8a162b61af2c5",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/config/luci": {
+      "size": 687,
+      "sha256": "60078f7c02ed91d23092c9b75cb9ea5c8ee39f7727def813c8201f8e48a296f4",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/config/rpcd": {
+      "size": 167,
+      "sha256": "1a40da0ebe45b1afd131dfc4650592913e38445e7fe42f96d3b95ad5151ac0e6",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/config/uhttpd": {
+      "size": 4546,
+      "sha256": "4bb87a8ccfa98d9c7be831b4bb4f2895c4f188802a185bc5126d78ebdc3c7532",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/device_info": {
+      "size": 123,
+      "sha256": "8789b2754e55ac134cb3abc74bc1b416184f832e3f5f785cd7b58f0fdd0a0e20",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/diag.sh": {
+      "size": 1301,
+      "sha256": "dc1a8a703aa253ff9b9dc8c9451432770dd9bca9dc5d5c8559af70175aaaf180",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/dnsmasq.conf": {
+      "size": 1368,
+      "sha256": "1e6ab19c1ae5e70d609ac7b6246541d52042e4dee1892f825266507ef52d7dfd",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/e2fsck.conf": {
+      "size": 38,
+      "sha256": "dece11e2b15f487d7d2bf9f96abe2eaaf9cd33f02d7b9725b9116023d7786cac",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/ethers": {
+      "size": 130,
+      "sha256": "56bda09b0aa3d1e88107bfa8a1c6e4449d5c1f47245dc1c4037ff9b5db163b7c",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/fstab": {
+      "size": 61,
+      "sha256": "bdf59c1cd092f180f21815b7ac2aed1c5709a492f1396511631192ff610e5f00",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/group": {
+      "size": 204,
+      "sha256": "3579c52e49da447d0e77dfe33c23525d74337165f564ec639502b91966223c56",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/hosts": {
+      "size": 110,
+      "sha256": "c1a978d90673437b35fa9494e0a54294062c152bb653d490b718052ab88447fd",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/hotplug-preinit.json": {
+      "size": 305,
+      "sha256": "bd5c49e3ea934a4caf4c2db7bf9827f8778caa8f6b83a7154c872afc181f778a",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/hotplug.d/iface/00-netstate": {
+      "size": 155,
+      "sha256": "5bfefe4e0f70a0c57d715995c96c68505c41ea27dcf32f70b209b7fb548f67fb",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/hotplug.d/iface/20-firewall": {
+      "size": 498,
+      "sha256": "93a3841f0954f444fd7607ba487f83f1ee9d98d2736e42afad32187639982f02",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/hotplug.d/leds/00-init": {
+      "size": 72,
+      "sha256": "53fd3f6334288df2d97a69f517d55141bd2e52a6f535725a3c3307a4204d3a0d",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/hotplug.d/net/00-sysctl": {
+      "size": 236,
+      "sha256": "d294992711d4fbb48d621b291ef440d50250de7d86969cb8d8f95cda52efaaab",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/hotplug.d/ntp/25-dnsmasqsec": {
+      "size": 277,
+      "sha256": "ad2b44ee9161d2f2e16c0500cc66e5722d460be524f03c3454781532a779007b",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/hotplug.json": {
+      "size": 1927,
+      "sha256": "5bdcecd7029d08c50bcc10c5a5cf7e71067010591b1fa9f446f546ae508701a6",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/boot": {
+      "size": 1511,
+      "sha256": "d46ef875240d6ed2d82b6c4c0d7852ba6b8677c9aa07bab0b202101b1f1c8e58",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/cron": {
+      "size": 846,
+      "sha256": "70f43b1ea4305e7e31be9180adbe3386e56defd10ceb9d1f85af06b515db8a06",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/dnsmasq": {
+      "size": 37441,
+      "sha256": "610f043921f86083ef8e28f34acc2f853145469c6ae4f2994670916bb4062a7f",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/done": {
+      "size": 298,
+      "sha256": "5e1a170f7855f5294fb2c026301d7165695a081dca095780a0b898319c6b6252",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/dropbear": {
+      "size": 12451,
+      "sha256": "2bed21dcd3c6324c1ebfb75cf3c76952c0d258f33feacc675aec200e64a63ab1",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/firewall": {
+      "size": 418,
+      "sha256": "72977b5e4aab0e2eacaebeb47978c7da27ea08742919773c13a81bf8bb170621",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/gpio_switch": {
+      "size": 1379,
+      "sha256": "02f382d7cc0b538a38d314be346c5d752bcdc9434c4c8481026ce3a991dd7ea4",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/led": {
+      "size": 5853,
+      "sha256": "fad92d8c5cee73748034969acfb67ed9822683b840829cc6071185bd26863e3b",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/log": {
+      "size": 2746,
+      "sha256": "1b55669f104750bc34ca66c0efa42b7b327e5c1f404018d4f58d4d2f8e0c33b5",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/network": {
+      "size": 2701,
+      "sha256": "1c27ae29b6702f51e96d1aacd5181f0041e3672635ed9026fae179afa4e94b6e",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/odhcpd": {
+      "size": 310,
+      "sha256": "4d59c3687e7cacee9e7b82ba9433fa815aafeb8f94af4c6926993653009e0fa4",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/packet_steering": {
+      "size": 682,
+      "sha256": "a684596526de45c920382086413542ede5447bc153a99dccca7873c56e62a43e",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/rpcd": {
+      "size": 393,
+      "sha256": "2a71c360ab2c42cb8e0dd99dd779b72c171a708d943da529f2d1d2a411d093e3",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/sysctl": {
+      "size": 1212,
+      "sha256": "4cf88ade47f2fb71c8ad5db9f605e20a8d1cf64d28e1934da75c8b19a17d7584",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/sysfixtime": {
+      "size": 764,
+      "sha256": "7c3b11838615f0b91d4972250a06615c63fa8f59c8d59a8bf84e07f1562795b3",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/sysntpd": {
+      "size": 3226,
+      "sha256": "f4ae98536711bbaf5cd1e8de5154d1e654ebf88af6cc07d003119b0571745c0d",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/system": {
+      "size": 1012,
+      "sha256": "794d5e58fead1111cdc9d9a48854a92427a81c7baf514900c5be99c2d522e445",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/ucitrack": {
+      "size": 1582,
+      "sha256": "3f655d29cfc14f3d2db03c3e97f3a61f8825e49541405d0ea05387d980272a27",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/uhttpd": {
+      "size": 7404,
+      "sha256": "f87e3c58bf1eb78a6eb52643ef974ba6f2eddbfa103b5acb333bb77d53c534b9",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/umount": {
+      "size": 125,
+      "sha256": "b7e3dbb6d8d8c2f2fad0468bc1d4c0ad833adec164d701a7e59e2b579db9c2ce",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/urandom_seed": {
+      "size": 239,
+      "sha256": "9954389574f10d45d2f8f8d4f736cce55eae506c6ef2803c249bd864b734af05",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/init.d/urngd": {
+      "size": 220,
+      "sha256": "acf65a0a31973b594dd4b717a10e0ea06e220af71ec3250f14468919dc6792e3",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/inittab": {
+      "size": 183,
+      "sha256": "f74069b98072f928523990b9868eb6b268b574cbc3e4e8411c6397ea5ff30e4a",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/iproute2/ematch_map": {
+      "size": 81,
+      "sha256": "0b1d73102310eedcb0b6a6f1b104c40d9d7a33ab5150c88a4698d0d6ab2b8659",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/iproute2/rt_protos": {
+      "size": 152,
+      "sha256": "a0712b1771c8d5f3e0dcf9a6314880e71aa3498ea1ae873535bdfcf70d814061",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/iproute2/rt_tables": {
+      "size": 100,
+      "sha256": "f771e2b81741f70e3faf658dc504f0dc048672fc8caaadea15e46c35da3de8f8",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/luci-uploads/.placeholder": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.conf": {
+      "size": 55,
+      "sha256": "83dab538976e37112de89ad9569f77410553bd0a8393d19ed656353218ccf6ae",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/02-crypto-hash": {
+      "size": 12,
+      "sha256": "c0be91e654eeec5a5d8b83d1ecca0ad165f892d2085bec59724928826b9a5d0e",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/04-crypto-crc32c": {
+      "size": 15,
+      "sha256": "9af5eb0dc3f2ecbe094f7f5baf5e81986f78c68d21560bd426372c08c851d0ec",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/25-nls-cp437": {
+      "size": 10,
+      "sha256": "c816754ad5fe29c8cdd529b6fba590b7d1e8e4682dd89a1b71f4580c72e1cc44",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/25-nls-iso8859-1": {
+      "size": 14,
+      "sha256": "39cf7f12325771dde9a4c373c35ef0356b0eee4837acdc361feafa794cbb9c18",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/25-nls-utf8": {
+      "size": 9,
+      "sha256": "8703eed3da975b7530c08cbfba77503c6c25b3a625cc8cac0617155567cb0a67",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/30-button-hotplug": {
+      "size": 15,
+      "sha256": "e0cafb57f065addf68c4f22a8e70875d81a14267244d0c8018bb41e0c42324c3",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/30-fs-vfat": {
+      "size": 9,
+      "sha256": "da473ebd06aee5f65f89b59dd4516baaeabd5d2779b46c2c4a98e842a65eb796",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/lib-crc-ccitt": {
+      "size": 10,
+      "sha256": "4fc287c2a2f1638d51a875f8711239417d85daa9acba7daf3e27f652feecc4cd",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/lib-crc32c": {
+      "size": 10,
+      "sha256": "39d5556f81738f542f8070d7417bb2ad89719b1f34a47b9511c70dad5c275050",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/nf-conntrack": {
+      "size": 43,
+      "sha256": "a6afe44682ee071d6121d3f45a468d5ba0a6c3dd34e0135bfb86d8255d070af0",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/nf-flow": {
+      "size": 31,
+      "sha256": "59bda30410ee6d58554bbc999d234a0f86293ecae44fde05d47a032b6514f195",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/nf-log": {
+      "size": 14,
+      "sha256": "6f56c520da095748fca5f6f5b87daf9d2404ea3b5dea9623f1aa960e062379f0",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/nf-nat": {
+      "size": 7,
+      "sha256": "5846b2f7e2bc6cfa7a8e396bcceb40861fdeb9cafad4f5f196042b843f0aac9b",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/nf-reject": {
+      "size": 15,
+      "sha256": "e96bb86a8f692f118a0d9bf3933181a102abca935ac48de530893b3c3f273f28",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/nf-reject6": {
+      "size": 15,
+      "sha256": "4f3be5720ab9d0cd6012bcc57164af6efb3150781cd49ab667c962cba76c8f83",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/nfnetlink": {
+      "size": 10,
+      "sha256": "86a62e92681ee5348f9a10cc82f73c01b0f050915d9c925dda81b37bafc5f3f5",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/nft-core": {
+      "size": 134,
+      "sha256": "3f8f2a43eb68f7f69080cd053d59e9f488630818968da3338dbcd47311c54040",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/nft-fib": {
+      "size": 47,
+      "sha256": "32502dd0b98866f48442ab5c0c7dc9fbc2a1916b9e31da6d0fe19c32de5b9198",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/nft-nat": {
+      "size": 31,
+      "sha256": "ba3fdaf9c10adf2212d7bda33db2c3bc64c01619e04cdd1473c1222b809e3f9b",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/nft-offload": {
+      "size": 36,
+      "sha256": "4b616eafd5d33374e5129ea3f7d9088ceee93b14640e36dc528e3486d12b8a1d",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/ppp": {
+      "size": 10,
+      "sha256": "d788e30496f01b55ab78901f0f1a3356e42db03621aae5386207bd8aedd607cb",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/modules.d/pppoe": {
+      "size": 6,
+      "sha256": "9d2e2ca02245ad063f14baa3d60f26558cd4f5777fabf1d3950a14c78f72e9a3",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/nftables.d/10-custom-filter-chains.nft": {
+      "size": 1139,
+      "sha256": "af5cbfeb3e3b61d32ce134ae33d15330ee27da838e6f4fb9c717f034923b8b16",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/nftables.d/README": {
+      "size": 197,
+      "sha256": "0656d83221c1d000f6b9655757c412f328e332b5bdf25efbfa88611d8104490d",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/odhcp6c.user": {
+      "size": 75,
+      "sha256": "6d2b77cbb3ff311ea6e7237fe150bf272bf0b3a6c0b4e9e00c6423fd6b637557",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/openwrt_release": {
+      "size": 204,
+      "sha256": "e2ffc5b326a610e41ffcae2f11bcf04c14e00117fda1450077a87694922991b0",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/openwrt_version": {
+      "size": 18,
+      "sha256": "47cc6a2e45cd952f6b4d5edaf3ba2259a038a8f7f834b37edcdac78f97078c9c",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/opkg/keys/8a11255d14aef6c8": {
+      "size": 95,
+      "sha256": "18fc11185d2bbe0fb42af0036dc7200b4671557c88ae04483ca13217d65367f8",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/owut.d/pre-install.sh": {
+      "size": 2512,
+      "sha256": "1366e8816534baf9c0f36cad55e9790d0334a46ea382dfcab85fdafdfa8f9187",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/passwd": {
+      "size": 374,
+      "sha256": "341cd968137702a34a30768909e35489e48249ebd7ec0dd0841dd4323bf37ecc",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/ppp/chap-secrets": {
+      "size": 41,
+      "sha256": "6981fa176a79f8c12be5826c421b16253a616747018ba7e76752a9d36d1d51d4",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/ppp/filter": {
+      "size": 260,
+      "sha256": "579583b318e0cff706ffc134620b42d3fbce8fc31aeb0ad7eea1cc859868e902",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/ppp/options": {
+      "size": 79,
+      "sha256": "01f7358a5528be037dde329a2ecfb7a63382aababf21d4f5bc085f5acef95133",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/preinit": {
+      "size": 609,
+      "sha256": "17688acff383c0c87649e1958c3f6f0bfc255caf3b9518e12c18f2069c074c4e",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/profile": {
+      "size": 920,
+      "sha256": "9a883f36435dc72fb97597b6c8afcff718910e1f070ec01da5674ef327321be4",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/profile.d/00-passwordless-root.sh": {
+      "size": 314,
+      "sha256": "6398ff4a0d6c4633ef3f33b07c06f6f277c31d29f22d0a784e060dfcb1d2c354",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/profile.d/apk-cheatsheet.sh": {
+      "size": 859,
+      "sha256": "f1e600ccca5c38aa218d3e2a56d38b88a8b216dcdfef9528358c1cc4d68c79fe",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/profile.d/busybox-history-file.sh": {
+      "size": 43,
+      "sha256": "aa5ca09c6e8eb24732fa48e9504c45ceef8c14319b2d968fe13009be543ec55e",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/protocols": {
+      "size": 2541,
+      "sha256": "7d551355d5540b07b9d86e623cbbc4abecbb94d2a662b3afcc917940eb0e3d52",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/rc.button/failsafe": {
+      "size": 87,
+      "sha256": "e3be88fc5e21d138e0f8fe8f6eb74da2f3664c5d130f764e79f24f6909513048",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/rc.button/power": {
+      "size": 81,
+      "sha256": "5e81f600a141e497058fdf1ccf3b619b74b19447302c41423234eb579527927b",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/rc.button/reboot": {
+      "size": 134,
+      "sha256": "6423e1dc3179669ec513fe94db93aa08dfe186324f22705daaac7bba41a7d76c",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/rc.button/reset": {
+      "size": 421,
+      "sha256": "89a1d9269c0af3595017b8cad7315eccd5847dc570951d943cc06409810316cc",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/rc.button/rfkill": {
+      "size": 526,
+      "sha256": "8e4f75daad6ae7fdfb99450d2317c8a36a5448c0bc3248afbe736eb4ba1ef5fa",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/rc.common": {
+      "size": 3522,
+      "sha256": "dd8ae95c78d10cccf78cb487874f163ace4c1ee14dace05fe28393b19ba639e4",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/rc.local": {
+      "size": 132,
+      "sha256": "515018aa94eb4937dade12dc0d69890b352af35a5ab5fb8203f9ed10990ac06f",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/services": {
+      "size": 3073,
+      "sha256": "754ccc71ca347bc79ac4c45139d416b7cf1e65a919dad1db15613a216cd6b9cc",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/shadow": {
+      "size": 204,
+      "sha256": "53ebc3912b36fb6c0b64b9cbf6c0d83bc5d16c688a89d0e767fbb9acad43ade5",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/shells": {
+      "size": 9,
+      "sha256": "8b35ce73c18161a7d7ed16fa244410993bd031515260e3e0c11749047df48d0a",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/shinit": {
+      "size": 475,
+      "sha256": "f633939cdda16a3116225a578f457295b2a0da824c47d5f0e90a58806c059321",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/ssl/certs/ca-certificates.crt": {
+      "size": 181603,
+      "sha256": "5a88c31547f4676417351019576c7e8eaf8f724ff21105a9ee586ffa83866c88",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/sysctl.conf": {
+      "size": 154,
+      "sha256": "fa1403135ff66ed23c1c88163ba06d1d13d6ea9e73201728ae0180b3a6902eca",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/sysctl.d/10-default.conf": {
+      "size": 730,
+      "sha256": "520aa9487453356773faf1c25313f06fb1054351ed75887dc54ddaed44701180",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/sysctl.d/11-nf-conntrack.conf": {
+      "size": 342,
+      "sha256": "73427470d25dbc59f977459919ae92bdf34cf8b41695b16f4d6e0b72d5513a41",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/syslog.conf": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/sysupgrade.conf": {
+      "size": 128,
+      "sha256": "9e87b05fe2f12c84d1c465b396322748479f64bc40e5bab061887f0bd95020a6",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/00_uhttpd_ubus": {
+      "size": 251,
+      "sha256": "4cae1c943a1efc41449c377db3e2b5338b36cbcb815f388fea6d86c972b3927d",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/10_migrate-shadow": {
+      "size": 395,
+      "sha256": "2e15b0ec33535a6576e847de7185535aa8233b1f24b3ea2039c8cf2876b7db10",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/11_network-migrate-bridges": {
+      "size": 997,
+      "sha256": "4b1630f0e50dd5c036a34eba0da519c466debddc0b4ff467470546ed23db37b4",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/12_network-generate-ula": {
+      "size": 228,
+      "sha256": "417f4a86d125e1c0814da711f6f7217b3dd450e275b5d03da20db5dbdc242cd5",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/14_migrate-dhcp-release": {
+      "size": 425,
+      "sha256": "214613d601d01ed5dd33124890a6b6ff645d59c5d07ce8f080c24dcf18098cd1",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/14_network-generate-duid": {
+      "size": 291,
+      "sha256": "47d93886f6828678fd5c5ff9963842468e20cc80ec9d64f99cdd7a093abdc928",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/15_migrate-time-zonename": {
+      "size": 165,
+      "sha256": "b9369763cd23660ba04bd632ebc689bd2cf60d54eb0a2c7ea18b5c9f174df8c1",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/15_odhcpd": {
+      "size": 2713,
+      "sha256": "74127917302aef81ef1edee7088345314a9e40dbcd3e4ae0a422a70f36ef4e8a",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/30_luci-theme-bootstrap": {
+      "size": 483,
+      "sha256": "ffd921e58b89734e55012ca0e4c4820dab4b332bd4658513fdc306545df33afe",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/50-attendedsysupgrade": {
+      "size": 437,
+      "sha256": "4303b6a602e3fffade48ef43e17cb2d9d668006baf869c6f4f3019cda52806e4",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/50-dnsmasq-migrate-ipset.sh": {
+      "size": 509,
+      "sha256": "6affb223dd5a143f9d7f2a5b1284e16a851731d706b71e5dd016f2c010a702f2",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/50-dnsmasq-migrate-resolv-conf-auto.sh": {
+      "size": 189,
+      "sha256": "8e373e9c7f4e2684a694b1aa0443dc81e47eebb124d9040cb7c2fbd22fad71d4",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/50-dropbear": {
+      "size": 556,
+      "sha256": "4f8f948fba8fef0af18dbd3c18c8efdf668c45884c6a4839622458069e69653a",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/50-migrate-rpcd-ubus-sock.sh": {
+      "size": 162,
+      "sha256": "6649018dc746c571c558685b06ec7a2b3bfab721b96d46a40e0ff54865e81b7e",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/50-root-passwd": {
+      "size": 510,
+      "sha256": "d1d30f39b912f16bf9abe693da2cdd311df2f4c7f1621370732f75daf46c45f8",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/50_luci-mod-admin-full": {
+      "size": 461,
+      "sha256": "7f331ebd9f2a9f5fa0bdc799ee7058d0c627df35fa02e6a6691ab18064834783",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/51-attendedsysupgrade-owut": {
+      "size": 1039,
+      "sha256": "e24b34ec464148aeb7c811063383c2e303d7a8d2fec2f419b4eb2765f2a0cf2e",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/uci-defaults/95-luci-app-attendedsysupgrade-housekeeping": {
+      "size": 348,
+      "sha256": "90dd519a4e40c47e8645f580836aaace0879697813ce91fea7d351523c6f3228",
+      "header": {
+        "format": null
+      }
+    },
+    "etc/udhcpc.user": {
+      "size": 70,
+      "sha256": "4dabffbc2110a29e01babc63d9b8db94da49efd3ed784d35b49a559ac8ce7035",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/db/installed": {
+      "size": 103981,
+      "sha256": "7aa4e591e7b190e9087b5524dee8f467cd6df43fe2e7a118a84bba818810884a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/db/scripts.tar.gz": {
+      "size": 11451,
+      "sha256": "8a0162272c47223bdfde3b152db936a10d2a2cb657084f8c2bce2afdbad41ef5",
+      "header": {
+        "format": "gzip"
+      }
+    },
+    "lib/apk/db/triggers": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/apk-mbedtls.conffiles": {
+      "size": 41,
+      "sha256": "9a6048abe0b21ddd00aacf566e629e88b74a5738a4305528b086f87509a18341",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/apk-mbedtls.conffiles_static": {
+      "size": 106,
+      "sha256": "15b4c2e2eb3dd6a0d1406f48d16c925ead140232aa93038e44862c9fdc9a1a3e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/apk-mbedtls.list": {
+      "size": 54,
+      "sha256": "de545edecff5b15b794af86046d99709834fc1040a3dbebce431b0b6dbef23bb",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/attendedsysupgrade-common.list": {
+      "size": 72,
+      "sha256": "69b733ecddd6820725b05afd77782629f5e13d5f9121ef96b47f521dc852faa4",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/base-files.conffiles": {
+      "size": 320,
+      "sha256": "cfe47514753a754541880466814261dc7e42c573a4a347bb06db34067f209758",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/base-files.conffiles_static": {
+      "size": 1277,
+      "sha256": "6d0eb9ae19c85056408e2844f0439a870fec8777f8488d1b02a6ee91d4ca70f6",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/base-files.list": {
+      "size": 2524,
+      "sha256": "d2ac3642197f2a549ec9a57720af1c45e0badfade2609567b57cb70524b119b1",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/busybox.conffiles": {
+      "size": 32,
+      "sha256": "34aec142b7890057d9901f0316f8c746caa187d25fe64f6d56f6c05990dc0daf",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/busybox.conffiles_static": {
+      "size": 82,
+      "sha256": "815c42fe02ad576825fcb9fef1b6104ed4743544886c524a64c46bfc7d8cc69a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/busybox.list": {
+      "size": 1766,
+      "sha256": "bb2e0c7cfad6b2cf139a79c762c4aec466761264918e41643c151d7cff14a36f",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/busybox.rusers": {
+      "size": 16,
+      "sha256": "73ae9e724154bec7a85817904ed30c08d591efcce18746bdd7b494a9d6686631",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ca-bundle.list": {
+      "size": 53,
+      "sha256": "600535c268c5837d3780d53f4b88dbbe0911a3e837a72b5f1addecfa2c5ba489",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/cgi-io.list": {
+      "size": 116,
+      "sha256": "551b1b426a59db974c209866de6ddd97c838ea47fec0f988cb68951b83aee5b9",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/dnsmasq.conffiles": {
+      "size": 51,
+      "sha256": "7ee4017614f382579403cd6a522def4fba05543ff378e3e3aa97fb4ca0030dbf",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/dnsmasq.conffiles_static": {
+      "size": 165,
+      "sha256": "8de87ce8d2140c19f93522e32e16d6f49d19e12521015adb1a05b148b380987a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/dnsmasq.list": {
+      "size": 410,
+      "sha256": "22d08c6dd16343f1e1df2d2cca25a4f4e5470280d460797008cf85766c87fb37",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/dnsmasq.rusers": {
+      "size": 24,
+      "sha256": "c9b36c033c147a7492b0a4d505f7c4f855d4a317a976b167b3a64c8752dd4c4d",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/dropbear.alternatives": {
+      "size": 115,
+      "sha256": "7ef9c5fb292a09397f1a9c597de8ee060c4280f312962772f9e52ed618e15e16",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/dropbear.conffiles": {
+      "size": 165,
+      "sha256": "b0a625817d9897c770390f39b8b9e3c68f7f4eca6cacf93cbe136a1299ae2ced",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/dropbear.conffiles_static": {
+      "size": 86,
+      "sha256": "5c534dce9fe66f81274d494527aa7e585e4a6118d960c74b178dd62fae54163e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/dropbear.list": {
+      "size": 236,
+      "sha256": "652fc23d55b8a0dadad78db3aa39ebee80973121ab80af79a21d3c78fa608601",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/e2fsprogs.conffiles": {
+      "size": 17,
+      "sha256": "bb106fba1bdb57df9147df9a2943e724b8e56cb0de2fe35b1ccdda983974dc54",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/e2fsprogs.conffiles_static": {
+      "size": 82,
+      "sha256": "27b5e6e3d78293bcd811a7b00a6cdcacc438963cf9ff37a0c0d1cfddfd1b325a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/e2fsprogs.list": {
+      "size": 201,
+      "sha256": "29be0df3e74b2212ab6d6985b70353307153970bcdd51e7d07b323e7c513627d",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/firewall4.conffiles": {
+      "size": 38,
+      "sha256": "47632a719f669322c5ffef1bf2f798060953fbc301714df843f7226a19da805b",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/firewall4.conffiles_static": {
+      "size": 86,
+      "sha256": "17e59b79f596a4dc34c96b19df10b5924de4ee7caf8b365e5105f5f02bf19519",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/firewall4.list": {
+      "size": 798,
+      "sha256": "d69d3bb084366e13b5d31fa7bfa9949596d79497c65db87c8d17696f259857b1",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/fstools.list": {
+      "size": 88,
+      "sha256": "ea85b9b1061bab1970446b31ef091b17566156b621a61e31e6fa8c5ac0231cdf",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/fwtool.list": {
+      "size": 16,
+      "sha256": "11a1900c4e78dccbc5acdf2ff21b98c84f93d466654148022aeaeeba9e3f5f37",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/getrandom.list": {
+      "size": 19,
+      "sha256": "1ae8f02233a5ab79221f954d3a40c3df5b223c6d2f88343d26440d5de76f822f",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/grub2-bios-setup.list": {
+      "size": 26,
+      "sha256": "c39513562a3d31a45f171b4921f7b8998ed6352d301c6d937f8cef6314c50c14",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/grub2-efi.list": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/grub2.list": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/jansson4.list": {
+      "size": 55,
+      "sha256": "5921d78492bc8fe0e064a78652963b07afc6c7e9655ef6ec4fea1fb52882e27d",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/jshn.list": {
+      "size": 41,
+      "sha256": "6eef21c212bf422a9cc364e3dcbb0f1aa7a5f7cda0ff7c031122d894ff1549f8",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/jsonfilter.list": {
+      "size": 20,
+      "sha256": "0d626db5b257b2e2a9bdf50ef0a831178a5ce13c3ac53b7be80db7b8bda08d51",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kernel.list": {
+      "size": 84,
+      "sha256": "3560161298910f061cfffaf599a56956f10e38ad043d4cc798df831788486755",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-button-hotplug.list": {
+      "size": 111,
+      "sha256": "f1939fc10bf0cc9bdf2325dff2f912057f9d150f984e9335074e45f76b94e13e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-crypto-crc32c.list": {
+      "size": 69,
+      "sha256": "a8be76d42a09202c45b537f4fb4a8ec58fa3ec6498cd533f57527f7be2195c77",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-crypto-hash.list": {
+      "size": 65,
+      "sha256": "428d6a31fe4bca0e9fcc4fefc61375a76184d16a5ddf9c23602cd4a95edac1ae",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-fs-vfat.list": {
+      "size": 116,
+      "sha256": "0a41f23d73df7badda27614c50fd3ed8b342a8710af8033e9b8ed46e3e51dc33",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-input-core.list": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-lib-crc-ccitt.list": {
+      "size": 64,
+      "sha256": "1c0fba4827871ad92ad2f05e05553014374c1162d3e079c2d07a5709037446c5",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-lib-crc32c.list": {
+      "size": 61,
+      "sha256": "d932c1a483f0876c180735fb324275456316c5a6581ad8d9296b8cc6bdbbb7b5",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nf-conntrack.list": {
+      "size": 181,
+      "sha256": "cc8f87a1a1739e5b65fe11870dd4172ea5b44e6f63e30d2cde6360529a1847bf",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nf-conntrack6.list": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nf-flow.list": {
+      "size": 62,
+      "sha256": "4cc08badf2a13b6c30062ccd6298fa288874a16b811efbb340ffae34fb122b8b",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nf-log.list": {
+      "size": 61,
+      "sha256": "fb528e9c68fda1316ebef5262a326da9a0572e302d925ebffcf0112f8ba97a76",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nf-log6.list": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nf-nat.list": {
+      "size": 54,
+      "sha256": "979dd7c55d53f1f5458d2ce89aaa0be55ca66d994182088c75a567e75a7caca8",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nf-reject.list": {
+      "size": 65,
+      "sha256": "acb276f1f2077880f1869019b5ed0dc70b864c0af9a893188a0bffa215fc1f4e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nf-reject6.list": {
+      "size": 66,
+      "sha256": "fd838e64d3998d7b6b3c0dbb4d1efcd4b08b8939590a979c2f8ab3551fc18aa0",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nfnetlink.list": {
+      "size": 60,
+      "sha256": "9e9887a9bac11fa31694703649f1067d71f277daf21d694f34d01e82789ad442",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nft-core.list": {
+      "size": 458,
+      "sha256": "3c25020a8f3feec330fd3da90b2d0d3f318085478fe1c3c831f4943ed9248fdf",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nft-fib.list": {
+      "size": 170,
+      "sha256": "8ec9a9c51139504bfba1dc1d9beddec06916609e6f330b495ffac915961fca52",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nft-nat.list": {
+      "size": 129,
+      "sha256": "6d857e63d77529f629469edcb0016186bc5726cc9f1be569307b64cf858920fc",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nft-offload.list": {
+      "size": 113,
+      "sha256": "1008c985ec3ea1353e8d883db948d56edccdd47b5759207a11e3a9b94cfcee40",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nls-base.list": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nls-cp437.list": {
+      "size": 63,
+      "sha256": "cf11dd285bf3b2136150b04b8622139d5cc0e6fcc9ca36e7e48384a89f6e6d86",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nls-iso8859-1.list": {
+      "size": 71,
+      "sha256": "f87bbbda8a28312256d5a2f0a441bbe9ed134d742021b5a8b5ad6acc0a05476d",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-nls-utf8.list": {
+      "size": 61,
+      "sha256": "45cc0fcee5db2998ac76e9ed2a2d4acb8c01a887688b300b5e27abc4c207841b",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-ppp.list": {
+      "size": 91,
+      "sha256": "ea8245a5e3a09a00493cfb7e0a28205929cee5c755a6e2318e92465a5b8c9ce1",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-pppoe.list": {
+      "size": 52,
+      "sha256": "5fd1827d8a072463d14118af74e48a267bdc697477c5d0199aa42e28a60915bf",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-pppox.list": {
+      "size": 31,
+      "sha256": "30ba9d9caa511850e22478cb83062e32f6a108dd2d03c76051de15929b8f4e6e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/kmod-slhc.list": {
+      "size": 30,
+      "sha256": "4fdb8bc4b1e2ef9bcadb045e4cdc214cbfea4c9b84f2ffac37f4c95f0891688f",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libblkid1.list": {
+      "size": 50,
+      "sha256": "2a43bf8d6aba31f2a7704f9605abc1de3edf3b9f0e0ff37fddbce7a4a9f3c72e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libblobmsg-json20260213.list": {
+      "size": 33,
+      "sha256": "ace47a717be76dad772ac5ceedeb42b79d2986c3ca9b471c16baba586c61d0fc",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libc.list": {
+      "size": 51,
+      "sha256": "f0d784878fb87465df5ad32fda22f90fda0d8c171fb42b14ff4d5e8a1dd257b9",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libcomerr0.list": {
+      "size": 52,
+      "sha256": "21230e829c922c94417d0c06d2be7e9d7f058d0f9abd4140accfd16794d32948",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libe2p2.list": {
+      "size": 44,
+      "sha256": "846181aad8322d140db3e8438715dbe4cb9f367e28b86da24605b5d8787256ca",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libext2fs2.list": {
+      "size": 50,
+      "sha256": "56f284d8e9114ad2e0b9feb129cbc5982565a9a647974ff7c05c6431a38d58e9",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libf2fs6.list": {
+      "size": 50,
+      "sha256": "b260cae3de78dcd1730e17dd993f9223d0ef33a70c49837d0fae72df5e9feb1b",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libgcc1.list": {
+      "size": 19,
+      "sha256": "c70529a7731cc8a0b7ff6a60bc6a28af61f047ee0a5572e6fa62784236724585",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libiwinfo-data.list": {
+      "size": 33,
+      "sha256": "ce8cb7e594e40f12ccc5b21d56c561f86bc2b045e4909232f146ce6fb0f38111",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libiwinfo20230701.list": {
+      "size": 31,
+      "sha256": "f0a0ca8209204f71934856904012978f87183b572d5cdb97cf9035bba028b22d",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libjson-c5.list": {
+      "size": 52,
+      "sha256": "b35d4e9b2961e90ea9bf9083d428a3a96d9b302fa3ec7b7d396139ae3be156f2",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libjson-script20260213.list": {
+      "size": 32,
+      "sha256": "1cc511396926ea1c5d50990d568001bd5cdd7b2019b0e6f7b5ac63d477c1b837",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/liblucihttp-ucode.list": {
+      "size": 27,
+      "sha256": "fbda012eded25dea508d53b76f5708c43248d3a4c39c63e79fe6537d826357b1",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/liblucihttp0.list": {
+      "size": 54,
+      "sha256": "414c29d2bff88ca44c56de100347f113ecf217d3010ba24a87ccf63f321c806b",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libmbedtls21.list": {
+      "size": 172,
+      "sha256": "cc27ef3ad7b347a545e05cd56fdddf5e21e7c6b20b85d811f58f53e50b42665e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libmnl0.list": {
+      "size": 46,
+      "sha256": "f1710be77a893ddeb13b93751cd2dff2dbb7b443fc5c0fc8b44671863e36e928",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libnftnl11.list": {
+      "size": 52,
+      "sha256": "27bf5a54015560824e7b0edc41267777d4868148556ef85f3fba1e0f023ffc76",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libnl-tiny1.list": {
+      "size": 25,
+      "sha256": "63ffac120120145c6fa26221b2f086beddd126703f5fb387afa4f6c29c983a85",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libpthread.list": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/librt.list": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libsmartcols1.list": {
+      "size": 58,
+      "sha256": "4e39da889d6c32c545a8e014f30557fe9fb4f83dbd69c35b1619da7636b8a69c",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libss2.list": {
+      "size": 42,
+      "sha256": "903fd3524bc19bcfdb3050e35fc198d63ae9bfbb9fca90d3da5f0299cb9dd7d6",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libubox20260213.list": {
+      "size": 25,
+      "sha256": "a448988534687aeda1d6015ebfeab9aaffbb6c300c896d7ac69f47a673170719",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libubus20251202.list": {
+      "size": 25,
+      "sha256": "52c2600ad265b810703353e81bf59bd44b3bb92be7b403cf9185397f5574e859",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libuci20250120.list": {
+      "size": 24,
+      "sha256": "7e13998037a67208b48d47c879638dfb871bcde7c67020a131fabed3a62cde00",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libuclient20201210.list": {
+      "size": 23,
+      "sha256": "5370e04c1ae8d3d8449daff5c059ea0e171f7b3b5aa14a43193052f7bcf21018",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libucode20230711.list": {
+      "size": 30,
+      "sha256": "712fbc0587d3e49278dc980f1b9894e8804df02dcc1a5251c4c6259fc891082c",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libudebug.list": {
+      "size": 22,
+      "sha256": "c34e9a138725a102b5a690e5b509e829d6caaab2d2679dd7dc8dc78f1c4c3f82",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libustream-mbedtls20201210.list": {
+      "size": 23,
+      "sha256": "e66f1c9c01893a7c5d126387f14ead583ca88e304a8cd2dd40029d0128c8929f",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/libuuid1.list": {
+      "size": 48,
+      "sha256": "8493ae139bcc54ded595da1d41346a8639898e490673e51de74f7bcfd813c941",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/logd.alternatives": {
+      "size": 44,
+      "sha256": "3919cd93c29eb4b20f7ccf520c6ccf999e2d9969a5796c462c16b695dd946366",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/logd.list": {
+      "size": 146,
+      "sha256": "24092754360ddf18d37f5a6e17ecdce5359f5eae767fce734eaee69a5f4e4757",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/logd.rusers": {
+      "size": 18,
+      "sha256": "2ed9cd15edd6ecf4a6facf1c6cdb90e50c8abfe8bdb9b1d7ac12a9704622c215",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-app-attendedsysupgrade.list": {
+      "size": 366,
+      "sha256": "54a27d87587fe50e7fa047dd83dddb40bd46cc7a35f05747e118300b825c3357",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-app-firewall.list": {
+      "size": 484,
+      "sha256": "a56742b45a102ce7a9c112387238a97898b2ff4624a060a36f3bf92ca745e7df",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-app-package-manager.list": {
+      "size": 190,
+      "sha256": "97f7f1efda7ff33370b6d38bf2af4e04001a85d85a060be35d724a4ff9f2c169",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-base.conffiles": {
+      "size": 35,
+      "sha256": "6e20c99f8c2ef7d2e1d8079025e9a0777bfa065129155a6f6cf8f43829cbd271",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-base.conffiles_static": {
+      "size": 82,
+      "sha256": "4c733b7f4d92b5d1d59e7f1742cc2d7dc920f2f1825850209e1dc09e81db3dd6",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-base.list": {
+      "size": 3095,
+      "sha256": "d58373b3f4d0ffcff13d9f4c3762252a0c5b95f0f3c5983e0e3a0b7d502880c0",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-lib-uqr.list": {
+      "size": 34,
+      "sha256": "f3f063325c079099f04441e38a5b9436654d5131ad38007f300912f53081bcdf",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-light.list": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-mod-admin-full.list": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-mod-network.list": {
+      "size": 814,
+      "sha256": "7f44a803aec31c34a0577a9e45ef9e73a3af5d15af1bfc800b0dbc1e8d4c8ca4",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-mod-status.list": {
+      "size": 1642,
+      "sha256": "efb006ffb2e61fffbf603fff82626de3f106b907b864f71cc54cc6e5ed238c13",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-mod-system.list": {
+      "size": 1136,
+      "sha256": "691b21389c7d48073ff15beb3bf327249460af1a936a2f5fc7159719057e5e6a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-proto-ipv6.list": {
+      "size": 358,
+      "sha256": "761da4ea45c631915d6c8d948c328baf49ce9edc6966a2558fc30b5600782c00",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-proto-ppp.list": {
+      "size": 221,
+      "sha256": "08099ebef18be542ff34a71fb9a9570287b50fa2746dcc4e3cf5d4766bcc1c9c",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-ssl.list": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci-theme-bootstrap.list": {
+      "size": 639,
+      "sha256": "1e0f5c44083035f634fc088cbcbbb565fc989bf7bd76bb2baa7459d31314282d",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/luci.list": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/mkf2fs.list": {
+      "size": 20,
+      "sha256": "00fed0fe72678bf59d85b273c51652f216c0e92cb36122423370429d9fff2d7c",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/mtd.list": {
+      "size": 10,
+      "sha256": "754beb0269465d59bd105b85e9ddc468f7bbe1dc6b7e6b6fe57f736021149434",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/netifd.conffiles": {
+      "size": 37,
+      "sha256": "f9b11425bb2fa8c4d625681a89b3f24fcdfff087c1ef1aef202744b8a83ed7c4",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/netifd.conffiles_static": {
+      "size": 82,
+      "sha256": "a64cf5657098127b18c4b51ceb0245699041c57ea7230edbaaed25e7ad0169c9",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/netifd.list": {
+      "size": 471,
+      "sha256": "aef3b5e17915fac66f9489c66d861ea667eb4ac0cf4377c5498f67d38a1fd115",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/nftables-json.list": {
+      "size": 94,
+      "sha256": "0ada5e82229dbf5b5c254e86c13d13d0003d880fd96e19f5ce7343dbe43677ff",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/odhcp6c.conffiles": {
+      "size": 39,
+      "sha256": "6ff2644d651d4e44fa18d614e2c003ca22d5709980bb578cd8a4e2fcb0006752",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/odhcp6c.conffiles_static": {
+      "size": 83,
+      "sha256": "97815bb660db08e5eed23a4ad312212b6867083834f86448dbdba12c3b3ff630",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/odhcp6c.list": {
+      "size": 118,
+      "sha256": "6ae5a88af62a44da7ec0f9f2a443bf5bbe16f40b323c8b49724846d54bd782e8",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/odhcpd-ipv6only.list": {
+      "size": 88,
+      "sha256": "becb4897e9545462222d016158e4bbd4c3a2591bc0e02e486131164b987802c1",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/openwrt-keyring.list": {
+      "size": 32,
+      "sha256": "a8f138397ef2aa8313e42850be10f8f1ace09d7e2573c4e5703b182a861e0ed8",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/owut.conffiles": {
+      "size": 13,
+      "sha256": "e4d5ec4caea27f65dd18a02faa533dd87628652084094859fc5d2063b14d7b21",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/owut.list": {
+      "size": 146,
+      "sha256": "c382ef2cc8d873d05d59105a8c4cb7ced266140f82beb9da8a75c848c9fa3518",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/partx-utils.list": {
+      "size": 52,
+      "sha256": "7cc41a577a109106e76d6a69d7f2f0d7aa8dc29c51a332b85cfd939449151efc",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ppp-mod-pppoe.list": {
+      "size": 29,
+      "sha256": "bfc7aaac806da6aaf2a0cc954ed7bd24567628ec82464d1c749430218b60a5be",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ppp.conffiles": {
+      "size": 123,
+      "sha256": "5dfcef6618a98c5edd4199b621de763c14a8a27d7dea4a58beeeb0db964a871d",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ppp.conffiles_static": {
+      "size": 250,
+      "sha256": "6ba6ca634adfc524d576c64de1a6253c30421c1af932e0919afd120cef7a60c4",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ppp.list": {
+      "size": 200,
+      "sha256": "92d7c26be5c27bf3b21302637e9a4f745683353bbc0b31f41d5da525a2247f4a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/procd-seccomp.list": {
+      "size": 85,
+      "sha256": "a927d9e4b51ea5e697b8a36d3841c46b13eb4b9c0eb8b477e41664423ee5c88e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/procd-ujail.list": {
+      "size": 12,
+      "sha256": "70176af3f861cbcdf7e712cfa59e287a0b8149d036487e07db48802af7ba0a29",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/procd.list": {
+      "size": 222,
+      "sha256": "8fb13a2fc5dfa3b36ca3f268b9b0db9f721b7ae81ead2c59e344b30cea720a0e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/procd.rusers": {
+      "size": 22,
+      "sha256": "795201726e9005afcc30611dd2dedcaa7ec235ef84d94e103f9811779bbcb4d3",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/px5g-mbedtls.list": {
+      "size": 15,
+      "sha256": "e1b22206968b4ca21fc567f01d574eb4b590528bdf0cf6d60d5b065e7c943f24",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/rpcd-mod-file.list": {
+      "size": 22,
+      "sha256": "2f9eb4951889ed4d626dd6c48976af490722ad95dbac2f0cb48dbb18f0384534",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/rpcd-mod-iwinfo.list": {
+      "size": 24,
+      "sha256": "1b59578cd8e790f81b5369b944fbe52fc8f2b5db5dc49305dfd1a9ab2ae849ba",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/rpcd-mod-luci.list": {
+      "size": 22,
+      "sha256": "27901e6effd1ed6a8b6694bd433de54940c961b4a8dfad39556383412f261261",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/rpcd-mod-rpcsys.list": {
+      "size": 24,
+      "sha256": "bad2a65318f68a141674dc3398aa3d9bd68ef6e05791e1d3143ef4d77b9a268e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/rpcd-mod-rrdns.list": {
+      "size": 23,
+      "sha256": "2b12737f83c90f39facdf8927231387039eda37eb64d9e6abc896c1af6da764e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/rpcd-mod-ucode.list": {
+      "size": 23,
+      "sha256": "cca112dafe655fb977088c30083d296ee7ffb15894f8752de26a1a2f8e9da1fc",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/rpcd.conffiles": {
+      "size": 17,
+      "sha256": "825f5df450644de29402068e65cba5cca083fe8b37e42b69750c93ffc30f437d",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/rpcd.conffiles_static": {
+      "size": 82,
+      "sha256": "00538e68a0deba08abab6c647de14961e059acc705c9644d3306d4d8d07bfc39",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/rpcd.list": {
+      "size": 135,
+      "sha256": "264a2515dd44a3e822776d1cbed0e970eaad196db98f252a4572be876ee3fd87",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ubox.alternatives": {
+      "size": 171,
+      "sha256": "43402fd2bbb9bf4c898f44d206983e0733684fed4b35f665cbc04325d03a2a8a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ubox.conffiles": {
+      "size": 18,
+      "sha256": "0d1bbbcc5a2ae6415da3dbc0615a43789dbc0e8ecdec32743679f8d5f620baac",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ubox.conffiles_static": {
+      "size": 83,
+      "sha256": "3681929b99c871d4b0f48b62a089f4e0e173df0a10dc491d43770bfb8d5a4503",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ubox.list": {
+      "size": 111,
+      "sha256": "074d269f6536efff433998d4e17d89f495f1e330474597d5b303a90e1c42a0fe",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ubus.list": {
+      "size": 10,
+      "sha256": "4e239034b1a491631907065c8da47955f0c53cec432ef2bd94f7d4359f69f17e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ubusd.list": {
+      "size": 43,
+      "sha256": "63e5106d3aa9f353772b5196a605a54ef9c699a93167c8e9a660d904cce4791d",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ubusd.rusers": {
+      "size": 16,
+      "sha256": "4fd1aa6e48c9e3dfac8087139831b02185b93ae18bb46f453fac7f9332cfd399",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/uci.list": {
+      "size": 29,
+      "sha256": "e93e64bd5d3bcc5a9714addd926b2df82aa2d175bad630ac9725a538ff673558",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/uclient-fetch.alternatives": {
+      "size": 37,
+      "sha256": "e94a36674c8c35d4049d6db831cd7588dd21181c47ebb505a00b8068b4d45bf9",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/uclient-fetch.list": {
+      "size": 64,
+      "sha256": "e7b003c79d82bf90f82544bf230614ce13bdee677e35063234c1565289e573d6",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ucode-mod-fs.list": {
+      "size": 21,
+      "sha256": "ef818dbf1eb618e82b93b93231d37765962b6c0ebf98b28089c1e994178515d0",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ucode-mod-html.list": {
+      "size": 23,
+      "sha256": "7c22bd9762a8a4bfd655b09202a9112dcc6a6c26d51b0841d4283435717fe2dc",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ucode-mod-log.list": {
+      "size": 22,
+      "sha256": "17a7e05fac07024cf2500a7122dce15a1902e579f51a76d0e4d614083dd9a3d3",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ucode-mod-math.list": {
+      "size": 23,
+      "sha256": "bab03972f584caf2546c4230fd9b53c836711a3f75dee7074af622520fe80f2e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ucode-mod-ubus.list": {
+      "size": 23,
+      "sha256": "71be41e61b091556c32f6543057a2ed0bc8196ee14986cd823e029af7950aed8",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ucode-mod-uci.list": {
+      "size": 22,
+      "sha256": "2995460dabd6a4792d8e52e8bba1f3cb9d82d784dba6080e0ccc5f763af94044",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ucode-mod-uclient.list": {
+      "size": 26,
+      "sha256": "a3c17a35431f6084692398c629db351681e1162f2ec0cc1b5cf83d9440ea7871",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ucode-mod-uloop.list": {
+      "size": 24,
+      "sha256": "f883cf08762cfee6cb4f6e5df023453e62a3b0ced33b29f15945e6379a22242b",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/ucode.list": {
+      "size": 42,
+      "sha256": "f1726e2cd2eaf2597e5676349aee7b73ae0c38a306c397814b2ea92b55542a90",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/uhttpd-mod-ubus.list": {
+      "size": 57,
+      "sha256": "5b391281be50320f77cab1304b0504a303923459dfb736463aa3f2b548475c23",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/uhttpd.conffiles": {
+      "size": 51,
+      "sha256": "122b3597f4aec142d646f36993e5f826b23585f3327d0f10d21b5b7b258826e8",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/uhttpd.conffiles_static": {
+      "size": 84,
+      "sha256": "b5e4aead37f76cf618ddf13b348e9b350fa54a481162de35569aec3565d3d6f2",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/uhttpd.list": {
+      "size": 82,
+      "sha256": "afbffe6f1f01fe40cc906b5da54b243e1ba6c01dfe1d301746a113574f67b590",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/urandom-seed.list": {
+      "size": 73,
+      "sha256": "fa7ba40a327533736dd6f98de80d72470dc236354976461275d5cffc684dea51",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/urngd.list": {
+      "size": 30,
+      "sha256": "9b24ed77da217c6f038efba32e96d1ddb99512112a78a45b886c09c9735a61df",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/usign.list": {
+      "size": 32,
+      "sha256": "a3521c7cb5fa1e0ad7168002780095d9bb857dbab058c64276cc930bfbbeb952",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/apk/packages/zlib.list": {
+      "size": 59,
+      "sha256": "cada143a3bc97c8fd017800f8584ea0ac87843ce144cc65127dc117348d47f77",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/config/uci.sh": {
+      "size": 4282,
+      "sha256": "08b91a09a010137cf2a5fea5b75cf6898bdc7358405769b6c7432a98aeb2c7a4",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/functions/caldata.sh": {
+      "size": 4852,
+      "sha256": "96050cceadfd30750b0147744364cab23f77d5a292322248b42e384f2124be8a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/functions/fsck/e2fsck.sh": {
+      "size": 784,
+      "sha256": "b403eb7f6cb5452accc5e5f5d9ac7d7f124a42335abff74bd0b4ad881dfd5b6a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/functions/ipv4.sh": {
+      "size": 5573,
+      "sha256": "980ca5bc8ec862e510155d8f3a379f2916eb463110c468218085c4cbef3bbe03",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/functions/leds.sh": {
+      "size": 2587,
+      "sha256": "8afea8b5126e7dfdb00f6b56052061502973ba4bcb05e6dcc36b73948fcf3a7f",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/functions/migrations.sh": {
+      "size": 1456,
+      "sha256": "b6f53a8b934ef1a559eeac599ed9de29a019897a5bce206f7183f752966bf478",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/functions/network.sh": {
+      "size": 8718,
+      "sha256": "951c88e158740a885b47ddcf24be9533674cf0f90146afd803d5e7ab186ae7a4",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/functions/preinit.sh": {
+      "size": 1812,
+      "sha256": "1ccf53d231d142072efdb38935874b0785b2114cbf000c7b57e48a620857a225",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/functions/procd.sh": {
+      "size": 15098,
+      "sha256": "496d6c5246390db3c514ca1dc9c34305f5806fb59cc627127072617ffd0719e1",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/functions/service.sh": {
+      "size": 2748,
+      "sha256": "afb750abd9c4b4eeb1e8dc5eb9f66c7d47774782494f2c168183390803db3b91",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/functions/system.sh": {
+      "size": 7315,
+      "sha256": "cf149a65472a9c24334f77c6c56886ded12cdb77254cd0df8c4f52bd6b4544f6",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/functions/uci-defaults.sh": {
+      "size": 15935,
+      "sha256": "83b61f6e3c70c6e463640126f342ed4841c460a6a92b64d5b1163b41200c94d3",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/functions.sh": {
+      "size": 12546,
+      "sha256": "9517db82e694624559c41f3773f3f18bf5d3cd1b0ffc41bfb514fa2c08d08062",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/libblobmsg_json.so.20260213": {
+      "size": 12290,
+      "sha256": "2b3e79bf01dcfb0613769923ee27a49dcbe583fda8970603924a2d5b461837c6",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/libc.so": {
+      "size": 529412,
+      "sha256": "2edc9c0799ce7c84f6df04ea4c4eaa149fab7d107f3333d6c4ba4528e95c1787",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/libfstools.so": {
+      "size": 41570,
+      "sha256": "a19851ee69a4b3dfef3dd3c355facbad3427fe50e810d72261790c993e0839b0",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/libgcc_s.so.1": {
+      "size": 114704,
+      "sha256": "ccb765bb595832f7ace16d3c7c45875e5bb60ed94aeda458e275c3fcafe5facc",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/libjson_script.so.20260213": {
+      "size": 12329,
+      "sha256": "21aab435a718abab0c589410391de45bb21d9fed7627d2bd067219af90720ea6",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/libpreload-seccomp.so": {
+      "size": 24578,
+      "sha256": "09922fd7fbaab1e7e21ef2526a8d481a149915e6445bd6f90fd674d196019e90",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/libpreload-trace.so": {
+      "size": 12290,
+      "sha256": "d4fc068c99f419f1a0f7d75eed2e0d2ce8d504071c601a55a3a0fd623d96b940",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/libsetlbf.so": {
+      "size": 12290,
+      "sha256": "e0e45f84c855793844f974697790353d2277f78c12523528b5bac197d7e3e69b",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/libubox.so.20260213": {
+      "size": 57452,
+      "sha256": "27362f680de2e8c6486f981c173a344c4e8433cc7afab3110581a9d4d3cf45ae",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/libubus.so.20251202": {
+      "size": 28874,
+      "sha256": "08e2db53e069e9248c5a495543ce34367f53838a9855ffbaa25fc277a87f9206",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/libuci.so.20250120": {
+      "size": 41050,
+      "sha256": "d251f3b1445e67736912ef55eaa1f7f58bab88e75da58f4c3401b5e420579802",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/libustream-ssl.so": {
+      "size": 16386,
+      "sha256": "6502c637e943862d518e426c902ae38d53eec16c7e0ebdfccbb225d49522a69b",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/libvalidate.so": {
+      "size": 17562,
+      "sha256": "cee9483858a50d4d2cfe278def872b2f338c890b921f347241264c441f8c1b21",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/button-hotplug.ko": {
+      "size": 9720,
+      "sha256": "bbd0b19a5951ddc8cdc4ca2e577238ea7501bceab6bfe24f53ea921acf651baf",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/crc-ccitt.ko": {
+      "size": 3544,
+      "sha256": "8b80f9f2759a08ed135b7d30823a9267736f9e86e6a9eb3d619355d676773de8",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/fat.ko": {
+      "size": 98560,
+      "sha256": "da7009d4415d7d635ccf27c79bff169d06c4ea9e9e01027443daf84c74a6b988",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/libcrc32c.ko": {
+      "size": 4376,
+      "sha256": "19589441812ddb8ec42098412f53c71444cc2636c2e2e1a753df124b8bf57284",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/modules.builtin": {
+      "size": 4238,
+      "sha256": "66a555c5292550c6946431a13e2de228f7e4c07eb430b2a8284524de7f90d8fe",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/modules/6.12.112/modules.builtin.modinfo": {
+      "size": 13601,
+      "sha256": "bc5aa186e518df0f16f11e9aa1d330a537001e65cf13942732c5c1476b3b0cd5",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/modules/6.12.112/nf_conntrack.ko": {
+      "size": 145344,
+      "sha256": "1b8862a6f76c3a80de5b9094212584b59eec550245b1aed0e8c91953e1616db2",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nf_defrag_ipv4.ko": {
+      "size": 6024,
+      "sha256": "629fda2889f41b758fa68368c1537ccf13a131d4840917b071df01f3502640dc",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nf_defrag_ipv6.ko": {
+      "size": 16120,
+      "sha256": "a7a3825040690a1970c103e8207045b341fb41240e7c1a31cc60bddc553d7447",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nf_flow_table.ko": {
+      "size": 42800,
+      "sha256": "87a67fc96764c53f88ae30ae39218cfe9c12787891bd6e1895ccf2a62158d833",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nf_flow_table_inet.ko": {
+      "size": 5352,
+      "sha256": "6c637a0bab28f61416b714875185b593a8c0fa813e06e4f401ea08a2349101d7",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nf_log_syslog.ko": {
+      "size": 21704,
+      "sha256": "a56f4776d03292c9ce7d3dc2a4de97310ac806a93abb94b393021fa1b0b6dbfe",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nf_nat.ko": {
+      "size": 41128,
+      "sha256": "a1ea65bf2dfbbed5c06fb1f7b20295392cc1045dc0cb1ee7009d69257cfa6a87",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nf_reject_ipv4.ko": {
+      "size": 9112,
+      "sha256": "20dfe8ea98669b8ae57c614cfc9a1e092ecc82603b4f707866d044e7da9ebaa3",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nf_reject_ipv6.ko": {
+      "size": 9768,
+      "sha256": "d8f5ba1cded81316671c7b117bc6ea31bf302e1e396cc7f1a9e311877d203acb",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nf_tables.ko": {
+      "size": 300944,
+      "sha256": "085f9cd9e4dee49d49dcaad39c1531f696fbf90a4394a1a319fadb985d420647",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nfnetlink.ko": {
+      "size": 17504,
+      "sha256": "4fc26e2a2d1ec0e206a807d0478a22e1ea281406ba28a1461afb803f7455ede2",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_chain_nat.ko": {
+      "size": 5504,
+      "sha256": "d21890821acd9d6bd328cfaccd360abd6a684d7825c3c7bdc1afef6d39f00a55",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_ct.ko": {
+      "size": 22720,
+      "sha256": "fc5faa26e4da86183faa2cedeff5729907d4bbc0b42d565d629e7e79deda1160",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_fib.ko": {
+      "size": 5608,
+      "sha256": "698c4bae2f6d21697c0c4b653f02b3dc0d3669df9ab6201b4e6c60f9df232ed8",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_fib_inet.ko": {
+      "size": 4776,
+      "sha256": "b7fb1acaa24db073a66cffc0c211e6a8551a2bfc45e8bb08cf948ec20f6ceb3d",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_fib_ipv4.ko": {
+      "size": 7344,
+      "sha256": "dffa010b407a3465b9de758bf512af44815d9e5ab9cb5447c64ce441a3d9200a",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_fib_ipv6.ko": {
+      "size": 8248,
+      "sha256": "95b2921df42e6b3067b176aab1b63c1f457368db41128564896de17103f0286c",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_flow_offload.ko": {
+      "size": 10008,
+      "sha256": "f4d2527c55cca0018e713fb16433bf0d7be0cc6af97d5141101bd2775e2bac26",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_hash.ko": {
+      "size": 6848,
+      "sha256": "28ce9aec1e7a8ccfe4840226e70154a59fbc0191813cd58022f5ac1cb0924e56",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_limit.ko": {
+      "size": 9096,
+      "sha256": "5f3c496b14074aa97797d2f3ad06006781782de63ac2d2e3e4ef1bef257012ef",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_log.ko": {
+      "size": 6320,
+      "sha256": "b9e3700be24cb99277725c126a84604ebf95b3a256201a9bc76e485d61f3c359",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_masq.ko": {
+      "size": 7640,
+      "sha256": "194d7bd12f7908cc0b21aa8c8b0d5d583dc58fbc03170561dc93b1935d0b50bc",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_nat.ko": {
+      "size": 7440,
+      "sha256": "b2929edc4e19eb2784b30db0dd57087cd86708ef2bb8f03f9f00e17a024b8449",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_numgen.ko": {
+      "size": 6104,
+      "sha256": "47907b9ab575bed66a3e2588c0e8aacd929f8fc7aa6ef51797c2b685b64047a5",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_quota.ko": {
+      "size": 6816,
+      "sha256": "be7b175baa2315728cf869be7d096151eee93194a9d4a65bc872de9ec7ada456",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_redir.ko": {
+      "size": 7272,
+      "sha256": "bb86e54711c432cc5c0cd0b9dbdad54ba6511541f80a94613ef8b5d7cedac0e2",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_reject.ko": {
+      "size": 4552,
+      "sha256": "632a09ef668e66505923f4b2c1aef158ecbd7a655969c18173b6ffce67f55e6f",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_reject_inet.ko": {
+      "size": 5200,
+      "sha256": "56d369d6cd8f45f171aa64f18fae968bc63f032e96f213d75d410faf18c4c2e9",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_reject_ipv4.ko": {
+      "size": 4672,
+      "sha256": "58a6d48624f9633d7262dbd8dceeaca22d5b3277ecc88be2a07f22af39c5138c",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nft_reject_ipv6.ko": {
+      "size": 4680,
+      "sha256": "fd8f08675f557aa50520fb2c45568b83fd7803721209f3a0764aba25f6fcec20",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nls_cp437.ko": {
+      "size": 9112,
+      "sha256": "a5cf7a53beeef871af0971bd89c28428d34066b338644157ffc6aa2fade14b97",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nls_iso8859-1.ko": {
+      "size": 7440,
+      "sha256": "0410c34d8d869a5420b42c6bdc027a498c96139915c1f7cf332e3c62ed6d6214",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/nls_utf8.ko": {
+      "size": 4064,
+      "sha256": "01d9c85b474d55d898a4860a11eb016cc39750ed23b8b34a31386c67567ca2ed",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/ppp_async.ko": {
+      "size": 14784,
+      "sha256": "130e2fa757d10b1626cf4010807c275ee758846f449e60d3025fe54c026235f5",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/ppp_generic.ko": {
+      "size": 58152,
+      "sha256": "645ab5841e2478dfad0f870f519382be738810afbe915aef1a3abc818ff7e6c9",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/pppoe.ko": {
+      "size": 22288,
+      "sha256": "855623dc3778f4fb8334f4b177d002440aaf4d2727b9df8aee235151e8cd4e38",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/pppox.ko": {
+      "size": 6704,
+      "sha256": "ea02c4dc9e03e2c97ec269793913786adb488850a59f3a00bb721cae66fac525",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/slhc.ko": {
+      "size": 8352,
+      "sha256": "dee7bf56df287455e0e27d52f26c646093f7f1a26570107a889fe6f60f6440fa",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/modules/6.12.112/vfat.ko": {
+      "size": 24776,
+      "sha256": "4715faab866c535c74034f565c92353743e5f6a44949bada5757a189c227b29d",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "lib/netifd/dhcp.script": {
+      "size": 3161,
+      "sha256": "8e15600155a4562f538ec197b3852c04e7401e91eeb93cc9daedfce85b78ead1",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/netifd/dhcpv6.script": {
+      "size": 7499,
+      "sha256": "7b5208d7bad126359061bc1c2e6e1e75bab40ac9779070b3064ae4bada9d4de9",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/netifd/main.uc": {
+      "size": 1488,
+      "sha256": "f1a16867ac640108182e6fe2b5a02b18e66d302c55e2b9cd21ffefff3ee0cbf2",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/netifd/netifd-proto.sh": {
+      "size": 9962,
+      "sha256": "40f9c8f282e51697dffbd460d0ad903eb3461a3653c369e2363be6c0a0de8e00",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/netifd/ppp-down": {
+      "size": 238,
+      "sha256": "a61161d651c2a6602aa29a21680c25c1aa542db2719022922300db06f6241cc5",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/netifd/ppp-up": {
+      "size": 551,
+      "sha256": "db55b4544043a84312c8b23c4ccb279601dca626422e6cd0eb92839cfb7222d1",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/netifd/ppp6-up": {
+      "size": 1071,
+      "sha256": "6b09ba62b15a59bd27cc021bcdd229459f78440fd59a5ff82c5ef71e98fd9a19",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/netifd/proto/dhcp.sh": {
+      "size": 4111,
+      "sha256": "34fe54e96fddddd1f4edc4f5fd41572f3950dbe284ec72d7e5d66c1872db5b3a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/netifd/proto/dhcpv6.sh": {
+      "size": 7505,
+      "sha256": "b7b508de01b16d4c148c794e425fe6564b4334e81a5f9ae8a1bdf1622aac3bf5",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/netifd/proto/ppp.sh": {
+      "size": 8251,
+      "sha256": "8b4c7af0dd5727755a153ae7e4ea2fba849e320c2c4ac725b2854a33d3142b76",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/netifd/utils.sh": {
+      "size": 761,
+      "sha256": "994b0dcc610bb42f7b232f0001b4e28bb0598ce45beb3b0dc78f9335b7ca5cc5",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/netifd/utils.uc": {
+      "size": 2282,
+      "sha256": "9601c500d498103eb3b22010fd6fba0885840f10f32d8c8db7f05911e4aedeb9",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/network/config.sh": {
+      "size": 1480,
+      "sha256": "934f8b77f34b43ab43a890dee59e25a4465bd7ac89a07719652ec1f402667285",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/00_preinit.conf": {
+      "size": 338,
+      "sha256": "bda54f5ed277b08847cb8d04412e7b3f26f8d96bd4c0b9341c8d0eb143cbf02b",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/01_sysinfo": {
+      "size": 1449,
+      "sha256": "c82f92b5672ed68d4fe23e4eaa9c3c93fb0b92e7afa709a1c420bbfa9eee0672",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/02_default_set_state": {
+      "size": 100,
+      "sha256": "a8f3a0987269aa6ca04218a52c5cbf1f879017c9c7a17b293a08e9c9300f9c1e",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/02_load_x86_ucode": {
+      "size": 220,
+      "sha256": "af6e47b92f0bca99ca3674ba926089efed4fe8bef615a6fd5a7b453bf485c0c9",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/02_sysinfo": {
+      "size": 378,
+      "sha256": "18e49aa9e39c97650a10f6009084d77391b36a371254fb45deed4429a8f5a5ce",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/10_indicate_failsafe": {
+      "size": 615,
+      "sha256": "cee40120aca2186abdf61670f18e5b98983e1faf76cf5e568e856fb6db8b8d0d",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/10_indicate_preinit": {
+      "size": 4466,
+      "sha256": "396953fdff00780145b32b00a77f3eecfab1e44b4ca61c6b60f5645720610d7a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/15_essential_fs_x86": {
+      "size": 144,
+      "sha256": "15fc5bbdd8b2b1ae70272dccf9a2505082adaaaf226d106b51f99d99a47cb405",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/20_check_iso": {
+      "size": 126,
+      "sha256": "8a6f62c82f3f820060083098f1144c4a65d33b2dd1f92f85bbffd168cf18d03b",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/30_failsafe_wait": {
+      "size": 2740,
+      "sha256": "4b09ff1a47ba927f0b73df1c5d12ebe3ba8ee5bdbf1996ae170e9a7a63814e64",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/40_run_failsafe_hook": {
+      "size": 370,
+      "sha256": "9ab044e0d5c2211da4a912f7e98f811992017f343c31678e20b1530a2404cee1",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/45_mount_xenfs": {
+      "size": 185,
+      "sha256": "290ffae0a0dffe2facba840f0d33f3fefb339d5cf94aa8198c1b4f639e7cdc98",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/50_indicate_regular_preinit": {
+      "size": 244,
+      "sha256": "69e1044ab0ec91ca6a324b1943620e862d4c90de0ca9372c2ebd72afb2235e69",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/70_initramfs_test": {
+      "size": 233,
+      "sha256": "1533e5533b1a2a58de076144a82dd3c3cd6d9f07b5bdf96be92c6182676666e2",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/79_move_config": {
+      "size": 455,
+      "sha256": "d8a6b469fbb444ce7d1e21f068237fba435157aec12eae5c9ef8115606dc90ff",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/80_mount_root": {
+      "size": 1485,
+      "sha256": "da58cd08d9de0f9fd51fa2591314a1f32d9f8fadd6e7047a2dc716a87f3857cf",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/81_urandom_seed": {
+      "size": 691,
+      "sha256": "b399c9ba540286ead6024cf6223d37212efe0a6979f157737279f8be58278132",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/82_config_generate": {
+      "size": 481,
+      "sha256": "8161a3e6a0d906bf6e1075574f1fc00fdb0ac1bb17117d384ce13ecf95c307b3",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/99_10_failsafe_dropbear": {
+      "size": 992,
+      "sha256": "a718c9aabc500d1cd179eb315443070c8a8d5dbd4242ae1aed3b7514ea0f935a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/99_10_failsafe_login": {
+      "size": 749,
+      "sha256": "902aaa4cc4e6e27bbd785fc20d6abf749b0d276d3cec3a81563d8d37baca266a",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/preinit/99_10_run_init": {
+      "size": 152,
+      "sha256": "5abe1789dc60a74c122495476f3ba2684ade29a9f28129788e266e7533ca0934",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/common.sh": {
+      "size": 7353,
+      "sha256": "fee08a6dcea757850f9071425eaa3959568be58baade4101a8e0dc1dfa967177",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/do_stage2": {
+      "size": 451,
+      "sha256": "b849b405446a5e6b1467d67bdd712e3ade9d215c78cf2bf80264914e21dfeed3",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/fwtool.sh": {
+      "size": 4056,
+      "sha256": "46c12af239165cf612fe4d375c99ed8f210c58c616f9e7cfdfe41a354c20e2ba",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/keep.d/base-files": {
+      "size": 82,
+      "sha256": "eb1fd5825ad36a8746b4617053a0985a51dc70ce1d79fc543fa969a3d93ed38c",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/keep.d/base-files-essential": {
+      "size": 170,
+      "sha256": "b4699e3ab61442aca541eaf3266b0be739a847db5c40e2b6a5c8bfbb0d52ccb6",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/keep.d/busybox": {
+      "size": 15,
+      "sha256": "91e665c03255e038da003c0db4d9bdc67f2182928500ca9326e71bd230eec0c9",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/keep.d/dnsmasq": {
+      "size": 16,
+      "sha256": "30f2dd76858f25ff3b816d1cc675debed688637373bb1e3091a7947e281e88eb",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/keep.d/dropbear": {
+      "size": 144,
+      "sha256": "cd1167db61549cb4b1999184e39b71357f2d58b9ddd645e245aea147bbf96b35",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/keep.d/firewall4": {
+      "size": 17,
+      "sha256": "d93505f3611bd5dee85771c844a55d82bbea86a8eab3d52554ced88339a6f4aa",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/keep.d/luci-base": {
+      "size": 18,
+      "sha256": "aaa2eb9b28cc13f98a02798c74bec2d3db081cfb64cf43c42d773e17dc5f35a3",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/keep.d/netifd": {
+      "size": 20,
+      "sha256": "7d47ef3b2f2411a2dfa73ee592ff234d4dedbf1aa2b2ec6d545b8ada5bb96047",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/keep.d/odhcp6c": {
+      "size": 21,
+      "sha256": "b91e6d1af86612fb712ab05db319e8e23866d9facd9bc44f866391956364ccc9",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/keep.d/owut": {
+      "size": 13,
+      "sha256": "e4d5ec4caea27f65dd18a02faa533dd87628652084094859fc5d2063b14d7b21",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/keep.d/ppp": {
+      "size": 68,
+      "sha256": "dd422c262d780307963852fd50569ff4a2c7266d3034f97971ce96ece0dc582f",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/keep.d/uhttpd": {
+      "size": 32,
+      "sha256": "66d421048d74e49f7e98af3027f343278c75a1ce521d8bbc15dad356e7e992df",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/platform.sh": {
+      "size": 3339,
+      "sha256": "4861fa0d3805a900dd1c08bc1aeccbe05bd5e1973acc2814ebd7ab107cc4b6e2",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/stage2": {
+      "size": 4167,
+      "sha256": "c494d3cc230b30da3f5b44f6d5d97f2e05d5a4abb87259111375df69fb2c668c",
+      "header": {
+        "format": null
+      }
+    },
+    "lib/upgrade/tar.sh": {
+      "size": 2174,
+      "sha256": "3a81842277098e345af53932354abf7e30ab86dafb8887bb3b113c6e64c9e6fe",
+      "header": {
+        "format": null
+      }
+    },
+    "rom/note": {
+      "size": 116,
+      "sha256": "6872a8f54e62acb5613a43feb95dbe9222436aadce6dc2e17f9fcfe69cca870e",
+      "header": {
+        "format": null
+      }
+    },
+    "sbin/askfirst": {
+      "size": 12290,
+      "sha256": "400713042e34487c8127db21805760721008daa12e246b2385802cabeb802903",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/devstatus": {
+      "size": 200,
+      "sha256": "ed3b96a8c64f3da254932a57ece3e96b6921638bae11b8a94abc90087821920b",
+      "header": {
+        "format": null
+      }
+    },
+    "sbin/factoryreset": {
+      "size": 12099,
+      "sha256": "69432414aeefff26eb1e18a3686fa51ad934715e60aeb67a9a4cfc0175165aa6",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/firstboot": {
+      "size": 33,
+      "sha256": "8c924b3ff4ab4a74f9c388356e8ef892a5aaee0e441ee74c81843e75837d2e12",
+      "header": {
+        "format": null
+      }
+    },
+    "sbin/fw4": {
+      "size": 2965,
+      "sha256": "c240b413a4cf80617ac1a71f601d2e0edae46b0493e3c00fbe883b2446e4a1a6",
+      "header": {
+        "format": null
+      }
+    },
+    "sbin/hotplug-call": {
+      "size": 359,
+      "sha256": "6b4fb51c5f8c555a0448c85fe41077d781eca3c635cb9ffec36169c135e27860",
+      "header": {
+        "format": null
+      }
+    },
+    "sbin/ifstatus": {
+      "size": 273,
+      "sha256": "9c9261f7998c8c54dbaa06c1d78ce55a29f81f85a7befcafe19efa9a8a1c92db",
+      "header": {
+        "format": null
+      }
+    },
+    "sbin/ifup": {
+      "size": 674,
+      "sha256": "ba7de0b5df5aeafc74f13d6cb005b873e0400c0525850e1b661f1345c0b5bfd7",
+      "header": {
+        "format": null
+      }
+    },
+    "sbin/init": {
+      "size": 20649,
+      "sha256": "fa2b832561d19872d3b79eab360371cbbf6f9ed90b7b39d81178981a259e0984",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/kmodloader": {
+      "size": 24651,
+      "sha256": "93aaee329aece816dd50f25e47f41db3e91eb983e078d2f796cdd8597e2baf5b",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/led.sh": {
+      "size": 496,
+      "sha256": "285fdf8391d36d7dad1e2b008d3e71ab464ffe839fc830428cffa1677065f4d0",
+      "header": {
+        "format": null
+      }
+    },
+    "sbin/logd": {
+      "size": 16994,
+      "sha256": "7d4a738e3ebade46314b88df40d25d039ea8d6db6b33b2d87e1418813c6f3f51",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/mount_root": {
+      "size": 12131,
+      "sha256": "4108fa051cd8cb0239d994923111690b2f3b77df80551b6c3e349c866659022f",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/mtd": {
+      "size": 24595,
+      "sha256": "cb228d5fc0cfd140dd4e2e4aa55a5f1a3c221b9606c451e650d5af6147d9a867",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/netifd": {
+      "size": 229051,
+      "sha256": "295bf6bf57d55738287af7b619951bd96d8c957319cb6b7fe9505e9a9e1bcb08",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/procd": {
+      "size": 97835,
+      "sha256": "0b30110a4ca1f8797826e5e12f455e298418902ef0a619b51c266ebad595688a",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/reload_config": {
+      "size": 591,
+      "sha256": "f1527a793209e14b6325e8afd57e0e11600a285016e5b854f299a59bb6fa4e15",
+      "header": {
+        "format": null
+      }
+    },
+    "sbin/rpcd": {
+      "size": 57994,
+      "sha256": "eee003631e72fc0963356bb8d6ea974b8d2645f3296d3b1f3fbb0e20ebcd3e1f",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/service": {
+      "size": 716,
+      "sha256": "0af985e33112a7613bb6b9402413c445085cde4d76131da6088c18fc7c228716",
+      "header": {
+        "format": null
+      }
+    },
+    "sbin/sysupgrade": {
+      "size": 12414,
+      "sha256": "a24e6fec8f95643736e2b67844621f72e5f57339c5a3cfc07541f750f09d1c29",
+      "header": {
+        "format": null
+      }
+    },
+    "sbin/ubusd": {
+      "size": 32986,
+      "sha256": "9f81168df31477b241dc47273fc9ebed8dad0e0cbe36fa76c28faa00987499a0",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/uci": {
+      "size": 16395,
+      "sha256": "5c14dce89d390d4ebb08cc03a0e482501d23e4cb380f18614a9e343c0ff0cb3a",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/udevtrigger": {
+      "size": 12290,
+      "sha256": "8c2c1db283ee828e60432dc96c5aa2a56428c8c69ef8bc57b3fd38c3312e484b",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/ujail": {
+      "size": 91419,
+      "sha256": "c4fce30138625e0f8ab07b1460ac58ac490b310500f8fb36ccd8f42a8d2b86b8",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/upgraded": {
+      "size": 12304,
+      "sha256": "e63e0e817f15b3ec5e5077690f3ba645b625740240e9ff99fc7b7bd55dbe0ba7",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/urandom_seed": {
+      "size": 397,
+      "sha256": "91c097d29c20a828c8481eb4d300477fea9da345b485f716de519019a5236550",
+      "header": {
+        "format": null
+      }
+    },
+    "sbin/urngd": {
+      "size": 20251,
+      "sha256": "6d054e56b3e3afef3e2389c616e59a6f501f290dbea8ee6e5111ea12eac63677",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/utrace": {
+      "size": 24578,
+      "sha256": "f20c05f1c97117065774431ba45ca4019a7dbb2495ba580d421f0d23205dc86c",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "sbin/validate_data": {
+      "size": 12171,
+      "sha256": "71d917e0fe3fabd4687a9dc275eb2f04794a0db8a651744eff93b9d9760b14d9",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/bin/apk": {
+      "size": 231731,
+      "sha256": "80f43005c3f321669bcdc0997223c9e03a31df663eb838d9937bab51bdeaa5ac",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/bin/fwtool": {
+      "size": 12300,
+      "sha256": "8a888095531d0286af21b68134eb51df4de9e450a4d949cc41524d5a94a64d26",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/bin/getrandom": {
+      "size": 12187,
+      "sha256": "d8ccf4fd23b5ad68c0881e18d4c615d7d17c12bd7368d4b9e412d6141dfe7bbf",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/bin/jshn": {
+      "size": 16395,
+      "sha256": "cc51f43f065e16def3eb77abf91b46c605943e4c87f1e028474f88ec40c88af4",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/bin/jsonfilter": {
+      "size": 24803,
+      "sha256": "92322e856081bd39ec054a44f3567c9583458256fb155c3368d791afd01a5b8e",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/bin/luci-bwc": {
+      "size": 20493,
+      "sha256": "5e709a137dc827f5863b0f460cb26c8ddd229a27529a470aa8bfbba5493ecc7d",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/bin/owut": {
+      "size": 62523,
+      "sha256": "851ed831fe04db196379c5535d9f85802744cbafdfd4039fc53d7b8e2b728cad",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/bin/ucode": {
+      "size": 24043,
+      "sha256": "3342c26d12d19f80de99c475a6a4f9eb268ff185f6b6de9a285b731ebb506fbd",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/bin/usign": {
+      "size": 24315,
+      "sha256": "e3a2a7cb0a66e1e11d460e3f65b46a1b69b791abc38286c51e6772b0214a3747",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/dnsmasq/dhcp-script.sh": {
+      "size": 1157,
+      "sha256": "62c292e28a1d595b5eff38fcc26170ac9c7036b9631362accaa5983a4e37cf26",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/lib/libblkid.so.1.1.0": {
+      "size": 258961,
+      "sha256": "7abc002276652ab056acb3df3d292d4cf5aeeecf52b5d759ed4ace1c2d07b0ba",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libcom_err.so.0.0": {
+      "size": 16394,
+      "sha256": "78f0fec861a1d89f44c9149d11b714725bfd56cfae812d9342b0f3ef80496c60",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libe2p.so.2.3": {
+      "size": 34682,
+      "sha256": "f0b3134a9f9e74cfd37210d4c684a0fb7e1d66356bf99361645ca997b827b65e",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libext2fs.so.2.4": {
+      "size": 374819,
+      "sha256": "1b6a622f41436e617479d2153f225be58c4ba1f61307393b46969b974fd97550",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libf2fs.so.10.0.0": {
+      "size": 98333,
+      "sha256": "4c320c539f7b44b97fa291e58ff300782352571b3319773fb740fa7df719eae7",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libiwinfo.so.20230701": {
+      "size": 65559,
+      "sha256": "25fe0168a1de92dd83e2ccb714514138f92ff89a39c8d0bcd8a589b808b752bd",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libjansson.so.4.14.0": {
+      "size": 86107,
+      "sha256": "3ab6ac8a043f8771ed1086381db3aef112b11e962707a0e3921c482f406e2043",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libjson-c.so.5.4.0": {
+      "size": 73798,
+      "sha256": "a777a7368e30c3a62297cfbba5912055168c4554b47610026292ddd87c08be90",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/liblucihttp.so.0.1": {
+      "size": 20482,
+      "sha256": "79d5e916790e4fe69499ac60753717c8d9f6a2a9b55f255aa3f5c40f3fde349e",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libmbedcrypto.so.3.6.7": {
+      "size": 450859,
+      "sha256": "87f9ae10d87fcfd05c3fe58b02879e214b6df83b06eb93c88d37e226c6af213f",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libmbedtls.so.3.6.7": {
+      "size": 188419,
+      "sha256": "97519ce3a91b954c9354a10e3fcced425726b45118bccfbbcf0656607567fac5",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libmbedx509.so.3.6.7": {
+      "size": 77827,
+      "sha256": "953b27fcdec255f8a070359aeab6dd3e7ac4638d464a96f97262f2b563448499",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libmnl.so.0.2.0": {
+      "size": 20482,
+      "sha256": "a4a3e0f6b48449696f27239593354444f2a0bb776fee88a8a00883a8fc3b615a",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libnftables.so.1.1.0": {
+      "size": 783595,
+      "sha256": "089a63596806a8c5c76f679386716536b982a0dfd2105327946f6de349a389e2",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libnftnl.so.11.7.0": {
+      "size": 174666,
+      "sha256": "c28ba42d56f444b886280872646ade20f4c5ae7246adaf0e39a5f0cc5ce111f0",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libnl-tiny.so.1": {
+      "size": 37586,
+      "sha256": "26b7cf0693c0f68770d8df814a0a8fc1bf54a7c84280f05072af53d20030485b",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libsmartcols.so.1.1.0": {
+      "size": 135177,
+      "sha256": "fb2719bdf20e521fac28438f48fc150352dd15c15b2e258dc4a5836a74f5ef8e",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libss.so.2.0": {
+      "size": 24588,
+      "sha256": "f4735920229e4da24cd6d1cd2e7bbf9400f9d8bc126832963fd469a3fb35cec6",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libuclient.so": {
+      "size": 28674,
+      "sha256": "dc2475d2882bab3187ad3c2d43dc42ff5311c0df83effacd4a43afab436680ea",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libucode.so.20230711": {
+      "size": 160347,
+      "sha256": "d20aa7d509e525df26e5354735a51ab038ce1f8e91d993424accf823db587b1f",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libudebug.so": {
+      "size": 12361,
+      "sha256": "ee2a6c38e0c634bda6905ceebc3fb8846e359ce1cf6b824c2874481a20f4dcaa",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libuuid.so.1.3.0": {
+      "size": 28741,
+      "sha256": "ca40d6c64da199eba93b8f374f876225a0a283d9f94a6c15ddf56ad2354cde05",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/libz.so.1.3.1": {
+      "size": 77827,
+      "sha256": "8bee26b23ad58457139c40cbc4403e4a0227da4e273d97a63ca06610e11079e3",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/os-release": {
+      "size": 606,
+      "sha256": "bb4dd067d473f255dcbb2ee8d9b13228dcc85cf33132ebf76625097cef0f73e4",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/lib/pppd/2.5.2/pppoe.so": {
+      "size": 29858,
+      "sha256": "067c75388071649b681a9c8fe1385269ae8ebcb118be3f1ca9d9143318788bad",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/rpcd/file.so": {
+      "size": 24786,
+      "sha256": "317db02229bf23795a8e96aae7b407c63d95da5df92ee094a5a2e3d528122fad",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/rpcd/iwinfo.so": {
+      "size": 24786,
+      "sha256": "2a2a500bd02cfd1d1652a2e991208993c29a0aa39162b285154fa200ff4a6018",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/rpcd/luci.so": {
+      "size": 33074,
+      "sha256": "e6f97d4addf944d14edf2d3724e762d82cd9d8f2e5904134ab0e16e612a03211",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/rpcd/rpcsys.so": {
+      "size": 12498,
+      "sha256": "ca19a552398a7af6a6312be955d37957ea363fd5998cd913f4238d014b18d84d",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/rpcd/rrdns.so": {
+      "size": 12498,
+      "sha256": "d273a2b47d64e39d3d497199c309405109b573570cab6ab2d326dbbd1c6eb9fa",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/rpcd/ucode.so": {
+      "size": 24714,
+      "sha256": "eec8f0fa32892fbae72dc568453a06150194cc287d445bc0f59eeabf4a3bd592",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/ucode/fs.so": {
+      "size": 36866,
+      "sha256": "a0dcebec400c1a8b70fdee0b5b71e1bf7be4a8ff291ee965a5cf0a99723ec8fe",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/ucode/html.so": {
+      "size": 65539,
+      "sha256": "9e1cc93f546866337d2c54b3735b0ae8a75396ddeefa89b4dcd1cd95b59dea69",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/ucode/log.so": {
+      "size": 12290,
+      "sha256": "3546dea72aee4a72813443d62002a84ac7fdd6846803b6215e08107dfc96e7d4",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/ucode/luci/core.so": {
+      "size": 24578,
+      "sha256": "88733ac87f14b618d27a1f66b4cae33538213039a47f3a03949c529821acccf1",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/ucode/lucihttp.so": {
+      "size": 12290,
+      "sha256": "9b48e928f99e41f1d7db58d92a5eba3b56277c57c538d16f13ffed3be26ebdd4",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/ucode/math.so": {
+      "size": 12290,
+      "sha256": "7d6dc334ade02758ad53165135a6431c70e6907725e582748627b2e7145786c0",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/ucode/ubus.so": {
+      "size": 45058,
+      "sha256": "fa2614f45baea10e54abfb6aa048a8fde7f64d555507cdeb24fa3f88c26628a6",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/ucode/uci.so": {
+      "size": 24658,
+      "sha256": "fbedfce3bc93936faf8f166269942d9795ec9a143cfbb80876add6473de01d92",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/ucode/uclient.so": {
+      "size": 16386,
+      "sha256": "3937b61a40fbbd36dac873c946b23dbf704ac54ff6c8ab0c60cfcd5efdd285ed",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/ucode/uloop.so": {
+      "size": 24578,
+      "sha256": "8c54c97c8cbd4b4048c8865b7329a6e406bf8f557dcb58df15ede992d3d368e9",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/lib/uhttpd_ubus.so": {
+      "size": 24698,
+      "sha256": "fcbcda9f55b528b64cfc9d138400591afff5d080709369ddb3d8d0bcd0061887",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/libexec/cgi-io": {
+      "size": 24707,
+      "sha256": "632c5d0aa5a118fe6c85251ae8657509a6b212ffc2652fa69a9431fddbd704ff",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/libexec/login.sh": {
+      "size": 290,
+      "sha256": "8f227ddfd76178caa9f247a5ef85e69ad13ba62ce216616dfad278e387e6ad40",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/libexec/logread-ubox": {
+      "size": 16393,
+      "sha256": "ae85e797f38622fd4f2ac4df078b34a888cdd4d2791ec2d3fd2e4af8e034cc70",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/libexec/luci-peeraddr": {
+      "size": 1365,
+      "sha256": "a1a26b4cb688e2111ac0d3e9e504e509436582858165f41cf72a974db6f726df",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/libexec/network/packet-steering.uc": {
+      "size": 5980,
+      "sha256": "f3621cb1b931cdff9f5359f9de043370f4c0014771a893a0f9324a4633026e60",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/libexec/package-manager-call": {
+      "size": 2542,
+      "sha256": "3cb9f991ce4ca92ef4c394ae663e513e3154ac9984806118cc061c735c2eb1f5",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/libexec/syslog-wrapper": {
+      "size": 267,
+      "sha256": "771aa3945463b07993e30762a2ee39376b710816e4ee317a101005b98b8e57a6",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/libexec/validate_firmware_image": {
+      "size": 1647,
+      "sha256": "344d0f57b3af9ee13bb1fb4e64eca931d431b3c5157076d693d72a585fc46d43",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/sbin/addpart": {
+      "size": 20489,
+      "sha256": "943da7bb056513b3b4c8f712fe06ae2c92077d8df447081153b3e1a520273177",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/delpart": {
+      "size": 20489,
+      "sha256": "e65a0850dfe82f44d9d05de9b55824bc518a388a773ac998f3b9f5a4b9870ee6",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/dnsmasq": {
+      "size": 269393,
+      "sha256": "a144a88ad11e7a6886155cff34e939663cb3ac6e74453fe73064e9c3024ac02f",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/dropbear": {
+      "size": 214035,
+      "sha256": "b85b97f595b5ea40688fe571f5d58b7ce0d51c118e726ba7329e075106ff9448",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/e2fsck": {
+      "size": 280707,
+      "sha256": "ae83980b1eaa3bfb41757bdd9fc24a8fe06053d1b9686c24b5104e37e7cc3b13",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/grub-bios-setup": {
+      "size": 769062,
+      "sha256": "01a8ae1871e1ff68b78f072368b2211882890bc6e5fd9b434f800d7233ba4933",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/mke2fs": {
+      "size": 106754,
+      "sha256": "63dbab019b72f32c6649a825930fd9eaab06624bbe57f38b66092f9347c4484a",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/mkfs.f2fs": {
+      "size": 41611,
+      "sha256": "50ac5c453b2de56fda05307df223ac7a9e4ef4137a42e90a40c3887b708ca934",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/nft": {
+      "size": 16091,
+      "sha256": "4e61e7400f3b104dc582b1a20c302b71b65baed9afdf3f4e0222d68a42d85b18",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/ntpd-hotplug": {
+      "size": 265,
+      "sha256": "28cec01c991c59a158aa5e4c75b05b987a2842e3bbf431317a4f890349ae6887",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/sbin/odhcp6c": {
+      "size": 75771,
+      "sha256": "a84066aec33d669608b9f5f1c2fdba44d7bdc710d83e692b375955460860bfad",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/odhcpd": {
+      "size": 107881,
+      "sha256": "86ec207e19d3a92d215069881e04faaf02105fac032bf001107a3811bd97788e",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/odhcpd-update": {
+      "size": 135,
+      "sha256": "1a29b066be81007cbc354b311fd30f30d625eb82754a2abcd3b207115da450d5",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/sbin/partx": {
+      "size": 106512,
+      "sha256": "80145c693a44e685991cf24f28117912b9298dbc1f366fb71bba721657fd66bb",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/pppd": {
+      "size": 283908,
+      "sha256": "63ffeedd08eefc1fafbb16c2f6c03ca6748d49bb3808d08d635151084eb20d8f",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/px5g": {
+      "size": 15931,
+      "sha256": "f817c6d0094f18b90f2ce5d102f41e27a9c84e69951c99ffed9339f017fc1fc5",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/sbin/uhttpd": {
+      "size": 62442,
+      "sha256": "1cd2275e98240be511a2e2381c028cedc2e754132c0cf8fd60d287b8bc75ba2f",
+      "header": {
+        "format": "ELF",
+        "bits": 64,
+        "machine": 62
+      }
+    },
+    "usr/share/acl.d/dnsmasq_acl.json": {
+      "size": 217,
+      "sha256": "2d412bf29ea25d9dd51dcdc77884e3fe21b91e4ce3e0125ec8749d1799aca39d",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/acl.d/logd.json": {
+      "size": 43,
+      "sha256": "ea96ec489bff2eca2883ace5482d68248991e8549c369148d35f0ec7a8e78167",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/acl.d/luci-base.json": {
+      "size": 91,
+      "sha256": "6e721dcc59cb96de30abce6aca712752c3fbee4c57e0b556b8eb2434b645590c",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/acl.d/ntpd.json": {
+      "size": 84,
+      "sha256": "647d0eba0d614e5be1631cfe7af98dce5453f7cdd57e3088dc2655249634bd1e",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/dnsmasq/dhcpbogushostname.conf": {
+      "size": 340,
+      "sha256": "a9fec9132087a29e864e5cd22ec849e8d7f65056ecbaa2f5e4a021626ea46f85",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/dnsmasq/rfc6761.conf": {
+      "size": 311,
+      "sha256": "0a12cf2bca81cb16a86829502cf94bdd3cba110e73ce6a49990e775a480d768a",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/helpers": {
+      "size": 2195,
+      "sha256": "99c1a87f977bb51c13ec3b981c8f02e57308ef5d5c4b3b0877d50da8f7d1d4fb",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/main.uc": {
+      "size": 3016,
+      "sha256": "b1c8d293b16e6103ee279026fd06fcc5876b4629741080912420fb073b4f9848",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/templates/mangle-rule.uc": {
+      "size": 4343,
+      "sha256": "1f5711f31399c1dee8d84c3faaa2a107ab4c3da50110af26db9cec381a9f9a6a",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/templates/redirect.uc": {
+      "size": 4700,
+      "sha256": "a4a27d3549f8969ef0e12c03556ba88e7ed7180b8642697d3a7224d665b599c7",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/templates/rule.uc": {
+      "size": 5331,
+      "sha256": "9c5bbd3970135fe150730bbbf37db6584a554f755c9b520e118e9cbf347a3402",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/templates/ruleset.uc": {
+      "size": 15037,
+      "sha256": "3c67659a861500b4bcc3fbc058790c7b40adf5ff861ff9c87584813fb325805b",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/templates/zone-drop-invalid.uc": {
+      "size": 614,
+      "sha256": "3aa2d0a2b89cd2b2d32f2fd6753d045bf9eba89adeb3c44330326f8e75f23523",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/templates/zone-jump.uc": {
+      "size": 360,
+      "sha256": "77e8b804213ded857d1628896b5de05c1267cb2f4d4aa252ba24d9668d1f8777",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/templates/zone-masq.uc": {
+      "size": 933,
+      "sha256": "0260f037b1c2ec33389a3764ac63bcb63ddc32751bd3cb65f6a43546d1a9cb8d",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/templates/zone-match.uc": {
+      "size": 856,
+      "sha256": "8bd891b14a94b6b32c5373d9caa467e54880d722683bdf7d84fb173c1fb0bacb",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/templates/zone-mssfix.uc": {
+      "size": 404,
+      "sha256": "3d40bfbc00735a037602e80f2536fa2ece1b70f49cc8a61bc4d84391f4293359",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/templates/zone-notrack.uc": {
+      "size": 864,
+      "sha256": "7678213f9be65832e405de34ae116e6898df74d653c976a03e81ecc8b5751e54",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/firewall4/templates/zone-verdict.uc": {
+      "size": 907,
+      "sha256": "ada10cefe077ad3a060f008d245515573ff26bfd93ccc6287cfe695b4fb2b0e7",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/libiwinfo/devices.txt": {
+      "size": 18231,
+      "sha256": "dcaaa350ccc73b16341fc792d712f5b45c546344c3dc7457d141c5f2b3a804f3",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/libubox/jshn.sh": {
+      "size": 7569,
+      "sha256": "89fb5871dc9f02e952168da2dd311286d5a2fdd4dd39558557611063129c4fec",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/luci/menu.d/luci-app-attendedsysupgrade.json": {
+      "size": 591,
+      "sha256": "2d448f2ce864a2499b53abac4ce9aed5c1e9c0e4515aad9c197d1871d4b3c296",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/luci/menu.d/luci-app-firewall.json": {
+      "size": 1241,
+      "sha256": "6af5ecc3f9243900a55cca5b8625656e3f8d6318b512121652617ab8d61bdd38",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/luci/menu.d/luci-app-package-manager.json": {
+      "size": 207,
+      "sha256": "d87f62c135949edd80f4e5ff5b76416132dedef6c8058260737d3a3b62135241",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/luci/menu.d/luci-base.json": {
+      "size": 2557,
+      "sha256": "8490166253a477e5755c053d6eb76b025c3d6f89c0016b41b6d54de8e2237faa",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/luci/menu.d/luci-mod-network.json": {
+      "size": 1868,
+      "sha256": "8a21b253587d246218c1614d576d4001c451b69b63c920cdb3e0663e3aeb77f4",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/luci/menu.d/luci-mod-status.json": {
+      "size": 3323,
+      "sha256": "93801ac0e9d9ee4573edcf352278d3d23b55604d412807d94f6dccd1d446ea21",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/luci/menu.d/luci-mod-system.json": {
+      "size": 2815,
+      "sha256": "6ba103e908d9ac10c778e2682be59a430fb2efbe34bcef36ae9df7a1c871e8e3",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/nftables.d/README": {
+      "size": 991,
+      "sha256": "8e1a0f17950d8ac4f3bdcc33e71a30990aa4c74a3428c18efd07dfbc7c5becf8",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/rpcd/acl.d/luci-app-attendedsysupgrade.json": {
+      "size": 538,
+      "sha256": "a9df4afe172faa50d14f87f2a6dc1ec977957d4149c64c52545d7e78d30199ca",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/rpcd/acl.d/luci-app-firewall.json": {
+      "size": 411,
+      "sha256": "6ccca3e3c7c4e7dfc3ba5836fe11bf8f0f786e8eca7814e6eba7095a36641c08",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/rpcd/acl.d/luci-app-package-manager.json": {
+      "size": 1279,
+      "sha256": "f9fe60400cecbbaa92430183e5b1505a523de0ccf17960022b6c298d4b44ea49",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/rpcd/acl.d/luci-base.json": {
+      "size": 1014,
+      "sha256": "1e571671df667e8cdb09e4905f47bce0a37b81d8166d6bc654c155bb30e8f4c3",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/rpcd/acl.d/luci-mod-network.json": {
+      "size": 2145,
+      "sha256": "38ba28adae3cfd5fc9241b7abacc8b441078cc9ff57da70a85241fdaa63b426b",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/rpcd/acl.d/luci-mod-status-index.json": {
+      "size": 1535,
+      "sha256": "38fefe76231d53eb236940b83ef7eabd5cceb70164f1245ad0dd45251abebb61",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/rpcd/acl.d/luci-mod-status.json": {
+      "size": 2511,
+      "sha256": "be0441526a4e288399f80f0f081722ddf188932a4bf33f3cbe7044f694036851",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/rpcd/acl.d/luci-mod-system.json": {
+      "size": 4714,
+      "sha256": "16a24f388ca457758afbea4ff2283ad5984b0146d01697a6955ea84f42cb7924",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/rpcd/acl.d/unauthenticated.json": {
+      "size": 179,
+      "sha256": "f9ffec0554e0dd2e429f7c1fc843393c6bd97c4af843ba8f4c0d1020a7d22a67",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/rpcd/ucode/luci": {
+      "size": 16161,
+      "sha256": "6f9d972958d9cfb8a7ba421f38f0a5b03718ffeb0e30d460b64c9faf725fc54e",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucitrack/luci-app-firewall.json": {
+      "size": 105,
+      "sha256": "8e28fdba88654a75c180774b616d79efa04d98f4697a9e07935f681d519c2e93",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucitrack/luci-mod-network-dnsmasq.json": {
+      "size": 71,
+      "sha256": "1348c28806be47f96caf5818930af9d8ffe38ffab830a9b81254df807c2a95e0",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucitrack/luci-mod-network-interfaces.json": {
+      "size": 72,
+      "sha256": "9ba829cc03f0b4165fef4cea2b46eddd3c0a6f8d1b249676184a5896c2a465bb",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucitrack/luci-mod-network-odhcpd.json": {
+      "size": 43,
+      "sha256": "7a4a38ddce5f308760b284aac772f73b1dcac3d71835c3608a1b5473d59145ef",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucitrack/luci-mod-network-wireless.json": {
+      "size": 56,
+      "sha256": "69404e8c9df9baa5966b25b72edaf30d193b52c2863f56d0d8ff974c6a223e19",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucitrack/luci-mod-system-dropbear.json": {
+      "size": 47,
+      "sha256": "fcdf5a51db4af515d38c82bab206ab3395df6a88b03d7fa6fb3bf16ee9a904c6",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucitrack/luci-mod-system-mounts.json": {
+      "size": 53,
+      "sha256": "bc4423a77d3636e63df5992b552fbac295e03daae989d1ba5d6739e124d9efc4",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucitrack/luci-mod-system-system.json": {
+      "size": 123,
+      "sha256": "63293bf10db6594e365a605ef9991f6efcca87be403701cc30f9a35afa17c878",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/fw4.uc": {
+      "size": 79886,
+      "sha256": "148ded17db6a8984e97875c8e60ed7e4ab4c475fbd84a31bba6b543190b4e524",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/controller/admin/index.uc": {
+      "size": 4033,
+      "sha256": "7d7a5dc3e694ad232e4e0f3d01db17c2f5502338aa8c4fc44fa714b0b1147620",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/controller/admin/uci.uc": {
+      "size": 3304,
+      "sha256": "ac75cfef7d74f87ed7f957778004a7bf486c76df699398c215795b4947e0c93e",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/dispatcher.uc": {
+      "size": 23113,
+      "sha256": "4f9923cf569aeebb956343d208bcc38f40d8a26d2f46f12c5539a9582fa4f037",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/http.uc": {
+      "size": 13202,
+      "sha256": "68f8a7dffc7bccdfe98956cb3b6e0e087592c86049a2b83d061e5be3585fa5fa",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/runtime.uc": {
+      "size": 4631,
+      "sha256": "b15afce07020e2a7ad50718d49a874da30d0582ede7de65e54acaceb6e9d0926",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/sys.uc": {
+      "size": 3443,
+      "sha256": "0380fba5d843a8950bab0ef70982cb40ab8f475e8d267c873e4199a736b55656",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/template/admin_status/index.ut": {
+      "size": 1626,
+      "sha256": "652842b1e54f8a2904458ae1f5693ddfc68b97f106d8b8ff48a4d8747d673019",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/template/csrftoken.ut": {
+      "size": 603,
+      "sha256": "a2f223208d9ff2c3e1bfa808f11d74636028b4902973afb5b7f336328f7e2160",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/template/error404.ut": {
+      "size": 435,
+      "sha256": "8fa2306435be3aca3ca59b09adaaa0190292c6cfe2fecda9df4eb3eeac5b8552",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/template/error500.ut": {
+      "size": 1127,
+      "sha256": "6c7a519229524d7a34b18c5da97cb8b05f622ee0938fe1a4b2d2516a6adf1887",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/template/footer.ut": {
+      "size": 1271,
+      "sha256": "5625f938d625ff406e53434d37aa7643cc09e11f74379887a4ba154021240495",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/template/header.ut": {
+      "size": 1055,
+      "sha256": "565b46948eec24b579210bbaa4b63ce517e44ef63c6da757db4db2a6620a32d5",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/template/sysauth.ut": {
+      "size": 2096,
+      "sha256": "8c1dcf98cd29410021ed4f5f9dc668f8c70c0227f39f97f60f7205f9d52fa5bb",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/template/themes/bootstrap/footer.ut": {
+      "size": 671,
+      "sha256": "b5cb417ca73c02226679ab2412e272dcf6851eee134c521fc316c39a81ecfa4e",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/template/themes/bootstrap/header.ut": {
+      "size": 3705,
+      "sha256": "ff7b617ed5bccdfc19dc415d86d0ef34d67e1b97f8440eac443b58a6a3ac2308",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/template/themes/bootstrap/sysauth.ut": {
+      "size": 1345,
+      "sha256": "7e4702c063c95734ec3157121dc59802ff51ed2c1b73c405cd9831ddd2e0c337",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/template/view.ut": {
+      "size": 231,
+      "sha256": "785bf7d4cceb5cdd9f113cbede0bde5b69e35b69cc1b51d2e498665d50091d62",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/uhttpd.uc": {
+      "size": 204,
+      "sha256": "a2b2694f52c021af16dd06ac8c988b8a0a726d9e8186d308708268ebb8849493",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/version.uc": {
+      "size": 100,
+      "sha256": "9f1d546d435a972adddc6ba95f94b9a2eda12bfbe4eb2687514ed03920972258",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/luci/zoneinfo.uc": {
+      "size": 15882,
+      "sha256": "54162a073660ea65706aa920a10cfbd3ee4d345e1e4ab3bed8a8d56c9cab3863",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/ucode/utils/argparse.uc": {
+      "size": 8641,
+      "sha256": "d78019c5f19e71694d83ab38e9958275fc466b557b777f2b884705b24f3a97a0",
+      "header": {
+        "format": null
+      }
+    },
+    "usr/share/udhcpc/default.script": {
+      "size": 1348,
+      "sha256": "ef25c434f69211932e9bd2e4f5eed92ba2461a4b4d08e343f390ef08e274bba9",
+      "header": {
+        "format": null
+      }
+    },
+    "www/cgi-bin/luci": {
+      "size": 660,
+      "sha256": "aced6c9b2e621bb6e1dd1bb7d675925e9325ed901f49b1aabb0696a06942dacb",
+      "header": {
+        "format": null
+      }
+    },
+    "www/index.html": {
+      "size": 664,
+      "sha256": "f68138db6165da195c2b8347ebdfa43b1c1a13e1c96386d2abed09578cb06b30",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/bootstrap/cascade.css": {
+      "size": 44042,
+      "sha256": "496599c9c56d3f2fd4f5701398bd2190a7d61576df1f0a17c7adccd20a20768c",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/bootstrap/logo.svg": {
+      "size": 536,
+      "sha256": "85d1806f11e04c0a3bd7e14a2bf1b0823e14d9189d68fc2812aa6ad13a294164",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/bootstrap/logo_48.png": {
+      "size": 2337,
+      "sha256": "c4dd3d11f2193a9f9a759064bd93b1d981958faeb7701c2cd26a342b600b674c",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/bootstrap/mobile.css": {
+      "size": 7249,
+      "sha256": "501145c198d3f6e2950ecad01a42d1c5011b5a46472e3a88d1bd80a43bc9e9d5",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/cbi/file.svg": {
+      "size": 389,
+      "sha256": "6c56e7048a66c81ddf573b73e2c949e85326820b27b4a4e3199e0a684d0a8cd7",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/cbi/folder.svg": {
+      "size": 415,
+      "sha256": "761da288f954432a31a681dd884fc71c4f3d62dc8cd4bfe7501351ed3aac4742",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/cbi/link.svg": {
+      "size": 444,
+      "sha256": "847f8b911315ecd62475a5cb9461476cc82f3ba093b89be467bee5c35ae0b4a4",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/cbi.js": {
+      "size": 14351,
+      "sha256": "0102055c56e2e0bf7e190eb1df37f5bc4e3be13afe1fb11e4d1276d3d35859de",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/firewall.js": {
+      "size": 9989,
+      "sha256": "477a8ef874a2e2a14c2db0a1d6d788230ebfa3010e13e67f1b75bae08a10b43f",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/form.js": {
+      "size": 67789,
+      "sha256": "b68bebcbb5eef7256790b9dcb821bf6b1d4104b72fb076dda2e67268d7254787",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/fs.js": {
+      "size": 3727,
+      "sha256": "0ff47901df6a1d59e1f30a5d25ccca76477c64aa041209ed5c396cfc4044ac26",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/alias.svg": {
+      "size": 11047,
+      "sha256": "910d27f19904f5c92ac7e04cf5528bdfe140c3c1f0757c5daaf9119caf713831",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/alias_disabled.svg": {
+      "size": 8465,
+      "sha256": "d4cb046af1af57d44d0306ad2905913f8ec6ecfc431a092c1866c76f51ccecae",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/bridge.svg": {
+      "size": 12668,
+      "sha256": "6b0beab07eff364db06b7691cbb244d7745d9b65e82b6aef98ae80e0ff35beb1",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/bridge_disabled.svg": {
+      "size": 8591,
+      "sha256": "ad014a00a590a1bb1ba4a3290bc26e1583119c0a4f1c8b00b37af1dc3176fc96",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/ethernet.svg": {
+      "size": 8877,
+      "sha256": "09f641e3f7ed09ec2e4761ae10119a081df6d6c5ad65cba6461367d53444a8eb",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/ethernet_disabled.svg": {
+      "size": 6297,
+      "sha256": "62c911536d685a069b22eef8f34138dfaf5966b1169dae5d52190432cbefedb4",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/loading.svg": {
+      "size": 958,
+      "sha256": "c5eee38d0b9a5fbbb2578860773c93ee0bb6c67d94aa4096aeecd8e4e5253f2e",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/port_down.svg": {
+      "size": 6297,
+      "sha256": "62c911536d685a069b22eef8f34138dfaf5966b1169dae5d52190432cbefedb4",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/port_pse_down.svg": {
+      "size": 6501,
+      "sha256": "1c9f329a37fff3500629558c7d1f3bcd38e58a15e3e08793c35435b9a4041d74",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/port_pse_up.svg": {
+      "size": 6094,
+      "sha256": "e9c0293826d8ec8bb64f99b4255738e7b6adcf8b1eb93ec1c8082f5348ebdd2b",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/port_up.svg": {
+      "size": 8877,
+      "sha256": "09f641e3f7ed09ec2e4761ae10119a081df6d6c5ad65cba6461367d53444a8eb",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/signal-000-000.svg": {
+      "size": 5857,
+      "sha256": "991ebf9d731a22d22d33295d9a284e5f11080c3b86bb431226b6a84ad09da9eb",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/signal-000-025.svg": {
+      "size": 5935,
+      "sha256": "74220b08998d567588bca26e2091969b8fbc35a71434f2e87918ccab76631211",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/signal-025-050.svg": {
+      "size": 5975,
+      "sha256": "62d6a042754c1129df5fb942d4426ad9c21462c873a2c517115cb2ac97cacb5e",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/signal-050-075.svg": {
+      "size": 5935,
+      "sha256": "787500f90598e9df8e17f7494f3b37517c75737f0450cf950bfef263a297c00b",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/signal-075-100.svg": {
+      "size": 5860,
+      "sha256": "80374da42a9be950c818538fa1c772cc8d296d034157ef698d4d6dc2775ee4fe",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/signal-none.svg": {
+      "size": 5313,
+      "sha256": "f5686a97bb081997fbc499f07c70c6bb68ea7c8b17115f4ee6b21cdb7212cdf6",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/switch.svg": {
+      "size": 14441,
+      "sha256": "a05f725c38858d38e0b1ad2206e7586d4ec16af8b73b25d6f178ebb76fbe0efc",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/switch_disabled.svg": {
+      "size": 10715,
+      "sha256": "5a61c9df992a30844a7984cb3e344c8990c28c9dee79e9aadcd10988066ad284",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/tunnel.svg": {
+      "size": 26342,
+      "sha256": "d5d3e6e953e34a2bedc6fe28dd0289e0cd74b842db957178ae9635711e514b9b",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/tunnel_disabled.svg": {
+      "size": 23465,
+      "sha256": "33e98d0460b764f8744833427b7be6cac10fb8c6e0341c420741f5f459a7f3d9",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/vlan.svg": {
+      "size": 22557,
+      "sha256": "a4e2b3c31fce02ff5867fb7b1402373732e1447273be652a4b22d4852d3d15f3",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/vlan_disabled.svg": {
+      "size": 23034,
+      "sha256": "43d539f7f4e2c1983926799cc38825bc505da6f9256b78a2bc18326f357989f9",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/vrf.svg": {
+      "size": 13140,
+      "sha256": "f0cbe27a70021ee726f7e198e2bba9edf1d461a6c2fbe19e8ad147b050f99af7",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/vrf_disabled.svg": {
+      "size": 9217,
+      "sha256": "08592b807af5498ddc115fd60010d7b3966f915632e716b022e36be130b126e7",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/wifi.svg": {
+      "size": 4449,
+      "sha256": "1580da78bf7085a27defd9ee4fc97c7ae7e56e1ddbcacefe99188741775c1c95",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/wifi_disabled.svg": {
+      "size": 2980,
+      "sha256": "f351bbbec28c125821eb6f0cf7b4f01c228d7cbd2405b236ea0be9037f8b0bc9",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/wireguard.svg": {
+      "size": 15523,
+      "sha256": "de5c40dad543abf8624e65b0c337571236843423f2c4ecc0070f1430d7a40f06",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/icons/wireguard_disabled.svg": {
+      "size": 13378,
+      "sha256": "5dfada0a8fe865512a4a220659eac22d874e9bcf2996b1c86223ab9809e06c44",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/luci.js": {
+      "size": 29565,
+      "sha256": "c2df9f2291cdc6f4c74f8ec819545fbf44957053033f3362e80eff3794a96e1b",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/menu-bootstrap.js": {
+      "size": 2162,
+      "sha256": "3c523d0a28a04844a50f9aadcd266248350202e5e0ec2b4194d21d8ffcc5389c",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/network.js": {
+      "size": 47834,
+      "sha256": "ff9d239a47b0a8a1a296c25109f6595f9d57eaead5fc00ff7860a501d694d158",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/464xlat.js": {
+      "size": 1001,
+      "sha256": "7e49dae2dd47d1f5fabdd1e94332e9f1fd8c15a3323e08dd69079b9527311d0f",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/6in4.js": {
+      "size": 2738,
+      "sha256": "3b579809a62fd60f9eb37133fa6d3073182371932c7e89e741189dabbdbcab2a",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/6rd.js": {
+      "size": 1844,
+      "sha256": "0a67cde89bbfb5f135a5072e2b2ff0dbb1916156bc0066b2a6d64d3ab3c53a02",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/6to4.js": {
+      "size": 1140,
+      "sha256": "7c5fc35406710136adb79682997be2bb51f3d5cd99837c2795dad30c5166e779",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/dhcp.js": {
+      "size": 1882,
+      "sha256": "d432c296ece249b2981d89a9f022398ca0ec81967b47a1ceefdb8a79887ad031",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/dhcpv6.js": {
+      "size": 2050,
+      "sha256": "90286e57a2eba88e457dda200432d66e257f18a09e42ec8ae6cc416a2398e6a2",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/dslite.js": {
+      "size": 1730,
+      "sha256": "9597f72175fd3712453ded10c3515bdce2ac9293df1f42537a9afdf8b9aa356f",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/ipip6.js": {
+      "size": 1964,
+      "sha256": "6c4bc2388345d5caf41a44b45bb49c2a737ecf83e8249fe271979093ed18d7ed",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/l2tp.js": {
+      "size": 1310,
+      "sha256": "b5f08e02777c8f9fb1ab77b4fd678fb56d3a56512aad7fac6bbc6ad6d6f2b575",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/map.js": {
+      "size": 2463,
+      "sha256": "794c77790d98918fe4b7b5f154933ade0c957afd1b1edbf09e4eb117114567fd",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/none.js": {
+      "size": 116,
+      "sha256": "d6d321ae2cdb5078d15ea0cd5646ec0534e89480f3260f625371c75517dab696",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/ppp.js": {
+      "size": 3941,
+      "sha256": "8f414faa2f896f147c10fd71a7b408e755eeb103b7d42ecae9592c607d5caa67",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/pppoa.js": {
+      "size": 3639,
+      "sha256": "8b4bfb0c870b3f45c94076cb112212d0962eb4143b8a4067ec06f414bda48d37",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/pppoe.js": {
+      "size": 3626,
+      "sha256": "15bb756a168f6e606d7fddb05b1a684e97a294cbe3bc0903af60305cdc429a2a",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/pptp.js": {
+      "size": 3254,
+      "sha256": "d6c3c7ce7d13c006de9732bc63f471287009506cf141ec656393c342f4d55dfe",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/protocol/static.js": {
+      "size": 5156,
+      "sha256": "1223d51e6e3fd69b82c5c55e1b2b1fcaf5872f69334d107a888d30fd86642071",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/rpc.js": {
+      "size": 4089,
+      "sha256": "97e31859f85c3f4e2ad506b0edd88e0efb4b87109a8830b0892110b9026d4ba7",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/svg/bandwidth.svg": {
+      "size": 1065,
+      "sha256": "428952de7ccc917962976e986c592286a3007ede906c24737294b825d1b49bc8",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/svg/channel_analysis.svg": {
+      "size": 1677,
+      "sha256": "60af494f0ccb0a91090809abbf50e4f4f2c8363676189a96a0b14fd0d4eaed48",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/svg/connections.svg": {
+      "size": 1162,
+      "sha256": "4d86cd04ad441e69b4a8cc7a3f981537583a2409067dc1169202b4bf9a2bea30",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/svg/load.svg": {
+      "size": 1187,
+      "sha256": "7ca5af93823d258f1daeef6ebf101c17cc9988617537f3d9d384fc66ca0aee24",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/svg/wifirate.svg": {
+      "size": 973,
+      "sha256": "b7c402dc75654fdd0265dd633f9cf1812e25c0b647111a059d9844f8b0d64a5d",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/svg/wireless.svg": {
+      "size": 1066,
+      "sha256": "48aae26243051dcf67e6232519c50a068e36db6e4b2b601c913bece854002b17",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/tools/dnsrecordhandlers.js": {
+      "size": 6546,
+      "sha256": "2deb39822d39e823140791befd86eb683bb5ea97bba8aafee13ecac77ac27020",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/tools/firewall.js": {
+      "size": 14332,
+      "sha256": "4f491c8eb290b231f1cea136e325103b36fe8a35af05980a656b07ff37ce01fe",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/tools/network.js": {
+      "size": 41432,
+      "sha256": "49d574006b16d4f6bf5fb50a506e782978c719c58221b50700f53262e2d65a5c",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/tools/prng.js": {
+      "size": 1275,
+      "sha256": "08d16f93f36a5c4ac65f87b32f0d3e54b6d3d8fc2ec1607f75bbaae507a63ad7",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/tools/views.js": {
+      "size": 7097,
+      "sha256": "1c0278d138c62e3e7dd10fa6c5c143a595346461bee80309fe9614c87872d28d",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/tools/widgets.js": {
+      "size": 16825,
+      "sha256": "5fa6d6e897c7c38a05062612c406435516732da7ebd507120307a350edf43461",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/uci.js": {
+      "size": 8600,
+      "sha256": "a18a6df989d046ac8564770b2d17348ef94d49d5e3fd97c926d404f7b72f2429",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/ui.js": {
+      "size": 85412,
+      "sha256": "00c1708f28fcd8991dbb259c1377911f65599fd71a9b1393469e8efc47375c52",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/uqr.js": {
+      "size": 12702,
+      "sha256": "1b6cf63b7b7605618107d75bdc8b3c43dd6554fee50b64db327f8505121e7c68",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/validation.js": {
+      "size": 16807,
+      "sha256": "e68e105d29c4ea5374c0e99e3777bd8d6d4d75e67a86fb5a57160c2af90a9320",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/attendedsysupgrade/configuration.js": {
+      "size": 1098,
+      "sha256": "2172f01b42b75df2e19213295f176a610dd689bf4fcf057aba5d16b99bcc951f",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/attendedsysupgrade/overview.js": {
+      "size": 14287,
+      "sha256": "50520e547a0fb2b28af2950a52e187eab815e8515c17439e4860130c1b948159",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/bootstrap/sysauth.js": {
+      "size": 616,
+      "sha256": "f1bc84c6e7dad5eca61011bea00759db5b7cc684575fe0cbb90d7b2076dbc695",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/firewall/custom.js": {
+      "size": 1009,
+      "sha256": "e98a49150fe5d0b69adab7fe53b24e771cf551e7799b2c76ee3a9ebea5d4199c",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/firewall/forwards.js": {
+      "size": 12063,
+      "sha256": "f7dc5930f75e78ea85d79991c8b3286661b0b619185ea5f45bd745a037421ca9",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/firewall/ipsets.js": {
+      "size": 5100,
+      "sha256": "0ef1b7053ceb9c0767bac4124b735e65eaa3305df87f99d1d044b10e8505a9a1",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/firewall/rules.js": {
+      "size": 16989,
+      "sha256": "fbbd1ce1ff33b44f31889494d36481340a3d46ec7ba268458322d0bdfe8b145e",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/firewall/snats.js": {
+      "size": 12443,
+      "sha256": "275c3d2128ceb920e1e015472982b884e215c60e181aa1d17abad11a48df68aa",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/firewall/zones.js": {
+      "size": 13858,
+      "sha256": "29b83d39fda85009dab0a63c168d5dfe842f8b712400c3958ec9944816212e77",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/network/dhcp.js": {
+      "size": 32905,
+      "sha256": "33e30099b511d9f351e307de32c04ed6c9e8a6f0c3a419799d5b37902089ce46",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/network/diagnostics.js": {
+      "size": 4249,
+      "sha256": "67e8d1c994828da24af399cb7da5acb65d284f2c70e7e53769f3c382dd718895",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/network/dns.js": {
+      "size": 24840,
+      "sha256": "a3df0bffa41a4028180efe1940a636993cc683beb8bad57ead6b1be0520323d8",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/network/interfaces.js": {
+      "size": 60993,
+      "sha256": "2bb0b04416361ea818898c6591b91c65ade5fb5d6c79b7d4eb0ccfd122d225c4",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/network/routes.js": {
+      "size": 8756,
+      "sha256": "c82cfbb4f7c2cc01dfeb6ce004e3bb0b85afbbd0af0cde68bacff79057555467",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/network/switch.js": {
+      "size": 8822,
+      "sha256": "b3db70bf0b5dff6f2eb742fa673f4e35431de978b5cc64da5499f15f11a7a229",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/network/wireless.js": {
+      "size": 86585,
+      "sha256": "2a0dacb5dd155506e3750e2cfe2e1ab19e5841cafe2d522f657e58e782cd7364",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/package-manager.js": {
+      "size": 30400,
+      "sha256": "3cee9162e009e69c0c620aebc41a987a5173f3e9d95c6b1fc83f59f974f39f57",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/bandwidth.js": {
+      "size": 7304,
+      "sha256": "79ddc49b8e1eec3fc4c6fb1c0405e12f639ae0d9c44cee44bcd614eb7a7dd2bf",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/channel_analysis.js": {
+      "size": 12396,
+      "sha256": "c575c928f580cc10173408e5cb9d5d1e54506a75221dd470ee1fa5afca0b1943",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/connections.js": {
+      "size": 13246,
+      "sha256": "7f18d86829d2a77ecea940a09f3b96a1ad73c8ce486e2566831ac0dcf180f041",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/dmesg.js": {
+      "size": 6099,
+      "sha256": "7702905266b85bd2f9887885da8bacf43515abdf9feccbd76583f0aff7740b1e",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/include/10_system.js": {
+      "size": 2061,
+      "sha256": "8f51f3dbdcfb93c06a348fa88f0bb7b39a83d35b416579a190a92adac86b2640",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/include/11_upgrades.js": {
+      "size": 4998,
+      "sha256": "4242ec25708e01a55ad448c4d4f7e4e3b094403e28ec8558e00d63d376cf0a56",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/include/20_memory.js": {
+      "size": 1377,
+      "sha256": "6866fd4d1a2b607a34a55cd7efc2a4260d52040aedcd24a7d59deff44844a728",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/include/25_storage.js": {
+      "size": 1725,
+      "sha256": "ecd87b67c0b3be6a318b19c49186bcfcca7cd39a495df7e09f1569048b7f401b",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/include/29_ports.js": {
+      "size": 11005,
+      "sha256": "1c04f37bda64cd23822fbe8fe6f470dedd23687ba1f4f8fae547769e8b15e0bd",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/include/30_network.js": {
+      "size": 3117,
+      "sha256": "98d7c0af93af163aa3d7f2f1ff4a709c8ad84eebf76f9061c4f609ca2ee46f05",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/include/40_dhcp.js": {
+      "size": 6049,
+      "sha256": "c36d81ca72bb088c7f16b1efd3b18c36fb6a4e048bb606572e01aaaf12911522",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/include/50_dsl.js": {
+      "size": 1162,
+      "sha256": "304f898cb8a8f06bcb56a41cc5cf4edb4c637be7acde007894a2fe125c996a2a",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/include/60_wifi.js": {
+      "size": 9952,
+      "sha256": "965bcc335a875b3a34d6f61f50f1eaf62e2b212db2cd1722fe6422a26f2cb2dc",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/index.js": {
+      "size": 3508,
+      "sha256": "fa570cf1ea56ff36bc9e50c39ce29c0ee69c63b341ff7a842be4c45896d9d0e4",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/iptables.js": {
+      "size": 9723,
+      "sha256": "ee1719cf9d1602312a565fbb2c8706074d81aa098ea1fddebc1b4b84bb1fa2dc",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/load.js": {
+      "size": 7171,
+      "sha256": "3e7617b8e80bab6aa67c5879424b31c675f2d19734cebb390a3ab8dc222764aa",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/nftables.js": {
+      "size": 20200,
+      "sha256": "d1be9a0c33790498171e4ec6206729a8a8a978be1dd57849d1ad8cf8047f3c4f",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/processes.js": {
+      "size": 1921,
+      "sha256": "366a9756a540ca92971d61c754b98578baf08451b7076c046b21504377c2a2bc",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/routes.js": {
+      "size": 7428,
+      "sha256": "77925cf78b0e62498c80db11b93ded519f0bdd96972956a853a6f14e3ce9f72d",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/routesj.js": {
+      "size": 8907,
+      "sha256": "b4409423c21fc423dc5705eec090b00edeff8a7f760a65ca69ac0235a3576858",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/syslog.js": {
+      "size": 90,
+      "sha256": "e5b7cca6b2bd9f73232db94c4c8c2c24d08afacc0faf847225ef45984b78b7c9",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/status/wireless.js": {
+      "size": 8846,
+      "sha256": "34b0f12cc365a2b58b49dcb4bb232cfa0fc44c5ef8b62dc519b498be53280c38",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/crontab.js": {
+      "size": 975,
+      "sha256": "44d39dbe6fc25b130fd08aeea875f5eb94a298cbdf716d80f1b875931e31a338",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/dropbear.js": {
+      "size": 1688,
+      "sha256": "3e2e9f14dc63c7601aa861ca1ddd8ef6a7b6f8af74787992452ae29a9a2d7a34",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/flash.js": {
+      "size": 14335,
+      "sha256": "da94090435e713e41f842cb4607ec23d77a82f9cfc974c19eae454c7b4949c61",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/led-trigger/default-on.js": {
+      "size": 201,
+      "sha256": "01d478334bd8f0ba341c0f35a2264ab584512a425c3dd90681e2b3b2278b98bf",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/led-trigger/heartbeat.js": {
+      "size": 560,
+      "sha256": "223d2088b989dd3eeb9a0d265a6e3e7baa8a4cd4d09aad4a01bd01d5d3bd6d2a",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/led-trigger/netdev.js": {
+      "size": 961,
+      "sha256": "40d900e27c7f35ff41134d673120e50be8c387bba20375a8f74b5938e39ede38",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/led-trigger/none.js": {
+      "size": 460,
+      "sha256": "f58f1552f5019976cf567513d3577b7ebede98e784156459306dc5ee2fb31932",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/led-trigger/timer.js": {
+      "size": 549,
+      "sha256": "59498fbb07aa56d90233e423ac8202d88a324f047f638d80f47293991458e0b4",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/leds.js": {
+      "size": 2752,
+      "sha256": "62f4797990e8380cda053ae0a19c1725811aa50137b68c3dd908e35399bfe7d5",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/mounts.js": {
+      "size": 10630,
+      "sha256": "9c79149d38f36fe8e36af77b3d24c5693006e64a4031ea68a7be063043094bfa",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/password.js": {
+      "size": 2671,
+      "sha256": "b2b6ced9438815ac9fec8b837072a54205724cf6cd5e9dda7af773272a88f332",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/reboot.js": {
+      "size": 1301,
+      "sha256": "37b3951704d0721ccfd094383992ea3b23759824adc564625702bdbf40fcedf1",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/repokeys.js": {
+      "size": 6716,
+      "sha256": "8a7acac4b4e339340f3feee491578f58b3261c8b10b100b210b01038fd943b20",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/sshkeys.js": {
+      "size": 6847,
+      "sha256": "1fa9a675c545e56f8f2067805f504685a2c020a719eb6c40174653b137ebfa9e",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/startup.js": {
+      "size": 4008,
+      "sha256": "71f0c82df0b47d0571ba8ab9deb9f34ea1f28416287b3527dbb241d403c5378c",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/system.js": {
+      "size": 7569,
+      "sha256": "de84bf99630270a5a4acb4e267dbc1daaa62aac288f7490932b7e9d0ff7e68b0",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/view/system/uhttpd.js": {
+      "size": 640,
+      "sha256": "7dfd80c12735752ea5e80535eca84436fe2a839052980c67eb980da71e9cc2d6",
+      "header": {
+        "format": null
+      }
+    },
+    "www/luci-static/resources/xhr.js": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "header": {
+        "format": null
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+test_T01_passive_collect (test_board.Hardware.test_T01_passive_collect) ... ok
+test_T01_unknown_build_blocked (test_board.Hardware.test_T01_unknown_build_blocked) ... ok
+test_T02_mismatch (test_board.Hardware.test_T02_mismatch) ... ok
+test_T22_header (test_board.Hardware.test_T22_header) ... ok
+test_T22_real_archive (test_board.Hardware.test_T22_real_archive) ... ok
+test_T22_reject_forgery (test_board.Hardware.test_T22_reject_forgery) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.169s
+
+OK
+exit=0

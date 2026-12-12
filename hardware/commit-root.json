@@ -1,0 +1,7 @@
+﻿{
+    "url":  "https://api.github.com/repos/openwrt/openwrt/commits/981c978eff",
+    "sha":  "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+    "tree":  "a7c46c40362f71c5ca0d1b4b3a3af2a17ddbced3",
+    "date":  "2026-10-17T21:45:38Z",
+    "subject":  "mac80211: realtek: use long TX report timeout for non-PCIe"
+}

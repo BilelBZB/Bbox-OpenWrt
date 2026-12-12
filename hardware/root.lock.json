@@ -1,0 +1,7 @@
+{
+  "target": "x86/64",
+  "revision": "r33311-981c978eff",
+  "origin": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/openwrt-25.12.6-x86-64-rootfs.tar.gz",
+  "sha256": "55e52bb34de582a1ebe56bd50f94ff54ac7c77f5bca9cae807656d1930456da4",
+  "size": 4828527
+}

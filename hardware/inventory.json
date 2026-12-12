@@ -1,0 +1,560 @@
+{
+  "schema": 1,
+  "hardware_tested": false,
+  "flash_allowed": false,
+  "fields": {
+    "model": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "identity"
+    },
+    "manufacturer": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "identity"
+    },
+    "revision": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "identity"
+    },
+    "board_id": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "identity"
+    },
+    "firmware": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "identity"
+    },
+    "soc": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "platform"
+    },
+    "soc_revision": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "platform"
+    },
+    "arch": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "platform"
+    },
+    "abi": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "platform"
+    },
+    "cpu_clock": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "platform"
+    },
+    "ram_size": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "platform"
+    },
+    "ram_type": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "platform"
+    },
+    "ram_topology": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "platform"
+    },
+    "flash": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "storage"
+    },
+    "flash_geometry": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "storage"
+    },
+    "ecc": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "storage"
+    },
+    "ubi": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "storage"
+    },
+    "partition_map": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "storage"
+    },
+    "bootloader": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "boot"
+    },
+    "image_format": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "boot"
+    },
+    "signature": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "boot"
+    },
+    "secure_boot": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "boot"
+    },
+    "anti_rollback": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "boot"
+    },
+    "recovery": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "boot"
+    },
+    "mac_controller": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "ethernet"
+    },
+    "switch": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "ethernet"
+    },
+    "phy": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "ethernet"
+    },
+    "port_wiring": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "ethernet"
+    },
+    "offload": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "ethernet"
+    },
+    "radio_chips": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "radio"
+    },
+    "bus": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "radio"
+    },
+    "radio_firmware": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "radio"
+    },
+    "calibration": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "radio"
+    },
+    "nvram": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "radio"
+    },
+    "factory_macs": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "radio"
+    },
+    "regdomain": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "radio"
+    },
+    "sta": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "radio"
+    },
+    "peer_4addr": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "radio"
+    },
+    "sta_4addr": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "radio"
+    },
+    "mlo": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "radio"
+    },
+    "gpio": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "peripherals"
+    },
+    "buttons": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "peripherals"
+    },
+    "display": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "peripherals"
+    },
+    "leds": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "peripherals"
+    },
+    "usb": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "peripherals"
+    },
+    "power": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "peripherals"
+    },
+    "thermal": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "peripherals"
+    },
+    "power_management": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "peripherals"
+    },
+    "optics": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "excluded"
+    },
+    "telephony": {
+      "value": null,
+      "source": null,
+      "variant": "exemplaire acheté",
+      "date": "2026-12-13",
+      "confidence": "unknown",
+      "verified_on_unit": false,
+      "impact": "excluded"
+    },
+    "candidate": {
+      "value": "FAST 5696b",
+      "source": "R1, R2 p.1",
+      "variant": "FAST 5696b",
+      "date": "2026-12-13",
+      "confidence": "documented_product",
+      "verified_on_unit": false,
+      "impact": "identity"
+    },
+    "ap_certification": {
+      "value": {
+        "date": "2024-12-05",
+        "software": "SG_SWAN_v24.2.0",
+        "os": "Linux",
+        "role": "AP",
+        "security": [
+          "WPA3",
+          "PMF"
+        ],
+        "features": [
+          "EMLSR",
+          "STR",
+          "Multi-RU"
+        ],
+        "bands": [
+          [
+            "2.4",
+            4,
+            4,
+            [
+              20,
+              40
+            ]
+          ],
+          [
+            "5",
+            4,
+            4,
+            [
+              20,
+              40,
+              80,
+              160
+            ]
+          ],
+          [
+            "6",
+            4,
+            4,
+            [
+              20,
+              40,
+              80,
+              160,
+              320
+            ]
+          ]
+        ],
+        "units": [
+          "GHz",
+          "TX",
+          "RX",
+          "MHz"
+        ]
+      },
+      "source": "R2 pp.1-3",
+      "variant": "FAST 5696b",
+      "date": "2026-12-13",
+      "confidence": "documented_product",
+      "verified_on_unit": false,
+      "impact": "radio"
+    },
+    "ethernet_product_gbps": {
+      "value": [
+        10,
+        1,
+        1
+      ],
+      "source": "R3",
+      "variant": "Bbox Wi-Fi 7 XT",
+      "date": "2026-12-13",
+      "confidence": "documented_product",
+      "verified_on_unit": false,
+      "impact": "ethernet"
+    },
+    "screen_product": {
+      "value": "couleur tactile",
+      "source": "R3",
+      "variant": "Bbox Wi-Fi 7 XT",
+      "date": "2026-12-13",
+      "confidence": "documented_product",
+      "verified_on_unit": false,
+      "impact": "peripherals"
+    },
+    "psu_product": {
+      "value": "NetBit NBS42G120300VE, 12 V CC 3 A",
+      "source": "R9",
+      "variant": "FAST 5696b",
+      "date": "2026-12-13",
+      "confidence": "documented_product",
+      "verified_on_unit": false,
+      "impact": "peripherals"
+    }
+  }
+}
