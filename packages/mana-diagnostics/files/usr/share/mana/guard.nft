@@ -1,0 +1,15 @@
+# Optional in the lab only. eth0 faces clients, eth1 faces the selected authority.
+table netdev mana_guard
+flush table netdev mana_guard
+table netdev mana_guard {
+ chain clients {
+  type filter hook ingress device "eth0" priority -300; policy accept;
+  udp sport 67 udp dport 68 counter drop
+  ether type vlan vlan type ip ip protocol udp udp sport 67 udp dport 68 counter drop
+ }
+ chain upstream {
+  type filter hook ingress device "eth1" priority -300; policy accept;
+  ip saddr 198.18.0.2 udp sport 67 udp dport 68 counter accept
+  udp sport 67 udp dport 68 counter drop
+ }
+}

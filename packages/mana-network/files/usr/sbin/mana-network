@@ -111,19 +111,29 @@ verify() {
         [ "$(uci -c "$before" -q get mana.main.schema)" = 1 ]
 }
 healthy() {
-    pidof dnsmasq >/dev/null &&
-        ip -4 addr show dev br-mana 2>/dev/null | grep -q 'inet 198\.18\.0\.1/24 ' &&
-        [ "$(ubus call network.interface.lan status | jsonfilter -e '@.up')" = true ]
+    if ! pidof dnsmasq >/dev/null; then
+        echo 'mana: dnsmasq absent' >&2
+        return 1
+    fi
+    if ! ip addr show br-mana | grep -q 'inet 198\.18\.0\.1/24 '; then
+        echo 'mana: missing management IP' >&2
+        return 1
+    fi
+    if [ "$(ubus call network.interface.lan status | jsonfilter -e '@.up')" != true ]; then
+        echo 'mana: netifd LAN down' >&2
+        return 1
+    fi
+    return 0
 }
 install_config() {
     # Stop DHCP before changing bridge membership. Do not start it on a failed reload.
-    /etc/init.d/dnsmasq stop || return 1
+    (umask 022; /etc/init.d/dnsmasq stop) || return 1
     for c in $configs; do
         cp "$1/$c" "/etc/config/.mana-$c" &&
             mv "/etc/config/.mana-$c" "/etc/config/$c" || return 1
     done
     ubus call network reload || return 1
-    /etc/init.d/dnsmasq start || return 1
+    (umask 022; /etc/init.d/dnsmasq start) || return 1
     for attempt in 1 2 3; do
         sleep 1
         healthy && return 0

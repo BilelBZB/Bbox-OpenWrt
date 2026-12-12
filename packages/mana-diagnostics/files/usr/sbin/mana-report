@@ -1,0 +1,17 @@
+#!/bin/sh
+# Only fixed counters and booleans. No logs, MACs, leases, credentials or SSIDs.
+. /usr/share/libubox/jshn.sh
+json_init
+json_add_int schema 1
+json_add_int available_kb "$(awk '/^MemAvailable:/{print $2}' /proc/meminfo)"
+for dev in br-mana eth0 eth1; do
+    [ -d /sys/class/net/$dev ] || continue
+    json_add_object "$dev"
+    for k in rx_bytes tx_bytes rx_dropped tx_dropped; do
+        json_add_string "$k" "$(cat /sys/class/net/$dev/statistics/$k)"
+    done
+    json_close_object
+done
+if pidof dnsmasq >/dev/null; then json_add_boolean dnsmasq_running 1; else json_add_boolean dnsmasq_running 0; fi
+json_add_string radio unknown
+json_dump

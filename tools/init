@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+mkdir /newroot
+mount -t tmpfs -o size=160m tmpfs /newroot
+for entry in /*; do
+    case "$entry" in /newroot|/init) continue;; esac
+    cp -a "$entry" /newroot/
+done
+exec /sbin/switch_root /newroot /sbin/init
