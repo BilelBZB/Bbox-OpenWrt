@@ -24,7 +24,7 @@ def dhcp(mac,kind,lease=zero,renew=False,src=authority,to=broadcast):
     options=bytes([53,1,kind])
     if reply: options+=b'\x36\x04'+src+b'\x33\x04'+pack('!I',600)
     elif kind==3 and not renew: options+=b'\x32\x04'+lease+b'\x36\x04'+server
-    data=pack('!BBBBIHH4s4s4s4s16s192xI',1+reply,1,6,0,0x3100+mac[-1],0,0x8000,ci,yi,zero,zero,mac,0x63825363)+options+b'\xff'
+    data=pack('!BBBBIHH4s4s4s4s16s192xI',1+reply,1,6,0,0x3100+mac[-1]+(256 if renew else 0),0,0 if renew and to!=broadcast else 0x8000,ci,yi,zero,zero,mac,0x63825363)+options+b'\xff'
     return udp(b'\x02\x00\x00\x00\x00\x33' if reply else mac,src if reply else ci,allip if to==broadcast else server,67 if reply else 68,68 if reply else 67,data.ljust(300,b'\0'),to)
 
 def typ(f):
@@ -52,18 +52,36 @@ class Wire:
                 yield self.s.index(s),s.recv(65535)
     def exchange(self,frame,kind):
         self.s[0].send(frame)
-        for i,f in self.frames(4):
+        for i,f in self.frames(6):
             if i==0 and f[12:14]==b'\x08\x06' and f[38:42]==frame[26:30]:
                 mac=frame[6:12]
                 self.s[0].send(f[6:12]+mac+f[12:20]+b'\0\x02'+mac+f[38:42]+f[22:32]+bytes(18))
             if i==0 and typ(f)==kind and f[46:50]==frame[46:50]: return f
         raise RuntimeError('missing DHCP '+str(kind))
+    def dns(self,mac,lease,router):
+        # The synthetic resolver answers only the expected test question.
+        client=self.s[0]
+        resolver=bytes.fromhex('0200000000f0')
+        name=b'\x04mana\x07example\x03org\0\0\x10\0\1'
+        q=pack('!6H',1234,256,1,0,0,0)+name
+        client.send(udp(mac,lease,server,5050,53,q,router))
+        forwarded=False
+        for i,f in self.frames(6):
+            if i: continue
+            if f[12:14]==b'\x08\x06' and f[38:42]==authority:
+                client.send(f[6:12]+resolver+f[12:20]+b'\0\x02'+resolver+authority+f[22:32]+bytes(18))
+            if f[30:34]==authority and f[36:38]==b'\0\x35' and name in f[54:].lower():
+                forwarded=True
+                data=f[42:44]+pack('!5H',0x8180,1,1,0,0)+f[54:54+len(name)]+bytes.fromhex('c00c001000010000003c0004')+b'\x03lab'
+                client.send(udp(resolver,authority,server,53,unpack('!H',f[34:36])[0],data,router))
+            if f[30:34]==lease and f[36:38]==pack('!H',5050) and f[42:44]==q[:2] and b'\x03lab' in f[54:] and forwarded:
+                print('PASS T09 upstream DNS via synthetic resolver',flush=True)
+                return
+        raise RuntimeError('DNS forwarding or answer missing')
+
     def run(self):
         extra=payload()
-        k=P('cache/kmod-nft-netdev-6.12.112-r1.apk')
-        if digest(k.read_bytes())!='34155a2547cd2ccf07d3489ea308b9768e50d37912e8605c1d574ab1d6486523':raise ValueError(k)
-        extra['tests/'+k.name]=k.read_bytes()
-        extra['etc/rc.local']=P('tests/wire.sh').read_bytes()
+        extra['etc/rc.local']=P('tests/wire.sh').read_text().encode()
         target=P('build/wire.cpio.gz')
         image(extra,target)
         v=VM('wire',self.args,target)
@@ -76,15 +94,20 @@ class Wire:
                 assert lease[:3]==server[:3] and offer[26:30]==server
                 ack=self.exchange(dhcp(mac,3,lease),5)
                 assert ack[58:62]==lease
+                arp=broadcast+mac+bytes.fromhex('08060001080006040001')+mac+lease+bytes(6)+server+bytes(18)
+                a.send(arp)
+                list(self.frames(.3))
                 self.exchange(dhcp(mac,3,lease,True,to=ack[6:12]),5)
                 print('lease renewed',socket.inet_ntoa(lease),flush=True)
             print('PASS T07 local DORA and renewal',flush=True)
+            self.dns(mac,lease,ack[6:12])
             print(v.wait(b'BRIDGE_READY',90)[-450:],flush=True)
             list(self.frames(.2))
             tests=[dhcp(mac,1),dhcp(mac,3,lease),dhcp(mac,3,lease,True),dhcp(mac,3,lease,True,to=ack[6:12]),dhcp(clients[0],1)]
             for f in tests:a.send(f)
             seen=list(self.frames(3))
-            assert not any(typ(f) for i,f in seen)
+            assert not any(f[34:38]==pack('!HH',67,68) for i,f in seen)
+            assert not any(f[12:14]==b'\x86\xdd' and ((f[20]==58 and f[54]==134) or (f[20]==17 and f[54:56]==pack('!H',547))) for i,f in seen)
             assert all(any(i==1 and f==q for i,f in seen) for q in (tests[0],tests[-1]))
             print('PASS T06 OFF, T15 two MACs forwarded',flush=True)
             good=dhcp(mac,5,lease)
@@ -93,7 +116,9 @@ class Wire:
             result=list(self.frames(2))
             assert (0,good) in result
             print('external ACK delivered; unwanted NAK observations',sum(f==bad for i,f in result),flush=True)
-            print(v.wait(b'WIRE_END',90)[-1100:])
+            stats=v.wait(b'WIRE_END',90)
+            print(stats[-1100:])
+            assert stats.count('packets 1 bytes 328 drop')==2
             assert all(f!=bad for i,f in result)
             print('PASS T08 synthetic guard')
         finally:

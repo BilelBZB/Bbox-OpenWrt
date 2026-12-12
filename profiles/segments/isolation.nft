@@ -1,0 +1,15 @@
+table inet mana_isolation
+flush table inet mana_isolation
+table inet mana_isolation {
+ chain forward {
+  type filter hook forward priority -10; policy accept;
+  iifname { "eth0.20", "eth1.30" } meta nfproto ipv4 counter drop
+  iifname { "eth0.20", "eth1.30" } meta nfproto ipv6 counter drop
+  oifname { "eth0.20", "eth1.30" } counter drop
+ }
+ chain input {
+  type filter hook input priority -10; policy accept;
+  iifname { "eth0.20", "eth1.30" } icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } counter accept
+  iifname { "eth0.20", "eth1.30" } counter drop
+ }
+}

@@ -8,14 +8,13 @@ mana-network confirm
 sleep 3
 ip a
 echo ROUTER_READY
-sleep 25
+sleep 27
+logread | grep -i dhcp | tail -10
 mana-network apply bridge 198.18.0.2 external
 mana-network confirm
 /etc/init.d/dnsmasq restart
 sleep 3
-apk --no-network --force-non-repository add /tests/*.apk || echo MODULE_FAILED
-kmodloader
-nft -f /usr/share/mana/guard.nft || echo GUARD_UNAVAILABLE
+nft -f /usr/share/mana/guard.nft
 ip a
 echo BRIDGE_READY
 sleep 12

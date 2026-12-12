@@ -1,0 +1,99 @@
+{
+  "target": "x86/64",
+  "release": "25.12.6",
+  "revision": "981c978eff636fc7d81f0ed17b00e2a6317c949a",
+  "feeds": [
+    "src-git packages https://git.openwrt.org/feed/packages.git^093d551675b1119a06ef224d419905e8d6b2af1a",
+    "src-git luci https://git.openwrt.org/project/luci.git^75a306df84a020c57a631ef5b4c02ace56d93387",
+    "src-git routing https://git.openwrt.org/feed/routing.git^48c808034414a2112cf9d5261a20a320e8d0d170",
+    "src-git telephony https://git.openwrt.org/feed/telephony.git^2618106d5846a4a542fdf5809f0d3ed228ce439b",
+    "src-git video https://github.com/openwrt/video.git^094bf58da6682f895255a35a84349a79dab4bf95"
+  ],
+  "files": {
+    "7.msi": {
+      "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.msi",
+      "sha256": "6dc822569e777d9a3ecd5ffcbc22b55600af87e6c5d9810a64e8566cf5a4af9f",
+      "size": 2003456
+    },
+    "base.adb": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/base/packages.adb",
+      "sha256": "828bd46ef68eefb6c2946706cf365bbfeda9e146785cc68bdc499e64b6c57e44",
+      "size": 110907
+    },
+    "config.buildinfo": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/config.buildinfo",
+      "sha256": "6b9a156f5b26d3eb1570e2bd75f5b92e4fc47e9fb058c643f39be36a4ba8e39c",
+      "size": 2184
+    },
+    "feeds.buildinfo": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/feeds.buildinfo",
+      "sha256": "037f68494e8cf059f7cb49dbce7e0f73a3da4db1e73b2b8b7477ff2d2676f40b",
+      "size": 487
+    },
+    "kernel.bin": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/openwrt-25.12.6-x86-64-generic-kernel.bin",
+      "sha256": "8f70595f3a6eec3112e007450a1a600153904deffa52ab368712342583cb387c",
+      "size": 5706752
+    },
+    "kmod-nft-netdev-6.12.112-r1.apk": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/kmods/6.12.112-1-b4125196ecec75391093e1e2edeba490/kmod-nft-netdev-6.12.112-r1.apk",
+      "sha256": "34155a2547cd2ccf07d3489ea308b9768e50d37912e8605c1d574ab1d6486523",
+      "size": 3920
+    },
+    "kmod-sched-cake-6.12.112-r1.apk": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/kmods/6.12.112-1-b4125196ecec75391093e1e2edeba490/kmod-sched-cake-6.12.112-r1.apk",
+      "sha256": "011e489450e7b6567d2d830eab16c7d3f56b1689f2bfd3be6e3cffec0d4b3481",
+      "size": 17609
+    },
+    "kmod-sched-core-6.12.112-r1.apk": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/kmods/6.12.112-1-b4125196ecec75391093e1e2edeba490/kmod-sched-core-6.12.112-r1.apk",
+      "sha256": "114e5e95883b9c42a8739b1bc353565a444d9a16e101c203922b68395df0e2d5",
+      "size": 68427
+    },
+    "kmods.adb": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/kmods/6.12.112-1-b4125196ecec75391093e1e2edeba490/packages.adb",
+      "sha256": "ce8105f6fe7a6070c5964fd02174d637606ccf96d6d8f42078e6efe726a0c6cb",
+      "size": 161594
+    },
+    "libbpf1-1.6.2-r1.apk": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/base/libbpf1-1.6.2-r1.apk",
+      "sha256": "60511f7f251599c0c27246aaa3c2cc46f267d52dd76070195eb9f707124f1699",
+      "size": 159206
+    },
+    "libelf1-0.192-r1.apk": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/base/libelf1-0.192-r1.apk",
+      "sha256": "b8a41e1fab1b6efab8526254ba93b29eb5f5524975606ab970d74462d59b864c",
+      "size": 40571
+    },
+    "manifest": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/openwrt-25.12.6-x86-64.manifest",
+      "sha256": "c9134de86be04c546a196190f463720300bd8f47859a55d8b21f42277ee5b9c8",
+      "size": 4227
+    },
+    "q.exe": {
+      "url": "https://qemu.weilnetz.de/w64/qemu-w64-setup-20261211.exe",
+      "sha256": "36e19d6518e1a5ffc98c1578c962491ce96fb8f6f5f0b4c9d92e7a698b4bccbc",
+      "size": 199217600
+    },
+    "root.tar.gz": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/openwrt-25.12.6-x86-64-rootfs.tar.gz",
+      "sha256": "55e52bb34de582a1ebe56bd50f94ff54ac7c77f5bca9cae807656d1930456da4",
+      "size": 4828527
+    },
+    "static.apk": {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/apk-tools-static-3.0.12-r0.apk",
+      "sha256": "fcae260cc4d023fa49bb1f525e9acfd784fdce79d1f32aaf2d794835ada02932",
+      "size": 2232502
+    },
+    "tc-tiny-6.18.0-r2.apk": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/base/tc-tiny-6.18.0-r2.apk",
+      "sha256": "9faad5e9bb3d0c469a1cef14699219ee816d3ecac7f3aff9fb18ba9ebebad349",
+      "size": 168315
+    },
+    "version.buildinfo": {
+      "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/version.buildinfo",
+      "sha256": "47cc6a2e45cd952f6b4d5edaf3ba2259a038a8f7f834b37edcdac78f97078c9c",
+      "size": 18
+    }
+  }
+}

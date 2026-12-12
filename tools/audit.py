@@ -26,7 +26,7 @@ for ref in commits:
         info,path=row.split(b'\t',1)
         mode,kind,oid=info.split()
         name=path.decode()
-        if mode not in (b'100644',b'100755') or not re.match(r'^(?:tools/|docs/|tests/|profiles/lab/|packages/|hardware/|openwrt/|reports/(?:tests.json|session.md)$|[A-Z_]+\.md$|LICENSE$|sources.lock$|\.gitignore$|\.gitattributes$)',name):
+        if mode not in (b'100644',b'100755') or not re.match(r'^(?:tools/|docs/|tests/|profiles/lab/|profiles/segments/(?:network|isolation\.nft)$|packages/|hardware/|openwrt/|reports/(?:tests.json|session.md)$|[A-Z_]+\.md$|LICENSE$|sources.lock$|\.gitignore$|\.gitattributes$)',name):
             issues.append((name,'unexpected path'))
         if oid not in seen:
             scan(name,git('cat-file','blob',oid));seen.add(oid)
