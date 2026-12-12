@@ -150,7 +150,11 @@ target || fail "Cette commande exige le banc x86 isolé."
 if [ "$1" = watch ]; then
     echo "$$" > /var/run/mana-network.pid
     while :; do
-        [ ! -f "$pending" ] || "$0" tick >/dev/null
+        # Only contend for the transaction lock on expiry. tick checks again under lock.
+        remaining
+        if [ "$active" = 1 ] && [ "$left" = 0 ]; then
+            "$0" tick >/dev/null
+        fi
         sleep 2
     done
 fi

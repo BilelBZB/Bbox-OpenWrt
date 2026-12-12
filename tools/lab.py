@@ -9,6 +9,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 def image(extra, target=ram):
+    target.parent.mkdir(exist_ok=True,parents=True)
     files={}
     def add(name,mode,data=b''):
         if '/' in name:

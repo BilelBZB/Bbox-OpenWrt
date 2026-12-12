@@ -40,8 +40,8 @@ def build():
                 if b.startswith(b'#!'): script+='sh -n '+name+'/'+rel+'\n'
                 extra['builder/'+name+'/'+rel]=b
         if name=='mana-diagnostics':
-            script+='ucode -c -o mana-diagnostics/usr/share/mana/policy.ucb mana-diagnostics/usr/share/mana/policy.uc\n'
-        script+=f"""./apk mkpkg --info name:{name} --info version:0.1.0-r1 --info arch:noarch --info license:GPL-2.0-only --info 'depends:{deps}' --files {name} -o {name}.apk
+            script+='ucode -c -s -o mana-diagnostics/usr/share/mana/policy.ucb mana-diagnostics/usr/share/mana/policy.uc\n'
+        script+=f"""./apk mkpkg --info name:{name} --info version:0.1.0-r2 --info arch:noarch --info license:GPL-2.0-only --info 'depends:{deps}' --files {name} -o {name}.apk
 sha256sum {name}.apk
 set +x
 echo BEGIN-{name}
@@ -54,5 +54,5 @@ set -x
     for n in names:
         b=bytes.fromhex(log.split('BEGIN-'+n+'\n')[1].split('FIN-'+n)[0])
         if digest(b)+'  '+n+'.apk' not in log: raise ValueError(n)
-        (pkg/(n+'-0.1.0-r1.apk')).write_bytes(b)
+        (pkg/(n+'-0.1.0-r2.apk')).write_bytes(b)
 if __name__=='__main__': build()

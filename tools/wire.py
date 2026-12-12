@@ -82,7 +82,7 @@ class Wire:
     def run(self):
         extra=payload()
         extra['etc/rc.local']=P('tests/wire.sh').read_text().encode()
-        target=P('build/wire.cpio.gz')
+        target=P('build/wire-r2.cpio.gz')
         image(extra,target)
         v=VM('wire',self.args,target)
         try:
