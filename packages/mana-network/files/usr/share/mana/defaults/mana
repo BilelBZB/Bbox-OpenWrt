@@ -1,0 +1,7 @@
+config settings 'main'
+    option schema '1'
+    option profile 'lab'
+    option dns '198.18.0.2'
+    option dhcp 'off'
+    option wps '0'
+    option adoption '0'

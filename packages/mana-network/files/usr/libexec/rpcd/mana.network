@@ -1,0 +1,21 @@
+#!/bin/sh
+case "$1" in
+    list)
+        echo '{"status":{},"preview":{"profile":"","dns":"","dhcp":""},"apply":{"profile":"","dns":"","dhcp":""},"confirm":{},"rollback":{},"restore":{}}'
+        ;;
+    call)
+        case "$2" in
+            preview|apply)
+                . /usr/share/libubox/jshn.sh
+                json_load "$(cat)" || exit 2
+                json_get_vars profile dns dhcp
+                /usr/sbin/mana-network "$2" "$profile" "$dns" "$dhcp"
+                ;;
+            status|confirm|rollback|restore)
+                /usr/sbin/mana-network "$2" ;;
+            *) exit 2 ;;
+        esac
+        # rpcd transports validation errors as structured JSON.
+        exit 0 ;;
+    *) exit 2 ;;
+esac

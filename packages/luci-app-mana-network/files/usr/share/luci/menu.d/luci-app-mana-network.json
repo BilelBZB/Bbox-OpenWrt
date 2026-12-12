@@ -1,0 +1,8 @@
+{
+  "admin/network/mana": {
+    "title": "MANA · Laboratoire",
+    "order": 85,
+    "action": { "type": "view", "path": "mana/network" },
+    "depends": { "acl": [ "mana-network" ] }
+  }
+}

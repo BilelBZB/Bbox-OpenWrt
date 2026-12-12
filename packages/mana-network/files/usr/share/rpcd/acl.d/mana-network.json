@@ -1,0 +1,7 @@
+{
+    "mana-network": {
+        "description": "Administration des profils MANA de laboratoire",
+        "read": { "ubus": { "mana.network": [ "status", "preview" ] } },
+        "write": { "ubus": { "mana.network": [ "apply", "confirm", "rollback", "restore" ] } }
+    }
+}

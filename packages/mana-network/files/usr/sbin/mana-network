@@ -1,0 +1,206 @@
+#!/bin/sh
+# Dedicated QEMU image only. Never invoke arbitrary shell commands from RPC arguments.
+umask 077
+state=/etc/mana-state
+stage=/tmp/mana-stage
+configs="mana network dhcp"
+before=$state/before
+pending=$state/pending
+now() { cut -d. -f1 /proc/uptime; }
+remaining() {
+    left=0
+    active=0
+    if [ -f "$pending" ]; then
+        active=1
+        read -r boot deadline < "$pending" || return
+        [ "$boot" = "$(cat /proc/sys/kernel/random/boot_id)" ] || return
+        case "$deadline" in ''|*[!0-9]*) return ;; esac
+        left=$((deadline - $(now)))
+        [ "$left" -gt 0 ] || left=0
+    fi
+}
+reply() {
+    . /usr/share/libubox/jshn.sh
+    remaining
+    json_init
+    json_add_boolean ok "$1"
+    json_add_string message "$2"
+    json_add_boolean pending "$active"
+    json_add_int remaining "$left"
+    json_add_int free_kb "$(awk '/^MemAvailable:/{print $2}' /proc/meminfo)"
+    for k in profile dhcp dns; do
+        json_add_string "$k" "$(uci -q get mana.main.$k)"
+    done
+    json_dump
+    exit $((1 - $1))
+}
+fail() { reply 0 "$1"; }
+success() { reply 1 "$1"; }
+
+target() {
+    [ "$(cat /etc/mana-lab 2>/dev/null)" = x86-64 ] &&
+        [ "$(uname -m)" = x86_64 ] && [ -d /sys/class/net ]
+}
+validate() {
+    case "$profile" in
+        lab|bridge|router) ;;
+        ap|sta|wds|relay|mesh|easymesh)
+            fail "Radio et pairs non validés, profil bloqué." ;;
+        *) fail "Profil inconnu." ;;
+    esac
+    case "$dns" in
+        198.18.0.2|198.18.0.3) ;;
+        198.18.0.1) fail "Conflit avec l’adresse de gestion." ;;
+        *) fail "DNS hors du laboratoire." ;;
+    esac
+    case "$dhcp" in
+        off) ;;
+        external) [ "$profile" = bridge ] || fail "Autorité externe réservée au pont." ;;
+        local) [ "$profile" = router ] || fail "Serveur local réservé au routeur." ;;
+        *) fail "Autorité DHCP inconnue." ;;
+    esac
+}
+candidate() {
+    # Build complete files outside /etc/config; no UCI delta is exposed.
+    mkdir -p "$stage" || return 1
+    cp /usr/share/mana/defaults/* "$stage/" || return 1
+    sed -i -e "s/'lab'/'$profile'/" -e "s/'off'/'$dhcp'/" \
+        -e "s/198\.18\.0\.2/$dns/" "$stage/mana" || return 1
+    sed -i "s/198\.18\.0\.2/$dns/" "$stage/dhcp" || return 1
+    if [ "$dhcp" = local ]; then
+        sed -i "/config dhcp 'lan'/,/config dhcp 'wan'/ {
+            s/ignore '1'/ignore '0'/
+            s/dhcpv4 'disabled'/dhcpv4 'server'/
+        }" "$stage/dhcp" || return 1
+    fi
+    case "$profile" in
+        bridge)
+            sed -i "/bridge_empty/a\\    list ports 'eth1'" "$stage/network" || return 1
+            sed -i "/bridge_empty/a\\    list ports 'eth0'" "$stage/network" || return 1 ;;
+        router)
+            sed -i "/bridge_empty/a\\    list ports 'eth0'" "$stage/network" || return 1
+            cat >> "$stage/network" <<'EOF'
+
+config interface 'wan'
+    option device 'eth1'
+    option proto 'static'
+    option ipaddr '198.19.0.1'
+    option netmask '255.255.255.0'
+    option ip6addr 'fd42:19::1/64'
+EOF
+            ;;
+    esac
+    for c in $configs; do
+        uci -q -c "$stage" show "$c" >/dev/null || return 1
+    done
+}
+same() {
+    for c in $configs; do
+        [ "$(uci -q -c "$stage" show "$c")" = "$(uci -q show "$c")" ] || return 1
+    done
+}
+backup() {
+    mkdir -p "$before" || return 1
+    for c in $configs; do
+        cp "/etc/config/$c" "$before/$c" || return 1
+    done
+    (cd "$before" && sha256sum $configs > sums)
+}
+verify() {
+    (cd "$before" && sha256sum -c sums >/dev/null 2>&1) &&
+        [ "$(uci -c "$before" -q get mana.main.schema)" = 1 ]
+}
+healthy() {
+    pidof dnsmasq >/dev/null &&
+        ip -4 addr show dev br-mana 2>/dev/null | grep -q 'inet 198\.18\.0\.1/24 ' &&
+        [ "$(ubus call network.interface.lan status | jsonfilter -e '@.up')" = true ]
+}
+install_config() {
+    # Stop DHCP before changing bridge membership. Do not start it on a failed reload.
+    /etc/init.d/dnsmasq stop || return 1
+    for c in $configs; do
+        cp "$1/$c" "/etc/config/.mana-$c" &&
+            mv "/etc/config/.mana-$c" "/etc/config/$c" || return 1
+    done
+    ubus call network reload || return 1
+    /etc/init.d/dnsmasq start || return 1
+    for attempt in 1 2 3; do
+        sleep 1
+        healthy && return 0
+    done
+    return 1
+}
+rollback() {
+    verify && install_config "$before" >&2 && mv "$pending" "$state/reverted" ||
+        fail "Restauration incomplète. Vérifier la console série."
+    logger -t mana-network "Retour à la sauvegarde"
+}
+
+target || fail "Cette commande exige le banc x86 isolé."
+if [ "$1" = watch ]; then
+    echo "$$" > /var/run/mana-network.pid
+    while :; do
+        [ ! -f "$pending" ] || "$0" tick >/dev/null
+        sleep 2
+    done
+fi
+exec 9>/tmp/mana-network.lock
+flock -n 9 || fail "Transaction concurrente en cours."
+remaining
+case "$1" in
+    status) success "Banc virtuel. Radio inconnue." ;;
+    tick)
+        if [ "$active" = 1 ] && [ "$left" = 0 ]; then rollback; fi
+        exit 0 ;;
+    rollback)
+        [ "$active" = 1 ] || fail "Aucune transaction."
+        rollback
+        success "Configuration restaurée." ;;
+    confirm)
+        [ "$active" = 1 ] || fail "Aucune transaction."
+        if [ "$left" = 0 ] || ! healthy; then
+            rollback
+            fail "Délai expiré ou état dégradé. Retour arrière effectué."
+        fi
+        mv "$pending" "$state/confirmed" || fail "Confirmation impossible."
+        logger -t mana-network "Configuration confirmée"
+        success "Configuration confirmée." ;;
+    preview|apply)
+        [ "$#" = 4 ] || fail "Trois paramètres attendus."
+        profile=$2 dns=$3 dhcp=$4 ;;
+    restore)
+        verify || fail "Sauvegarde absente, altérée ou incompatible."
+        profile=$(uci -q -c "$before" get mana.main.profile)
+        dns=$(uci -q -c "$before" get mana.main.dns)
+        dhcp=$(uci -q -c "$before" get mana.main.dhcp) ;;
+    *) fail "Méthode inconnue." ;;
+esac
+validate
+[ "$active" = 0 ] || fail "Confirmation ou annulation requise."
+for c in $configs; do
+    [ -z "$(uci -q changes "$c")" ] || fail "Modifications UCI en attente."
+done
+[ "$(uci -q get mana.main.schema)" = 1 ] || fail "Schéma incompatible."
+[ "$(uci -q get network.lan.ipaddr)" = 198.18.0.1 ] || fail "Conflit réseau."
+[ "$(uci -q get network.lan.device)" = br-mana ] || fail "Interface inattendue."
+# Reject unknown interfaces rather than erasing other networks.
+if uci -q show network | grep '=interface$' | grep -Ev '^network\.(loopback|lan|wan)=' >/dev/null; then
+    fail "Interface supplémentaire, conflit réseau possible."
+fi
+candidate || fail "Échec de préparation UCI."
+if same; then success "Configuration identique."; fi
+if [ "$1" = preview ]; then
+    success "$(uci -q get mana.main.profile) → $profile · DNS $dns · DHCP $dhcp · sans NAT · RA et DHCPv6 locaux désactivés."
+fi
+kill -0 "$(cat /var/run/mana-network.pid 2>/dev/null)" 2>/dev/null ||
+    fail "Service de restauration indisponible."
+backup || fail "Échec de sauvegarde."
+verify || fail "Sauvegarde invalide."
+echo "$(cat /proc/sys/kernel/random/boot_id) $(($(now)+60))" > "$state/deadline" &&
+    mv "$state/deadline" "$pending" || fail "Impossible d’armer la restauration."
+if ! install_config "$stage" >&2; then
+    rollback
+    fail "Échec du contrôle de santé, configuration restaurée."
+fi
+logger -t mana-network "Profil $profile en attente de confirmation"
+success "Confirmer dans les 60 secondes ou la sauvegarde sera rétablie."
