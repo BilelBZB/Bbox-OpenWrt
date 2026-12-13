@@ -24,7 +24,7 @@ if __name__=='__main__':
         try:verify(bad)
         except ValueError:continue
         raise AssertionError('unsafe argument accepted')
-    from lab import edition
+    from lab import edition,release
     kernel='-kernel artifacts/'+edition+'/lab/kernel.bin '
     checked=0
     for log in Path('reports').glob('*.log'):
@@ -35,7 +35,9 @@ if __name__=='__main__':
             checked+=1
     print('Recorded '+edition+' kernel launch checks',checked)
     kinds=['backend','extra','smoke','wire','segments','t14-confirm','dhcp6','browser']
-    kinds+=['compile','cake-left','cake-right'] if edition=='r3' else ['compile-r6','security','profile-r6','storm','pathbench','recovery','ab','integrity']
+    kinds+=['compile','cake-left','cake-right'] if edition=='r3' else ['compile-'+release,'security','profile-'+release,'storm','pathbench','recovery','ab','integrity']
+    if edition=='r7':
+        kinds.extend(['cake-left','cake-right','transit-router','transit-left','transit-right'])
     for kind in kinds:
         log=sorted(Path('reports').glob(kind+'-[0-9]*.log'))[-1]
         data=log.read_text(errors='replace')

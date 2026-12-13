@@ -14,6 +14,32 @@ def get(name,url):
         with f.open('xb') as fd:fd.write(data)
     return f
 
+def alpine():
+    import zlib,tarfile,io
+    # APK v2 stores the signature over the compressed control member.
+    data=P('cache/static.apk').read_bytes()
+    sigpart=zlib.decompressobj(31)
+    signatures=tarfile.open(fileobj=io.BytesIO(sigpart.decompress(data)))
+    name='alpine-devel'+chr(64)+'lists.alpinelinux.org-6165ee59.rsa.pub'
+    signature=signatures.extractfile('.SIGN.RSA.'+name).read()
+    pub=get('alpine.pub','https://alpinelinux.org/keys/'+name)
+    if sha(pub)!='207e4696d3c05f7cb05966aee557307151f1f00217af4143c1bcaf33b8df733f':
+        raise ValueError('Alpine key')
+    sig=ROOT/'static.sig'
+    if not sig.exists():sig.write_bytes(signature)
+    if sig.read_bytes()!=signature:raise ValueError('signature changed')
+    control=zlib.decompressobj(31)
+    meta=control.decompress(sigpart.unused_data)
+    payload=control.unused_data
+    compressed=sigpart.unused_data[:-len(payload)]
+    def valid(content):
+        return subprocess.run(['openssl','dgst','-sha1','-verify',str(pub),'-signature',str(sig)],
+                              input=content,capture_output=True).returncode==0
+    if not valid(compressed) or valid(compressed+b'!'):raise ValueError('Alpine signature')
+    if b'datahash = '+hashlib.sha256(payload).hexdigest().encode() not in meta:
+        raise ValueError('Alpine payload')
+    return dict(key_sha256=sha(pub),signature='RSA-SHA1',payload='SHA256',negative_rejected=True)
+
 def check():
     ROOT.mkdir(parents=True,exist_ok=True)
     gpg=['gpg','--no-options','--batch','--homedir',str(ROOT),'--no-auto-key-retrieve']
@@ -43,7 +69,7 @@ def check():
     if not {'kernel.bin','root.tar.gz'}<=covered.keys():raise ValueError('coverage')
     bridge=get('bridge.apk',BASE+BRIDGE)
     if sha(bridge)!=manifest[BRIDGE]:raise ValueError('kmod')
-    report=dict(primary=PRIMARY,signer=SIGNER,manifest_sha256=sha(sums),signature_sha256=sha(sig),
+    report=dict(alpine=alpine(),primary=PRIMARY,signer=SIGNER,manifest_sha256=sha(sums),signature_sha256=sha(sig),
                 covered=covered,negative_rejected=True,lab_only=dict(url=BASE+BRIDGE,sha256=sha(bridge)))
     print('PASS signature',sorted(covered))
     P('docs/trust-r7.json').write_text(json.dumps(report,indent=2)+'\n',newline='\n')

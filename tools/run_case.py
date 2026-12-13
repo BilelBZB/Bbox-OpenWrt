@@ -20,7 +20,7 @@ def run(name,cmd):
 if __name__=="__main__":
     cases=dict(hardware='python -B -m unittest discover -s hardware -v', state='python -B -m unittest discover -s tests -p state_test.py -v',
                ui='node --test tests/ui.test.js')
-    for key in ('observer_ab','integrity','pathbench','recovery','storm','build','recipe','extra','wire','segments','smoke','persistence','dhcp6','cake','browser','confinement','fetch'):
+    for key in ('trust','transit','observer_ab','integrity','pathbench','recovery','storm','build','recipe','extra','wire','segments','smoke','persistence','dhcp6','cake','browser','confinement','fetch'):
         cases[key]=f'python -u tools/{key}.py'
     cases['security']='python -B tools/security.py '+os.getenv('MANA_RELEASE','r3')
     cases['profile']='python -u tools/profile_lab.py '+os.getenv('MANA_RELEASE','r3')

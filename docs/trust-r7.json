@@ -1,4 +1,10 @@
 {
+  "alpine": {
+    "key_sha256": "207e4696d3c05f7cb05966aee557307151f1f00217af4143c1bcaf33b8df733f",
+    "signature": "RSA-SHA1",
+    "payload": "SHA256",
+    "negative_rejected": true
+  },
   "primary": "8A8BC12F46B836C0F9CDB36F1D53D1877742E911",
   "signer": "92C561DE55AE6552F3C736B82B0151090606D1D9",
   "manifest_sha256": "5515522e025c507802d03d25853c753e278d877dac04f64ef40578112f1d0319",
