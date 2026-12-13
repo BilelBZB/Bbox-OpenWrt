@@ -1,6 +1,6 @@
 {
   "command": "python tools/fault10.py",
-  "apk": "c5476fed94c3bc249ea9e136e062c4362d3e16fc0ed625cc38260ef847e2ca58",
+  "apk": "11d8e77cceda804ce34ab820ed82f576c403af2ad4fb8757333cfcaa39ae5e13",
   "states": [
     [
       "default",
@@ -39,9 +39,13 @@
       "ucode"
     ],
     [
+      "corrupt",
+      "ucode"
+    ],
+    [
       "final",
       "rust"
     ]
   ],
-  "log": "7cf3e4517a487212eb23a2687555dc5fbaf603bd7bc71bbb0b10c915cb79c1f6"
+  "log": "cf59425f33b3c1f78c60b5ab50dd8a0473f193c864c10cb7a556946e8581b760"
 }

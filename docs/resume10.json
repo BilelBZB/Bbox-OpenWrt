@@ -1,0 +1,22 @@
+[
+  {
+    "log": "clean10-rust-1797191566042819900.log",
+    "sha256": "b325ee48f5d813c79f5cbbfdb00664e3a3fee1f799caabdced3eb8b4e1970b86",
+    "result": "incomplete: host suspend during boot; full clean pair replayed"
+  },
+  {
+    "log": "fault10-1797192105290443500.log",
+    "sha256": "4f6fbf49b12eac81ae9dfd78405d653797915b770666835ed6fae90f14a90142",
+    "result": "FAIL at default, before fault injection; exact failing assertion unknown"
+  },
+  {
+    "log": "fault10-1797192208458756200.log",
+    "sha256": "c46ce6a0c7354676249d688d383e4c638e05e0645de2d9ad6e9cc79ad54473dc",
+    "result": "PASS with shell tracing, unchanged guest package"
+  },
+  {
+    "log": "fault10-1797192308645732400.log",
+    "sha256": "cf59425f33b3c1f78c60b5ab50dd8a0473f193c864c10cb7a556946e8581b760",
+    "result": "PASS after recording a stable pre-fault baseline and checking individual service PID sets"
+  }
+]

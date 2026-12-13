@@ -9,7 +9,11 @@ service=/etc/init.d/mana-events
 policy=/etc/mana-events.policy
 snapshot(){
     sha256sum /etc/config/mana /etc/config/network /etc/config/dhcp
-    pidof netifd dnsmasq
+    for svc in netifd dnsmasq; do
+        ids=$(pidof "$svc") || return 1
+        echo "$svc"
+        printf "%s\n" $ids | sort -n
+    done
     cat /var/run/mana-network.pid
 }
 management(){
@@ -17,7 +21,11 @@ management(){
     test "$(uci get dhcp.lan.ignore)" = 1
     test "$(uci get mana.main.wps)" = 0
     test "$(uci get mana.main.adoption)" = 0
-    test "$initial" = "$(snapshot)"
+    current=$(snapshot)
+    if test "$initial" != "$current"; then
+        echo "MANAGEMENT_CHANGED $current"
+        exit 1
+    fi
 }
 check(){
     step=$1
@@ -42,8 +50,20 @@ crash(){
     test ! -d /proc/"$old"
     check "$step" "$2"
 }
-sleep 3
+# rc.local may race the initial dnsmasq reload. Require a stable baseline
+# before the first fault. Never update this baseline after injection.
+step=settle
+settled=no
 initial=$(snapshot)
+for i in 1 2 3 4 5; do
+    sleep 4
+    next=$(snapshot)
+    if test "$initial" = "$next"; then settled=yes; break; fi
+    initial=$next
+done
+test "$settled" = yes
+echo BASELINE
+echo "$initial"
 check default rust
 crash first rust
 crash second ucode
