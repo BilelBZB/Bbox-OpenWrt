@@ -63,3 +63,14 @@ R8 ccd0818 vérifiée dans un worktree distinct. Le profilage ubus a mis en évi
 **Correction évaluée puis écartée.** tools/nice10.py injecte uniquement dans la VM instrumentée une priorité nice +5 via procd pour Rust et vérifie le champ 19 de /proc/PID/stat. Huit nouveaux démarrages, même ordre que la première série. Le p95 chargé passe (139,475 contre 171,032 ms), mais au repos le p95 atteint 77,959 contre 66,236 ms et le p99 93,389 contre 73,402 ms. Voir nice10.json. Ce réglage ne fait pas partie de l’APK livré. Avant toute promotion, instrumenter séparément les temps d’attente dans la boucle et le traitement de mana.network pendant la contention et reproduire sur un hôte réservé à fréquence stable. Requalifier tout nouveau paquet avec le protocole intégral.
 
 Voir docs/qualification-r10.md, docs/resume10.json et docs/rc1/. Aucun flash ni connexion domestique.
+
+## R11 · 13 décembre 2026
+
+**Candidate non qualifiée.** Les deux campagnes satisfont la marge de +10 % en contention p95 (−15,0 % puis +1,5 %) et les budgets CPU. Les huit paires sont gagnées sur les latences prioritaires. Le p99 RPC chargé de la seconde série monte à 499,145 ms contre 240,340 ms. Ce risque est signalé indépendamment du critère p95.
+
+- Série 1, démarrage médian Rust +48,9 %. boot11.json montre deux démarrages Rust de 43,16 et 43,39 s. Ils atteignent procd init après 16,05 et 16,25 s, avant le lancement du sélecteur. Les deux autres atteignent procd en 10,74 et 10,10 s. Un démarrage ucode atteint 48,37 s. Le temps restant après procd comprend encore l’installation et l’initialisation système. La part imputable au sélecteur reste indéterminée.
+- Série 2, p95 et p99 RPC au repos au-dessus des limites. Les 35 appels Rust au-dessus de 80 ms sont tous au septième démarrage de cette série. L’observateur ne consomme aucun tick mesurable pendant les appels au repos sur les 16 démarrages. La granularité des ticks ne permet pas de prouver un coût nul. Aucun échantillon retiré.
+
+Prochaine expérience sur un hôte réservé, mesurer par thread le temps prêt du vCPU, la fréquence effective et les temps avant et après S11mana-install, sans changer l’ordre ni les seuils. Avant toute promotion, refaire deux campagnes complètes après correction démontrée. Les rapports de dispersion et données par démarrage sont dans series11-0.json et series11-1.json.
+
+Voir docs/qualification-r11.md et docs/r11.json. Aucun flash ni connexion domestique.

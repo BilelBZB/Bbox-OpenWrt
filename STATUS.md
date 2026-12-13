@@ -1,3 +1,13 @@
+# Bbox-OpenWrt R11 · candidate QEMU non qualifiée
+
+Rust est le moteur actif au démarrage. Ucode assure le secours réversible. L’optimisation de la réponse RPC de statut réduit le p95 en charge de 47,3 % dans la comparaison sur une même VM. Les deux campagnes respectent les budgets CPU et le p95 en contention. Le démarrage de la première et le RPC au repos de la seconde échouent aux seuils R10. Aucune promotion stable.
+
+20 suites fonctionnelles réussies couvrant 29 objectifs, 193 920 événements sous pression mémoire. OpenWrt 25.12.6 x86/64 uniquement. Aucun flash. `hardware_tested=false`, `flash_allowed=false`.
+
+[Qualification et reconstruction](docs/qualification-r11.md) · [Rapport](docs/r11.json) · [Seuils](docs/gates-r11.md) · [Issue 9](https://github.com/BilelBZB/Bbox-OpenWrt/issues/9)
+
+## Archives R10 et antérieures
+
 # Bbox-OpenWrt R10 · candidate QEMU non qualifiée
 
 **Rust est actif dès le démarrage de l’image standard**, sans marqueur. Ucode est fourni dans le même paquet et prend le relais après deux arrêts imprévus ou si le module échoue au contrôle d’intégrité. L’image de secours démarre directement sur ucode.

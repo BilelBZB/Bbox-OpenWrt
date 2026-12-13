@@ -1,3 +1,22 @@
+# Bbox-OpenWrt R11 · candidate QEMU non qualifiée
+
+Rust est le moteur actif au démarrage. Ucode assure le secours réversible. L’optimisation de la réponse RPC de statut réduit le p95 en charge de 47,3 % dans la comparaison sur une même VM. Les deux campagnes respectent les budgets CPU et le p95 en contention. Le démarrage de la première et le RPC au repos de la seconde échouent aux seuils R10. Aucune promotion stable.
+
+20 suites fonctionnelles réussies couvrant 29 objectifs, 193 920 événements sous pression mémoire. OpenWrt 25.12.6 x86/64 uniquement. Aucun flash. `hardware_tested=false`, `flash_allowed=false`.
+
+[Qualification et reconstruction](docs/qualification-r11.md) · [Rapport](docs/r11.json) · [Seuils](docs/gates-r11.md) · [Issue 9](https://github.com/BilelBZB/Bbox-OpenWrt/issues/9)
+
+**Candidate non qualifiée.** Les deux campagnes satisfont la marge de +10 % en contention p95 (−15,0 % puis +1,5 %) et les budgets CPU. Les huit paires sont gagnées sur les latences prioritaires. Le p99 RPC chargé de la seconde série monte à 499,145 ms contre 240,340 ms. Ce risque est signalé indépendamment du critère p95.
+
+- Série 1, démarrage médian Rust +48,9 %. boot11.json montre deux démarrages Rust de 43,16 et 43,39 s. Ils atteignent procd init après 16,05 et 16,25 s, avant le lancement du sélecteur. Les deux autres atteignent procd en 10,74 et 10,10 s. Un démarrage ucode atteint 48,37 s. Le temps restant après procd comprend encore l’installation et l’initialisation système. La part imputable au sélecteur reste indéterminée.
+- Série 2, p95 et p99 RPC au repos au-dessus des limites. Les 35 appels Rust au-dessus de 80 ms sont tous au septième démarrage de cette série. L’observateur ne consomme aucun tick mesurable pendant les appels au repos sur les 16 démarrages. La granularité des ticks ne permet pas de prouver un coût nul. Aucun échantillon retiré.
+
+Prochaine expérience sur un hôte réservé, mesurer par thread le temps prêt du vCPU, la fréquence effective et les temps avant et après S11mana-install, sans changer l’ordre ni les seuils. Avant toute promotion, refaire deux campagnes complètes après correction démontrée. Les rapports de dispersion et données par démarrage sont dans series11-0.json et series11-1.json.
+
+Reprendre sur dev/bbox-wifi7-r11-rust-stable. Vérifier python tools/qualify11.py --read et conserver les preuves, caches et disques existants.
+
+## Archives R10 et antérieures
+
 # Bbox-OpenWrt R10 · candidate QEMU non qualifiée
 
 **Rust est actif dès le démarrage de l’image standard**, sans marqueur. Ucode est fourni dans le même paquet et prend le relais après deux arrêts imprévus ou si le module échoue au contrôle d’intégrité. L’image de secours démarre directement sur ucode.
