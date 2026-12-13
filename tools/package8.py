@@ -3,8 +3,8 @@ import io,json,subprocess,sys,zipfile
 from qualify import load,git,sha
 from recipe import P,ram,kernel,pkg,edition,payload,image,time
 def main():
-    if not __debug__ or edition!='r8':raise ValueError('MANA_RELEASE=r7 MANA_CANDIDATE=rust')
-    result=load('docs/r8.json')
+    if not __debug__ or edition not in ('r8','r9'):raise ValueError('MANA_RELEASE=r7 MANA_CANDIDATE=rust or cached')
+    result=load(f'docs/{edition}.json')
     assert result['flash_allowed']==result['hardware_tested']==False
     assert len(result['checks'])==20 and all(row['status']=='PASS' for row in result['checks'].values())
     d=payload()
@@ -32,7 +32,7 @@ def main():
     with zipfile.ZipFile(io.BytesIO(src)) as archive:
         for obj in archive.infolist():
             if not obj.is_dir():objects['source/'+obj.filename]=archive.read(obj)
-    dest=ram.parent.parent/('R8-EXPERIMENTAL-QEMU-NON-INSTALLABLE-'+head[:12]+'.zip')
+    dest=ram.parent.parent/(edition.upper()+'-EXPERIMENTAL-QEMU-NON-INSTALLABLE-'+head[:12]+'.zip')
     with zipfile.ZipFile(dest,'x') as out:
         for name,b in sorted(objects.items()):
             out.writestr(zipfile.ZipInfo(name,(2026,12,13,0,0,0)),b,zipfile.ZIP_DEFLATED)

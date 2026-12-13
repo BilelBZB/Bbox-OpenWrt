@@ -32,19 +32,17 @@ def checkref():
     return dict(commit=BASE,checks=replay['checks'],builds=replay['builds'],same_components=True,
         profile=load(REF/'docs/profile-r7.json'),storm=load(REF/'docs/storm-r7.json'))
 
-def records(key):
+def records(key,mode):
     return [d for p in sorted(P('reports').glob('run-'+key+'-[0-9]*.json')) if
-            (d:=load(p))['candidate']=='rust' and d['release']=='r7']
+            (d:=load(p))['candidate']==mode and d['release']=='r7']
 
-def main():
-    if not __debug__:raise ValueError('enable assertions')
-    ref=checkref()
+def direct(ref,candidate,mode,rev):
     base=load('docs/r7.json')
     checks={}
     previous=[]
     for name,control in ref['checks'].items():
         if name in ['profile','storm','recovery']:continue
-        history=records(name)
+        history=records(name,mode)
         if not history:raise ValueError('missing '+name)
         previous.extend(r for r in history if r['exit_code'])
         row=history[-1]
@@ -68,19 +66,26 @@ def main():
                 assert r['bridge_hook'] and r['pcap_verified']==3432 and r['forward_hits']['bridge']==18
                 assert r['sha256'][candidate.as_posix()]==sha(candidate)
                 for path,h in r['sha256'].items():assert sha(path)==h,path
-            dump(name+'8',r)
-        if name=='smoke':assert sha('artifacts/r8/lab/NON-INSTALLABLE-SUR-BBOX.cpio.gz') in text
+            dump(name+rev,r)
+        if name=='smoke':assert sha(f'artifacts/r{rev}/lab/NON-INSTALLABLE-SUR-BBOX.cpio.gz') in text
         if name=='cake':
             old=load('reports/'+re.search(r'PASS CAKE (cake-[0-9]+)',text)[1]+'.json')
             assert len(old['runs'])==12
             for path,h in old['evidence'].items():assert sha(path)==h
-            dump('cake8',old)
+            dump('cake'+rev,old)
         proof={P(p).as_posix():sha(p) for p in re.findall(r'reports[/\\][a-zA-Z0-9_.-]+\.(?:pcap|log|png|json)',text)}
         checks[name]=dict(**row,status='PASS',marker=control['marker'],proof=proof)
     assert len(checks)==20
     assert checks['confinement']['start']>=max(v['finish'] for n,v in checks.items() if n!='confinement')
     coverage={key:obj['suite'] for key,obj in base['r3_coverage'].items()}
     assert len(coverage)==29 and all(name in checks for name in coverage.values())
+    return checks,previous,coverage
+
+def main():
+    if not __debug__:raise ValueError('enable assertions')
+    ref=checkref()
+    base=load('docs/r7.json')
+    checks,previous,coverage=direct(ref,candidate,'rust','8')
     diff=load('docs/diff8.json')
     pairs=load('docs/paired8.json')
     assert diff['apk']==pairs['candidate']==sha(candidate) and diff['inputs']>=20200

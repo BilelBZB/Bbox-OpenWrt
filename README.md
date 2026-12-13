@@ -1,3 +1,11 @@
+# Bbox-OpenWrt — R9 hybride en laboratoire
+
+[Qualification et reconstruction](docs/qualification-r9.md) · [Résultats et empreintes](docs/r9.json) · [Série 1](docs/series9-0.json) · [Série 2](docs/series9-1.json) · [Issue #7](https://github.com/BilelBZB/Bbox-OpenWrt/issues/7)
+
+La variante R9 réutilise la réponse de l’observateur Rust tant que son état ne change pas. Les douze critères de performance passent dans chacune des deux campagnes QEMU. Les vingt suites directes couvrent les 29 objectifs historiques. Candidature admissible à la revue de promotion en laboratoire. Ucode reste la référence par défaut. L’observateur reste inactif sans activation explicite. Aucun RPC réseau réécrit. hardware_tested=false et flash_allowed=false.
+
+## Archive R8 et versions antérieures
+
 # Bbox-OpenWrt — R8 hybride expérimentale
 
 [Qualification R8](docs/qualification-r8.md) · [Rapport](docs/r8.json) · [Mesures](docs/paired8.json) · [Réplication](docs/paired8-replica.json) · [Issue #6](https://github.com/BilelBZB/Bbox-OpenWrt/issues/6)

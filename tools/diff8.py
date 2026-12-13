@@ -6,7 +6,27 @@ def run():
     replay=replay.replace('observe(','both(').replace('flush();','drain_both();')
     script=(root/source).read_text('utf8').split('loop.init();')[0]
     script+=P('tests/diff8.uc').read_text('utf8').replace('@RECOVERY@',replay)
-    fast=sys.argv[1:]==['--cached']
+    wrap=sys.argv[1:]==['--adapter']
+    fast=wrap or sys.argv[1:]==['--cached']
+    label='adapter9' if wrap else 'diff9' if fast else 'diff8'
+    if wrap:
+        # Inject the exact adapter. Observe timer arming without waiting on real time.
+        code=cached().decode().split('loop.init();')[0].split("let native=")[1]
+        factory="""function make9(){
+            let native="""+code+"""
+            let armed=false;
+            timer={set:function(ms){if(ms!=50)die('window');armed=true;}};
+            function input(x,t){
+                armed=false;
+                let accepted=observe(x,t);
+                return accepted?(armed?2:1):0;
+            }
+            return {observe:input,flush:flush,status:status};
+        }
+        let rust=make9();"""
+        script=script.replace("let rust=require('mana_rust');",factory)
+        script=script.replace("    barriers++;","    equal('stable',b,rust.status()); barriers++;")
+        script=script.replace("function drain_both(){flush();","function drain_both(){compare();flush();")
     data=variant('cached' if fast else 'rust')
     data['tests/diff.uc']=script.encode()
     data['etc/rc.local']=b"""#!/bin/sh
@@ -24,7 +44,7 @@ test ! -e /etc/mana-state/pending
 """
     target=P('build',f'diff8-{time.time_ns()}.gz')
     image(data,target)
-    v=VM('diff9' if fast else 'diff8',target=target)
+    v=VM(label,target=target)
     print(v.log.name,flush=True)
     try:
         verify(P(v.log.name).read_text(errors='replace').splitlines()[0])
@@ -34,6 +54,6 @@ test ! -e /etc/mana-state/pending
     assert 'RC_DIFF=0' in log and 'PASS_RECOVERY' in log
     row=json.loads(re.search('^DIFF (.+)',log,re.M)[1])
     assert row['inputs']>20200 and row['rejected'] and row['barriers']>=404
-    P('docs/diff9.json' if fast else 'docs/diff8.json').write_text(json.dumps(dict(command='python tools/diff8.py'+(' --cached' if fast else ''),rc=0,
+    P(f'docs/{label}.json').write_text(json.dumps(dict(command='python tools/diff8.py'+(' --adapter' if wrap else ' --cached' if fast else ''),rc=0,
         apk=digest((optimized if fast else candidate).read_bytes()),fixture=digest(script.encode()),log_sha256=digest(P(v.log.name).read_bytes()),**row),indent=2)+'\n',newline='\n')
 if __name__=='__main__':run()

@@ -51,3 +51,7 @@ Le premier rapport du pont cherchait les modules amont dans le répertoire des A
 ## R8 · 13 décembre 2026
 
 Référence 47ee84c reproduite. Module Rust et paquet reconstruits deux fois. 20 464 entrées différentielles sans divergence. Deux séries ABBA BAAB de huit démarrages chacune, dont la seconde pour examiner la variabilité de la charge hôte. Aucun échantillon écarté. Les p95 RPC de 164,475 et 90,368 ms dépassent les témoins à 69,348 et 62,211 ms. Le critère de CPU au repos échoue sur la première série. Ucode est conservé. Expérience RPC native non engagée. Les 20 suites directes couvrent les 29 objectifs, dont T14, Chrome, sécurité et transit. Contrôles de corruption étendus au nouveau paquet. Aucun flash. Voir les [preuves](../docs/r8.json) et la [procédure](../docs/qualification-r8.md).
+
+## R9 · 13 décembre 2026
+
+R8 ccd0818 vérifiée dans un worktree distinct. Le profilage ubus a mis en évidence le coût des reconstructions de la réponse de statut de l’observateur. Mise en cache avec invalidation sur chaque observation et chaque vidange. Le même module Rust est conservé. R9 réussit les douze critères dans deux séries de douze démarrages, avec une forte variabilité de la charge hôte. Les 20 suites directes et les deux différentiels réussissent. Le compteur noyau exact de réveils et le volume des allocations internes restent indisponibles. L’observateur est facultatif. Aucun flash. [Rapport R9](../docs/qualification-r9.md) et [preuves](../docs/r9.json).

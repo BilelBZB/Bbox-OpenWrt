@@ -1,0 +1,102 @@
+{
+  "MICRO": [
+    {
+      "observe": 59202,
+      "parsed": 46083,
+      "locked": 24869,
+      "empty": 17931
+    },
+    {
+      "empty": 30049,
+      "locked": 15998,
+      "parsed": 33114,
+      "observe": 24292
+    },
+    {
+      "observe": 34646,
+      "parsed": 24090,
+      "locked": 16226,
+      "empty": 15774
+    },
+    {
+      "empty": 17986,
+      "locked": 15794,
+      "parsed": 24050,
+      "observe": 22529
+    },
+    {
+      "observe": 25427,
+      "parsed": 19515,
+      "locked": 17980,
+      "empty": 15814
+    },
+    {
+      "empty": 16932,
+      "locked": 25724,
+      "parsed": 21797,
+      "observe": 24899
+    },
+    {
+      "observe": 21218,
+      "parsed": 20150,
+      "locked": 16695,
+      "empty": 18061
+    },
+    {
+      "empty": 17424,
+      "locked": 17012,
+      "parsed": 41723,
+      "observe": 30569
+    },
+    {
+      "observe": 20370,
+      "parsed": 19617,
+      "locked": 30572,
+      "empty": 20849
+    },
+    {
+      "empty": 16999,
+      "locked": 29477,
+      "parsed": 21285,
+      "observe": 37012
+    },
+    {
+      "observe": 26575,
+      "parsed": 22872,
+      "locked": 19253,
+      "empty": 25031
+    },
+    {
+      "empty": 18223,
+      "locked": 24026,
+      "parsed": 38724,
+      "observe": 28579
+    },
+    {
+      "observe": 27422,
+      "parsed": 26262,
+      "locked": 18607,
+      "empty": 20147
+    }
+  ],
+  "FULL": [
+    [
+      5000,
+      200,
+      14500,
+      100
+    ]
+  ],
+  "MEMO": [
+    [
+      50,
+      2,
+      145,
+      1
+    ]
+  ],
+  "sha256": "f29fe3e15575f76d0b95191bca4605383533ea667b51086d613008d4df0d9e3b",
+  "log": "4eedaa1a6193759751320f350cc6721d3c290aece2b420b1c4c7b30405a453ed",
+  "calls": 2000,
+  "warmup": 1
+}
