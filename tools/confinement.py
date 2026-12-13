@@ -36,9 +36,9 @@ if __name__=='__main__':
     print('Recorded '+edition+' kernel launch checks',checked)
     kinds=['backend','extra','smoke','wire','segments','t14-confirm','dhcp6','browser']
     kinds+=['compile','cake-left','cake-right'] if edition=='r3' else ['compile-'+release,'security','profile-'+release,'storm','pathbench','recovery','ab','integrity']
-    if edition in ('r8','r9','r10'):
+    if edition in ('r8','r9','r10','r11'):
         kinds=['backend','extra','smoke','wire','segments','t14-confirm','dhcp6','browser','security','pathbench','ab','integrity']
-    if edition in ('r7','r8','r9','r10'):
+    if edition in ('r7','r8','r9','r10','r11'):
         kinds.extend(['cake-left','cake-right','transit-router','transit-left','transit-right'])
     for kind in kinds:
         log=sorted(Path('reports').glob(kind+'-[0-9]*.log'))[-1]

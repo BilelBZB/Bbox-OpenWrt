@@ -32,20 +32,20 @@ def evaluate(rows,i):
     for k in ('rss','peak','boot'):gates[k]=b[k]['median']<=a[k]['median']*1.1
     return dict(order=ORDERS[i],wins=wins,stats=stats,gates=gates,rows=rows)
 def main():
-    if not __debug__ or edition!='r10':raise ValueError('R10 only')
+    if not __debug__ or edition not in ('r10','r11'):raise ValueError('use R10 or R11')
     import sys
     if sys.argv[1:] not in ([],['--second']):raise ValueError('usage: paired10.py [--second]')
     if sys.argv[1:]:
-        first=json.loads(P('docs/series10-0.json').read_bytes())
+        first=json.loads(P(f'docs/series{edition[1:]}-0.json').read_bytes())
         assert first==evaluate(first['rows'],0)
     for i,order in enumerate(ORDERS):
         if i==0 and sys.argv[1:]:continue
-        archive=P('reports')/f'cycle10-{i}-{time.time_ns()}.json'
+        archive=P('reports')/f'cycle{edition[1:]}-{i}-{time.time_ns()}.json'
         rows=[]
         for key in order:
             rows.append(run('ucode' if key=='A' else 'rust',extend,standard=True))
             archive.write_text(json.dumps(rows))
         result=evaluate(rows,i)
-        P(f'docs/series10-{i}.json').write_text(json.dumps(result,separators=(',',':'))+'\n',newline='\n')
+        P(f'docs/series{edition[1:]}-{i}.json').write_text(json.dumps(result,separators=(',',':'))+'\n',newline='\n')
         print(i,result['gates'],flush=True)
 if __name__=='__main__':main()
