@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "command": "python -B tools/security.py r7",
+  "start": "2026-12-13T22:47:48.566591+00:00",
+  "finish": "2026-12-13T22:48:50.093224+00:00",
+  "exit_code": 0,
+  "repetitions": 5,
+  "isolated": "QEMU TCG 384 MiB -nic none, OpenWrt 25.12.6 x86/64",
+  "acl_decisions": 26,
+  "cases": {
+    "malformed-truncated": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 11
+    },
+    "malformed-brace": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 1
+    },
+    "malformed-key": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 9
+    },
+    "empty": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 2
+    },
+    "missing": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 33
+    },
+    "whitespace": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 50
+    },
+    "radio": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 48
+    },
+    "dns-collision": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 49
+    },
+    "dns-outside": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 49
+    },
+    "dns-range": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 51
+    },
+    "dns-v6": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 42
+    },
+    "local-role": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 51
+    },
+    "external-role": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 54
+    },
+    "role-range": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 51
+    },
+    "long-profile": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 4142
+    },
+    "long-dns": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 8231
+    },
+    "long-role": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 4142
+    },
+    "malformed-extra-key": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 77
+    },
+    "malformed-list": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 47
+    },
+    "malformed-number": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 53
+    },
+    "malformed-fuzz-profile0": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 53
+    },
+    "malformed-fuzz-dns0": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 49
+    },
+    "malformed-fuzz-dhcp0": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 56
+    },
+    "malformed-fuzz-profile1": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 53
+    },
+    "malformed-fuzz-dns1": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 49
+    },
+    "malformed-fuzz-dhcp1": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 56
+    },
+    "malformed-fuzz-profile2": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 51
+    },
+    "malformed-fuzz-dns2": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 47
+    },
+    "malformed-fuzz-dhcp2": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 54
+    },
+    "malformed-fuzz-profile3": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 56
+    },
+    "malformed-fuzz-dns3": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 52
+    },
+    "malformed-fuzz-dhcp3": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 59
+    },
+    "malformed-fuzz-profile4": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 50
+    },
+    "malformed-fuzz-dns4": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 46
+    },
+    "malformed-fuzz-dhcp4": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 53
+    },
+    "malformed-fuzz-profile5": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 51
+    },
+    "malformed-fuzz-dns5": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 47
+    },
+    "malformed-fuzz-dhcp5": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 54
+    },
+    "malformed-fuzz-profile6": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 1076
+    },
+    "malformed-fuzz-dns6": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 1072
+    },
+    "malformed-fuzz-dhcp6": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 1079
+    },
+    "malformed-fuzz-profile7": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 1075
+    },
+    "malformed-fuzz-dns7": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 1071
+    },
+    "malformed-fuzz-dhcp7": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 1078
+    },
+    "malformed-write-confirm": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 18
+    },
+    "malformed-write-rollback": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 18
+    },
+    "malformed-write-restore": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 18
+    },
+    "malformed-session": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 88
+    },
+    "malformed-size": {
+      "exit_code": 0,
+      "application_ok": false,
+      "input_bytes": 2099
+    }
+  },
+  "negatives": 245,
+  "packages": {
+    "mana-diagnostics-0.1.0-r7.apk": "8064d40a8477cfd31a88d37b01d4866f8aa0821d0dc2ee35b779ca26c79d5483",
+    "mana-network-0.1.0-r12.apk": "a930b8c6f52cadeef31294e463261bbf3636f7b151cd207dba5ac987a9f65209",
+    "luci-app-mana-network-0.1.0-r7.apk": "b30ca3234f125f2d70dae685bc14aac41f99fdd2f264ff415899405426f8cc18",
+    "mana-events-0.1.0-r12.apk": "7b119b065a1c770e190dbf37a94442c87d34bf4076c70460925e883fecec6436"
+  },
+  "local_log": "reports/security-1797202068566591200.log",
+  "log_sha256": "95b4a14bd4a1fe0ee430d7a4fa5192572f1c1563991152c20d8f716d941e4d27",
+  "sources": {
+    "tests/security.sh": "20f3e3f21003bf9203863efecdf368a9113cf3ace09550e8ebc72bf6c95b1b46",
+    "tools/security.py": "5d2fdce055a6e4e61893ffa4d5c955f58d0ea160049d1c9d8b6b92cc94c0a60f",
+    "packages/mana-network/files/usr/share/rpcd/acl.d/mana-network.json": "83cd0be972d59b888f94ba1ce12dba7244c4098d38de279f231bd88e580f7884",
+    "tools/lab.py": "6cf41d63282cf451eec4e76d825a393702f8cba146c366b5a567cc4144fb232f",
+    "tools/recipe.py": "66ceda25088229bb0b91039e9042b7de9f5d3d35613bf20998cbc6ee89ec4be1"
+  },
+  "hardware_tested": false,
+  "flash_allowed": false
+}

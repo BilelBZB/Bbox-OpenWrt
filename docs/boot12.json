@@ -1,0 +1,674 @@
+[
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.781
+      ],
+      [
+        "init: - preinit",
+        5.735
+      ],
+      [
+        "procd: - init",
+        14.203
+      ],
+      [
+        "READY_TIME",
+        29.438
+      ],
+      [
+        "END_R8",
+        69.875
+      ]
+    ],
+    "schedstat": [
+      6036123327,
+      9806814152,
+      4055
+    ],
+    "series": 1,
+    "mode": "ucode",
+    "log": "1215821d279c4b445801482b046d393ccf49e8f5c7ecf31b4e8269bce39bd304",
+    "preinit": 3.092593,
+    "procd": 11.550072,
+    "after_procd_s": 15.12,
+    "ready_s": 26.67,
+    "host_pct": 14.0,
+    "qemu_s": 50.55,
+    "wall_s": 69.91,
+    "rpc_p95_ms": 61.846,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.703
+      ],
+      [
+        "init: - preinit",
+        5.438
+      ],
+      [
+        "procd: - init",
+        13.985
+      ],
+      [
+        "READY_TIME",
+        28.906
+      ],
+      [
+        "END_R8",
+        68.922
+      ]
+    ],
+    "schedstat": [
+      4151292835,
+      7119925681,
+      9903
+    ],
+    "series": 1,
+    "mode": "rust",
+    "log": "7303bb99502b573a8cfbcf3decede801d4f5eff2554c82da0f543351b7e64bc8",
+    "preinit": 2.863243,
+    "procd": 11.429067,
+    "after_procd_s": 14.881,
+    "ready_s": 26.31,
+    "host_pct": 12.8,
+    "qemu_s": 49.16,
+    "wall_s": 68.95,
+    "rpc_p95_ms": 65.701,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.656
+      ],
+      [
+        "init: - preinit",
+        5.625
+      ],
+      [
+        "procd: - init",
+        14.109
+      ],
+      [
+        "READY_TIME",
+        29.219
+      ],
+      [
+        "END_R8",
+        69.547
+      ]
+    ],
+    "schedstat": [
+      4056813698,
+      7201480344,
+      10053
+    ],
+    "series": 1,
+    "mode": "rust",
+    "log": "18f51ae8af7e1a094049028fc8a09fe0d3499caa6a0f0da22fc8aefe921f95f8",
+    "preinit": 3.1242,
+    "procd": 11.608279,
+    "after_procd_s": 15.002,
+    "ready_s": 26.61,
+    "host_pct": 13.0,
+    "qemu_s": 49.33,
+    "wall_s": 69.58,
+    "rpc_p95_ms": 66.36,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.703
+      ],
+      [
+        "init: - preinit",
+        5.5
+      ],
+      [
+        "procd: - init",
+        13.875
+      ],
+      [
+        "READY_TIME",
+        28.703
+      ],
+      [
+        "END_R8",
+        69.062
+      ]
+    ],
+    "schedstat": [
+      6063500785,
+      9709273751,
+      3909
+    ],
+    "series": 1,
+    "mode": "ucode",
+    "log": "45b26a6c1fd78c735ee37a8d1ad75127df42b93f449f91fdc20350eb9baffa6a",
+    "preinit": 2.98401,
+    "procd": 11.36657,
+    "after_procd_s": 14.723,
+    "ready_s": 26.09,
+    "host_pct": 13.3,
+    "qemu_s": 50.27,
+    "wall_s": 69.09,
+    "rpc_p95_ms": 62.725,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.781
+      ],
+      [
+        "init: - preinit",
+        5.547
+      ],
+      [
+        "procd: - init",
+        13.906
+      ],
+      [
+        "READY_TIME",
+        28.672
+      ],
+      [
+        "END_R8",
+        68.14
+      ]
+    ],
+    "schedstat": [
+      3964672400,
+      6899521785,
+      9955
+    ],
+    "series": 1,
+    "mode": "rust",
+    "log": "fe297c28b87031cb8c835332ec45db8f8d3ea939a94f7e26ebdd7234305e5cf4",
+    "preinit": 2.59671,
+    "procd": 10.955575,
+    "after_procd_s": 14.824,
+    "ready_s": 25.78,
+    "host_pct": 12.1,
+    "qemu_s": 48.53,
+    "wall_s": 68.17,
+    "rpc_p95_ms": 62.017,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.75
+      ],
+      [
+        "init: - preinit",
+        5.531
+      ],
+      [
+        "procd: - init",
+        14.015
+      ],
+      [
+        "READY_TIME",
+        29.015
+      ],
+      [
+        "END_R8",
+        69.953
+      ]
+    ],
+    "schedstat": [
+      6515162802,
+      10318013500,
+      4298
+    ],
+    "series": 1,
+    "mode": "ucode",
+    "log": "f68164423d0eb83dc4ac4df6c92a9fe74d05d642da77068368d6d0f05be0e861",
+    "preinit": 2.949239,
+    "procd": 11.430691,
+    "after_procd_s": 14.899,
+    "ready_s": 26.33,
+    "host_pct": 13.6,
+    "qemu_s": 51.3,
+    "wall_s": 69.98,
+    "rpc_p95_ms": 64.387,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.734
+      ],
+      [
+        "init: - preinit",
+        5.671
+      ],
+      [
+        "procd: - init",
+        14.109
+      ],
+      [
+        "READY_TIME",
+        29.14
+      ],
+      [
+        "END_R8",
+        70.875
+      ]
+    ],
+    "schedstat": [
+      6719165673,
+      10698165618,
+      4649
+    ],
+    "series": 1,
+    "mode": "ucode",
+    "log": "9995fc7e39c505fad02bd38d3b89968de05d8dc6b10ab96748eba1ee66546267",
+    "preinit": 3.079591,
+    "procd": 11.516012,
+    "after_procd_s": 14.944,
+    "ready_s": 26.46,
+    "host_pct": 12.8,
+    "qemu_s": 52.28,
+    "wall_s": 70.91,
+    "rpc_p95_ms": 63.904,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.688
+      ],
+      [
+        "init: - preinit",
+        5.453
+      ],
+      [
+        "procd: - init",
+        13.735
+      ],
+      [
+        "READY_TIME",
+        28.516
+      ],
+      [
+        "END_R8",
+        68.141
+      ]
+    ],
+    "schedstat": [
+      4160975633,
+      7047190697,
+      9787
+    ],
+    "series": 1,
+    "mode": "rust",
+    "log": "ecd5c2012f09d31757b29af9ebf8652790e5e1aec81ce9cfa56377e71f51a8a3",
+    "preinit": 2.915171,
+    "procd": 11.206626,
+    "after_procd_s": 14.683,
+    "ready_s": 25.89,
+    "host_pct": 12.6,
+    "qemu_s": 48.12,
+    "wall_s": 68.17,
+    "rpc_p95_ms": 60.41,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.75
+      ],
+      [
+        "init: - preinit",
+        5.656
+      ],
+      [
+        "procd: - init",
+        14.125
+      ],
+      [
+        "READY_TIME",
+        28.968
+      ],
+      [
+        "END_R8",
+        68.922
+      ]
+    ],
+    "schedstat": [
+      4103790801,
+      6952942451,
+      9887
+    ],
+    "series": 2,
+    "mode": "rust",
+    "log": "4df624e84b68f8c5beacf316ac8fea33df4268d069672f67536fd6ad97810200",
+    "preinit": 3.043479,
+    "procd": 11.511036,
+    "after_procd_s": 14.769,
+    "ready_s": 26.28,
+    "host_pct": 11.6,
+    "qemu_s": 49.12,
+    "wall_s": 68.95,
+    "rpc_p95_ms": 62.59,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.672
+      ],
+      [
+        "init: - preinit",
+        5.656
+      ],
+      [
+        "procd: - init",
+        14.125
+      ],
+      [
+        "READY_TIME",
+        29.234
+      ],
+      [
+        "END_R8",
+        69.656
+      ]
+    ],
+    "schedstat": [
+      6181977900,
+      9798010331,
+      4104
+    ],
+    "series": 2,
+    "mode": "ucode",
+    "log": "92b98af851f295d502df5a96ef5e9b48773078bc0872c4376531fd5e6e44bd8c",
+    "preinit": 2.765418,
+    "procd": 11.243279,
+    "after_procd_s": 15.187,
+    "ready_s": 26.43,
+    "host_pct": 12.3,
+    "qemu_s": 50.56,
+    "wall_s": 69.69,
+    "rpc_p95_ms": 62.929,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.734
+      ],
+      [
+        "init: - preinit",
+        5.625
+      ],
+      [
+        "procd: - init",
+        14.093
+      ],
+      [
+        "READY_TIME",
+        28.656
+      ],
+      [
+        "END_R8",
+        69.781
+      ]
+    ],
+    "schedstat": [
+      6102936633,
+      10081499850,
+      4097
+    ],
+    "series": 2,
+    "mode": "ucode",
+    "log": "c3625103813612d87d7de5305b6ffde0c6f312ef147f595ee4d805592cdbc315",
+    "preinit": 3.046406,
+    "procd": 11.511653,
+    "after_procd_s": 14.448,
+    "ready_s": 25.96,
+    "host_pct": 14.2,
+    "qemu_s": 50.41,
+    "wall_s": 69.81,
+    "rpc_p95_ms": 64.494,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.813
+      ],
+      [
+        "init: - preinit",
+        5.75
+      ],
+      [
+        "procd: - init",
+        14.203
+      ],
+      [
+        "READY_TIME",
+        28.86
+      ],
+      [
+        "END_R8",
+        68.985
+      ]
+    ],
+    "schedstat": [
+      4070011221,
+      7013254814,
+      9957
+    ],
+    "series": 2,
+    "mode": "rust",
+    "log": "c5a0d53a7515c446f52c9ee32d36ab4629b6371c420bec088871dc9dbf11e194",
+    "preinit": 3.107494,
+    "procd": 11.562054,
+    "after_procd_s": 14.538,
+    "ready_s": 26.1,
+    "host_pct": 11.7,
+    "qemu_s": 48.89,
+    "wall_s": 69.02,
+    "rpc_p95_ms": 61.47,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.765
+      ],
+      [
+        "init: - preinit",
+        5.578
+      ],
+      [
+        "procd: - init",
+        14.0
+      ],
+      [
+        "READY_TIME",
+        28.906
+      ],
+      [
+        "END_R8",
+        69.422
+      ]
+    ],
+    "schedstat": [
+      6025028015,
+      9926122037,
+      3747
+    ],
+    "series": 2,
+    "mode": "ucode",
+    "log": "05446608a53309a7d618c296731f76c13d51a2abb3553606473d55a4129f468a",
+    "preinit": 3.010072,
+    "procd": 11.429855,
+    "after_procd_s": 14.81,
+    "ready_s": 26.24,
+    "host_pct": 12.2,
+    "qemu_s": 50.7,
+    "wall_s": 69.45,
+    "rpc_p95_ms": 61.74,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.703
+      ],
+      [
+        "init: - preinit",
+        5.484
+      ],
+      [
+        "procd: - init",
+        13.968
+      ],
+      [
+        "READY_TIME",
+        28.328
+      ],
+      [
+        "END_R8",
+        68.078
+      ]
+    ],
+    "schedstat": [
+      4084096908,
+      6912035832,
+      9930
+    ],
+    "series": 2,
+    "mode": "rust",
+    "log": "e4a57e0124b96fff1a5cfc199bfda5b1883503916aed6aaf442ca5b40e9ed3db",
+    "preinit": 2.584361,
+    "procd": 11.055812,
+    "after_procd_s": 14.454,
+    "ready_s": 25.51,
+    "host_pct": 12.1,
+    "qemu_s": 48.16,
+    "wall_s": 68.11,
+    "rpc_p95_ms": 61.331,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.797
+      ],
+      [
+        "init: - preinit",
+        5.594
+      ],
+      [
+        "procd: - init",
+        14.016
+      ],
+      [
+        "READY_TIME",
+        28.5
+      ],
+      [
+        "END_R8",
+        68.5
+      ]
+    ],
+    "schedstat": [
+      4027252761,
+      6987040299,
+      10167
+    ],
+    "series": 2,
+    "mode": "rust",
+    "log": "c00fa073e340133fe809256bce0008c4a45e6faa26ac6e2985d7e491e3b463a7",
+    "preinit": 2.9535,
+    "procd": 11.384585,
+    "after_procd_s": 14.415,
+    "ready_s": 25.8,
+    "host_pct": 16.1,
+    "qemu_s": 48.19,
+    "wall_s": 68.53,
+    "rpc_p95_ms": 62.858,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  },
+  {
+    "serial": [
+      [
+        "Linux version",
+        2.703
+      ],
+      [
+        "init: - preinit",
+        5.578
+      ],
+      [
+        "procd: - init",
+        13.891
+      ],
+      [
+        "READY_TIME",
+        29.25
+      ],
+      [
+        "END_R8",
+        69.203
+      ]
+    ],
+    "schedstat": [
+      5942849282,
+      9421623254,
+      4340
+    ],
+    "series": 2,
+    "mode": "ucode",
+    "log": "35b06ebebbe6fd5933dcf565e954734d6ddb58adf2434c5cab9fec49e1822c8f",
+    "preinit": 3.013409,
+    "procd": 11.33484,
+    "after_procd_s": 15.255,
+    "ready_s": 26.59,
+    "host_pct": 14.5,
+    "qemu_s": 49.64,
+    "wall_s": 69.25,
+    "rpc_p95_ms": 61.331,
+    "above_80ms": 0,
+    "worker_rpc_ticks": 0
+  }
+]

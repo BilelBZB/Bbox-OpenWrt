@@ -33,11 +33,17 @@ def series(local):
         rows+=data['rows']
     hashes=[r['log_sha256'] for r in rows]
     assert len(set(hashes))==16
+    assert len({r['host']['mask'] for r in rows})==1
+    assert len({r['initramfs_sha256'] for r in rows})==2
+    for m in ['rust','ucode']:
+        assert len({r['initramfs_sha256'] for r in rows if r['mode']==m})==1
     for r in rows:
         assert r['host_end_ns']>r['host_start_ns'] and r['qemu_user_us']>0
         assert len(r['context'])==2
 
     if local:
+        from proof12 import check
+        check(rows)
         recorded('paired12',hashes,'CHECKED_R8','R8_RC=0','CACHE_CHECKED')
         for p in P('reports').glob('paired12-*.json'):
             if sha(p.with_suffix('.log')) in hashes:assert load(p) in rows
@@ -121,7 +127,8 @@ def main():
         d=load('docs/'+n+'.json')
         assert d['apk']==sha(apk)
         recorded(n,[d['log']],marker)
-    recorded('cross12',[load('docs/cross12.json')['log']],'PASS_AB12','AB12_RC=0')
+    recorded('diag12',[r['log'] for r in load('docs/diag12.json')],'PASS_DIAG','DIAG_RC=0')
+    recorded('cross12',[load('docs/'+n+'12.json')['log'] for n in ('cross','pilot','exec')],'PASS_AB12','AB12_RC=0')
     recorded('race12',[load('docs/race12.json')['log']],'PASS_RACE12','FAULT_RC=0')
     report=load('docs/clean12.json')
     current,_,_=inspect()

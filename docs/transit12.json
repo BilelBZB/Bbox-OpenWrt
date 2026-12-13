@@ -1,0 +1,1373 @@
+{
+  "command": "python tools/transit.py",
+  "warmup": [
+    {
+      "mode": "pfifo",
+      "direction": "up",
+      "rep": 0,
+      "utc": "2026-12-13T22:54:55.150592+00:00",
+      "mbps": 3.488,
+      "duration_s": 4.81,
+      "sender": {
+        "cpu_pct": 7.273,
+        "rss_services_kib": 5200,
+        "available_kib": 294700,
+        "retrans": 50
+      },
+      "router": {
+        "cpu_pct": 9.961,
+        "rss_services_kib": 4596,
+        "available_kib": 289312,
+        "retrans": 0
+      },
+      "guard": [
+        1527,
+        0
+      ],
+      "forward": 1527,
+      "idle": {
+        "n": 5,
+        "p50": 4.448,
+        "p95": 10.518,
+        "p99": 10.518,
+        "variance": 5.96609
+      },
+      "loaded": {
+        "n": 38,
+        "p50": 133.97,
+        "p95": 206.956,
+        "p99": 210.281,
+        "variance": 5984.68531
+      },
+      "lost": 0,
+      "sent": 38,
+      "drops": 50,
+      "tx_bytes": 2200026
+    },
+    {
+      "mode": "pfifo",
+      "direction": "down",
+      "rep": 0,
+      "utc": "2026-12-13T22:55:00.971095+00:00",
+      "mbps": 3.547,
+      "duration_s": 4.73,
+      "sender": {
+        "cpu_pct": 6.446,
+        "rss_services_kib": 5188,
+        "available_kib": 292972,
+        "retrans": 93
+      },
+      "router": {
+        "cpu_pct": 7.255,
+        "rss_services_kib": 4596,
+        "available_kib": 290796,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1551
+      ],
+      "forward": 1551,
+      "idle": {
+        "n": 5,
+        "p50": 3.585,
+        "p95": 5.173,
+        "p99": 5.173,
+        "variance": 0.4813
+      },
+      "loaded": {
+        "n": 34,
+        "p50": 73.468,
+        "p95": 187.509,
+        "p99": 192.45,
+        "variance": 4276.99702
+      },
+      "lost": 1,
+      "sent": 35,
+      "drops": 94,
+      "tx_bytes": 2199700
+    },
+    {
+      "mode": "fq_codel",
+      "direction": "up",
+      "rep": 0,
+      "utc": "2026-12-13T22:55:06.678075+00:00",
+      "mbps": 3.5026,
+      "duration_s": 4.79,
+      "sender": {
+        "cpu_pct": 8.303,
+        "rss_services_kib": 5204,
+        "available_kib": 292948,
+        "retrans": 253
+      },
+      "router": {
+        "cpu_pct": 9.862,
+        "rss_services_kib": 4596,
+        "available_kib": 294072,
+        "retrans": 0
+      },
+      "guard": [
+        1521,
+        0
+      ],
+      "forward": 1521,
+      "idle": {
+        "n": 5,
+        "p50": 4.397,
+        "p95": 5.737,
+        "p99": 5.737,
+        "variance": 0.69431
+      },
+      "loaded": {
+        "n": 221,
+        "p50": 6.165,
+        "p95": 11.968,
+        "p99": 41.578,
+        "variance": 24.39145
+      },
+      "lost": 0,
+      "sent": 221,
+      "drops": 230,
+      "tx_bytes": 2217948
+    },
+    {
+      "mode": "fq_codel",
+      "direction": "down",
+      "rep": 0,
+      "utc": "2026-12-13T22:55:12.504852+00:00",
+      "mbps": 3.4953,
+      "duration_s": 4.8,
+      "sender": {
+        "cpu_pct": 10.073,
+        "rss_services_kib": 5188,
+        "available_kib": 292324,
+        "retrans": 278
+      },
+      "router": {
+        "cpu_pct": 8.984,
+        "rss_services_kib": 4596,
+        "available_kib": 293112,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1582
+      ],
+      "forward": 1582,
+      "idle": {
+        "n": 5,
+        "p50": 4.312,
+        "p95": 4.925,
+        "p99": 4.925,
+        "variance": 0.10185
+      },
+      "loaded": {
+        "n": 243,
+        "p50": 5.95,
+        "p95": 11.442,
+        "p99": 54.922,
+        "variance": 52.37316
+      },
+      "lost": 0,
+      "sent": 243,
+      "drops": 257,
+      "tx_bytes": 2220170
+    },
+    {
+      "mode": "cake",
+      "direction": "up",
+      "rep": 0,
+      "utc": "2026-12-13T22:55:18.374839+00:00",
+      "mbps": 3.4735,
+      "duration_s": 4.83,
+      "sender": {
+        "cpu_pct": 8.456,
+        "rss_services_kib": 5200,
+        "available_kib": 291808,
+        "retrans": 485
+      },
+      "router": {
+        "cpu_pct": 13.529,
+        "rss_services_kib": 4596,
+        "available_kib": 293292,
+        "retrans": 0
+      },
+      "guard": [
+        1632,
+        0
+      ],
+      "forward": 1632,
+      "idle": {
+        "n": 5,
+        "p50": 4.613,
+        "p95": 9.844,
+        "p99": 9.844,
+        "variance": 5.30479
+      },
+      "loaded": {
+        "n": 236,
+        "p50": 6.06,
+        "p95": 10.625,
+        "p99": 34.826,
+        "variance": 31.9978
+      },
+      "lost": 0,
+      "sent": 236,
+      "drops": 485,
+      "tx_bytes": 2219394
+    },
+    {
+      "mode": "cake",
+      "direction": "down",
+      "rep": 0,
+      "utc": "2026-12-13T22:55:24.269533+00:00",
+      "mbps": 3.5099,
+      "duration_s": 4.78,
+      "sender": {
+        "cpu_pct": 10.886,
+        "rss_services_kib": 5188,
+        "available_kib": 291916,
+        "retrans": 516
+      },
+      "router": {
+        "cpu_pct": 9.589,
+        "rss_services_kib": 4596,
+        "available_kib": 292032,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1645
+      ],
+      "forward": 1645,
+      "idle": {
+        "n": 5,
+        "p50": 4.656,
+        "p95": 5.001,
+        "p99": 5.001,
+        "variance": 0.06966
+      },
+      "loaded": {
+        "n": 233,
+        "p50": 6.062,
+        "p95": 8.672,
+        "p99": 42.986,
+        "variance": 33.90425
+      },
+      "lost": 0,
+      "sent": 233,
+      "drops": 516,
+      "tx_bytes": 2218860
+    }
+  ],
+  "runs": [
+    {
+      "mode": "fq_codel",
+      "direction": "down",
+      "rep": 1,
+      "utc": "2026-12-13T22:55:30.147051+00:00",
+      "mbps": 3.4664,
+      "duration_s": 4.84,
+      "sender": {
+        "cpu_pct": 8.364,
+        "rss_services_kib": 5184,
+        "available_kib": 292000,
+        "retrans": 257
+      },
+      "router": {
+        "cpu_pct": 11.523,
+        "rss_services_kib": 4596,
+        "available_kib": 292984,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1525
+      ],
+      "forward": 1525,
+      "idle": {
+        "n": 5,
+        "p50": 4.56,
+        "p95": 5.974,
+        "p99": 5.974,
+        "variance": 0.6825
+      },
+      "loaded": {
+        "n": 236,
+        "p50": 6.166,
+        "p95": 14.413,
+        "p99": 52.739,
+        "variance": 57.42274
+      },
+      "lost": 0,
+      "sent": 236,
+      "drops": 236,
+      "tx_bytes": 2219022
+    },
+    {
+      "mode": "fq_codel",
+      "direction": "up",
+      "rep": 1,
+      "utc": "2026-12-13T22:55:36.054701+00:00",
+      "mbps": 3.5026,
+      "duration_s": 4.79,
+      "sender": {
+        "cpu_pct": 10.313,
+        "rss_services_kib": 5200,
+        "available_kib": 292072,
+        "retrans": 255
+      },
+      "router": {
+        "cpu_pct": 12.103,
+        "rss_services_kib": 4596,
+        "available_kib": 292924,
+        "retrans": 0
+      },
+      "guard": [
+        1540,
+        0
+      ],
+      "forward": 1540,
+      "idle": {
+        "n": 5,
+        "p50": 4.046,
+        "p95": 4.771,
+        "p99": 4.771,
+        "variance": 0.11171
+      },
+      "loaded": {
+        "n": 224,
+        "p50": 6.274,
+        "p95": 11.585,
+        "p99": 42.71,
+        "variance": 32.57695
+      },
+      "lost": 0,
+      "sent": 224,
+      "drops": 239,
+      "tx_bytes": 2218110
+    },
+    {
+      "mode": "cake",
+      "direction": "down",
+      "rep": 1,
+      "utc": "2026-12-13T22:55:41.893192+00:00",
+      "mbps": 3.5026,
+      "duration_s": 4.79,
+      "sender": {
+        "cpu_pct": 10.294,
+        "rss_services_kib": 5188,
+        "available_kib": 291444,
+        "retrans": 511
+      },
+      "router": {
+        "cpu_pct": 10.236,
+        "rss_services_kib": 4596,
+        "available_kib": 292948,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1638
+      ],
+      "forward": 1638,
+      "idle": {
+        "n": 5,
+        "p50": 4.1,
+        "p95": 5.704,
+        "p99": 5.704,
+        "variance": 0.51471
+      },
+      "loaded": {
+        "n": 252,
+        "p50": 5.651,
+        "p95": 9.222,
+        "p99": 43.672,
+        "variance": 21.93284
+      },
+      "lost": 0,
+      "sent": 252,
+      "drops": 511,
+      "tx_bytes": 2220854
+    },
+    {
+      "mode": "cake",
+      "direction": "up",
+      "rep": 1,
+      "utc": "2026-12-13T22:55:47.744708+00:00",
+      "mbps": 3.5099,
+      "duration_s": 4.78,
+      "sender": {
+        "cpu_pct": 10.0,
+        "rss_services_kib": 5204,
+        "available_kib": 291784,
+        "retrans": 481
+      },
+      "router": {
+        "cpu_pct": 11.706,
+        "rss_services_kib": 4596,
+        "available_kib": 292720,
+        "retrans": 0
+      },
+      "guard": [
+        1607,
+        0
+      ],
+      "forward": 1607,
+      "idle": {
+        "n": 5,
+        "p50": 3.922,
+        "p95": 4.535,
+        "p99": 4.535,
+        "variance": 0.25823
+      },
+      "loaded": {
+        "n": 233,
+        "p50": 5.884,
+        "p95": 9.199,
+        "p99": 42.416,
+        "variance": 35.53346
+      },
+      "lost": 0,
+      "sent": 233,
+      "drops": 481,
+      "tx_bytes": 2218704
+    },
+    {
+      "mode": "pfifo",
+      "direction": "down",
+      "rep": 1,
+      "utc": "2026-12-13T22:55:53.584336+00:00",
+      "mbps": 3.5099,
+      "duration_s": 4.78,
+      "sender": {
+        "cpu_pct": 5.331,
+        "rss_services_kib": 5184,
+        "available_kib": 291504,
+        "retrans": 70
+      },
+      "router": {
+        "cpu_pct": 7.692,
+        "rss_services_kib": 4596,
+        "available_kib": 292664,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1530
+      ],
+      "forward": 1530,
+      "idle": {
+        "n": 5,
+        "p50": 4.357,
+        "p95": 5.065,
+        "p99": 5.065,
+        "variance": 0.18115
+      },
+      "loaded": {
+        "n": 43,
+        "p50": 97.935,
+        "p95": 189.637,
+        "p99": 206.464,
+        "variance": 3238.53391
+      },
+      "lost": 0,
+      "sent": 43,
+      "drops": 70,
+      "tx_bytes": 2200240
+    },
+    {
+      "mode": "pfifo",
+      "direction": "up",
+      "rep": 1,
+      "utc": "2026-12-13T22:55:59.332958+00:00",
+      "mbps": 3.5926,
+      "duration_s": 4.67,
+      "sender": {
+        "cpu_pct": 6.391,
+        "rss_services_kib": 5200,
+        "available_kib": 292180,
+        "retrans": 40
+      },
+      "router": {
+        "cpu_pct": 9.98,
+        "rss_services_kib": 4596,
+        "available_kib": 292664,
+        "retrans": 0
+      },
+      "guard": [
+        1495,
+        0
+      ],
+      "forward": 1495,
+      "idle": {
+        "n": 5,
+        "p50": 4.413,
+        "p95": 5.154,
+        "p99": 5.154,
+        "variance": 0.23303
+      },
+      "loaded": {
+        "n": 43,
+        "p50": 93.797,
+        "p95": 173.733,
+        "p99": 193.854,
+        "variance": 2170.50612
+      },
+      "lost": 0,
+      "sent": 43,
+      "drops": 43,
+      "tx_bytes": 2200108
+    },
+    {
+      "mode": "cake",
+      "direction": "up",
+      "rep": 2,
+      "utc": "2026-12-13T22:56:04.953226+00:00",
+      "mbps": 3.4953,
+      "duration_s": 4.8,
+      "sender": {
+        "cpu_pct": 9.256,
+        "rss_services_kib": 5204,
+        "available_kib": 291948,
+        "retrans": 508
+      },
+      "router": {
+        "cpu_pct": 11.373,
+        "rss_services_kib": 4596,
+        "available_kib": 291640,
+        "retrans": 0
+      },
+      "guard": [
+        1635,
+        0
+      ],
+      "forward": 1635,
+      "idle": {
+        "n": 5,
+        "p50": 4.98,
+        "p95": 21.372,
+        "p99": 21.372,
+        "variance": 44.24734
+      },
+      "loaded": {
+        "n": 245,
+        "p50": 5.701,
+        "p95": 9.829,
+        "p99": 34.06,
+        "variance": 27.68768
+      },
+      "lost": 0,
+      "sent": 245,
+      "drops": 508,
+      "tx_bytes": 2219904
+    },
+    {
+      "mode": "cake",
+      "direction": "down",
+      "rep": 2,
+      "utc": "2026-12-13T22:56:10.941032+00:00",
+      "mbps": 3.5026,
+      "duration_s": 4.79,
+      "sender": {
+        "cpu_pct": 8.736,
+        "rss_services_kib": 5188,
+        "available_kib": 291964,
+        "retrans": 507
+      },
+      "router": {
+        "cpu_pct": 13.267,
+        "rss_services_kib": 4596,
+        "available_kib": 291800,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1648
+      ],
+      "forward": 1648,
+      "idle": {
+        "n": 5,
+        "p50": 4.201,
+        "p95": 6.192,
+        "p99": 6.192,
+        "variance": 0.67297
+      },
+      "loaded": {
+        "n": 240,
+        "p50": 5.969,
+        "p95": 8.87,
+        "p99": 33.842,
+        "variance": 23.19398
+      },
+      "lost": 0,
+      "sent": 240,
+      "drops": 507,
+      "tx_bytes": 2219588
+    },
+    {
+      "mode": "pfifo",
+      "direction": "up",
+      "rep": 2,
+      "utc": "2026-12-13T22:56:16.821540+00:00",
+      "mbps": 3.5026,
+      "duration_s": 4.79,
+      "sender": {
+        "cpu_pct": 5.678,
+        "rss_services_kib": 5200,
+        "available_kib": 292428,
+        "retrans": 86
+      },
+      "router": {
+        "cpu_pct": 11.637,
+        "rss_services_kib": 4596,
+        "available_kib": 292764,
+        "retrans": 0
+      },
+      "guard": [
+        1529,
+        0
+      ],
+      "forward": 1529,
+      "idle": {
+        "n": 5,
+        "p50": 4.292,
+        "p95": 5.413,
+        "p99": 5.413,
+        "variance": 0.33597
+      },
+      "loaded": {
+        "n": 45,
+        "p50": 99.011,
+        "p95": 191.343,
+        "p99": 216.795,
+        "variance": 3768.2965
+      },
+      "lost": 0,
+      "sent": 45,
+      "drops": 89,
+      "tx_bytes": 2200280
+    },
+    {
+      "mode": "pfifo",
+      "direction": "down",
+      "rep": 2,
+      "utc": "2026-12-13T22:56:22.559947+00:00",
+      "mbps": 3.562,
+      "duration_s": 4.71,
+      "sender": {
+        "cpu_pct": 6.367,
+        "rss_services_kib": 5184,
+        "available_kib": 292344,
+        "retrans": 52
+      },
+      "router": {
+        "cpu_pct": 9.96,
+        "rss_services_kib": 4596,
+        "available_kib": 293884,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1505
+      ],
+      "forward": 1505,
+      "idle": {
+        "n": 5,
+        "p50": 3.958,
+        "p95": 4.788,
+        "p99": 4.788,
+        "variance": 0.12005
+      },
+      "loaded": {
+        "n": 37,
+        "p50": 124.899,
+        "p95": 199.096,
+        "p99": 202.176,
+        "variance": 4464.86488
+      },
+      "lost": 0,
+      "sent": 37,
+      "drops": 53,
+      "tx_bytes": 2199520
+    },
+    {
+      "mode": "fq_codel",
+      "direction": "up",
+      "rep": 2,
+      "utc": "2026-12-13T22:56:28.238937+00:00",
+      "mbps": 3.5172,
+      "duration_s": 4.77,
+      "sender": {
+        "cpu_pct": 11.808,
+        "rss_services_kib": 5204,
+        "available_kib": 292504,
+        "retrans": 258
+      },
+      "router": {
+        "cpu_pct": 10.079,
+        "rss_services_kib": 4596,
+        "available_kib": 292788,
+        "retrans": 0
+      },
+      "guard": [
+        1505,
+        0
+      ],
+      "forward": 1505,
+      "idle": {
+        "n": 5,
+        "p50": 4.616,
+        "p95": 4.986,
+        "p99": 4.986,
+        "variance": 0.15139
+      },
+      "loaded": {
+        "n": 227,
+        "p50": 6.419,
+        "p95": 12.309,
+        "p99": 41.652,
+        "variance": 35.64645
+      },
+      "lost": 0,
+      "sent": 227,
+      "drops": 238,
+      "tx_bytes": 2218206
+    },
+    {
+      "mode": "fq_codel",
+      "direction": "down",
+      "rep": 2,
+      "utc": "2026-12-13T22:56:34.069741+00:00",
+      "mbps": 3.488,
+      "duration_s": 4.81,
+      "sender": {
+        "cpu_pct": 9.057,
+        "rss_services_kib": 5188,
+        "available_kib": 291732,
+        "retrans": 234
+      },
+      "router": {
+        "cpu_pct": 13.069,
+        "rss_services_kib": 4596,
+        "available_kib": 292788,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1523
+      ],
+      "forward": 1523,
+      "idle": {
+        "n": 5,
+        "p50": 3.964,
+        "p95": 4.307,
+        "p99": 4.307,
+        "variance": 0.16879
+      },
+      "loaded": {
+        "n": 238,
+        "p50": 6.075,
+        "p95": 13.283,
+        "p99": 52.441,
+        "variance": 38.67496
+      },
+      "lost": 0,
+      "sent": 238,
+      "drops": 219,
+      "tx_bytes": 2219620
+    },
+    {
+      "mode": "pfifo",
+      "direction": "down",
+      "rep": 3,
+      "utc": "2026-12-13T22:56:39.924683+00:00",
+      "mbps": 3.5395,
+      "duration_s": 4.74,
+      "sender": {
+        "cpu_pct": 5.545,
+        "rss_services_kib": 5188,
+        "available_kib": 292288,
+        "retrans": 48
+      },
+      "router": {
+        "cpu_pct": 8.151,
+        "rss_services_kib": 4596,
+        "available_kib": 292852,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1501
+      ],
+      "forward": 1501,
+      "idle": {
+        "n": 5,
+        "p50": 4.159,
+        "p95": 4.79,
+        "p99": 4.79,
+        "variance": 0.16399
+      },
+      "loaded": {
+        "n": 34,
+        "p50": 75.006,
+        "p95": 192.094,
+        "p99": 212.826,
+        "variance": 5081.27175
+      },
+      "lost": 1,
+      "sent": 35,
+      "drops": 49,
+      "tx_bytes": 2199292
+    },
+    {
+      "mode": "pfifo",
+      "direction": "up",
+      "rep": 3,
+      "utc": "2026-12-13T22:56:45.608918+00:00",
+      "mbps": 3.562,
+      "duration_s": 4.71,
+      "sender": {
+        "cpu_pct": 5.224,
+        "rss_services_kib": 5200,
+        "available_kib": 291324,
+        "retrans": 47
+      },
+      "router": {
+        "cpu_pct": 9.98,
+        "rss_services_kib": 4596,
+        "available_kib": 292784,
+        "retrans": 0
+      },
+      "guard": [
+        1505,
+        0
+      ],
+      "forward": 1505,
+      "idle": {
+        "n": 5,
+        "p50": 4.166,
+        "p95": 5.023,
+        "p99": 5.023,
+        "variance": 0.18061
+      },
+      "loaded": {
+        "n": 40,
+        "p50": 92.439,
+        "p95": 195.047,
+        "p99": 217.497,
+        "variance": 4289.52703
+      },
+      "lost": 0,
+      "sent": 40,
+      "drops": 47,
+      "tx_bytes": 2199988
+    },
+    {
+      "mode": "fq_codel",
+      "direction": "down",
+      "rep": 3,
+      "utc": "2026-12-13T22:56:51.249149+00:00",
+      "mbps": 3.4953,
+      "duration_s": 4.8,
+      "sender": {
+        "cpu_pct": 9.242,
+        "rss_services_kib": 5188,
+        "available_kib": 292440,
+        "retrans": 272
+      },
+      "router": {
+        "cpu_pct": 11.332,
+        "rss_services_kib": 4596,
+        "available_kib": 292720,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1555
+      ],
+      "forward": 1555,
+      "idle": {
+        "n": 5,
+        "p50": 4.596,
+        "p95": 37.688,
+        "p99": 37.688,
+        "variance": 176.40851
+      },
+      "loaded": {
+        "n": 222,
+        "p50": 6.513,
+        "p95": 12.397,
+        "p99": 45.573,
+        "variance": 38.96319
+      },
+      "lost": 0,
+      "sent": 222,
+      "drops": 245,
+      "tx_bytes": 2218244
+    },
+    {
+      "mode": "fq_codel",
+      "direction": "up",
+      "rep": 3,
+      "utc": "2026-12-13T22:56:57.090172+00:00",
+      "mbps": 3.5545,
+      "duration_s": 4.72,
+      "sender": {
+        "cpu_pct": 11.402,
+        "rss_services_kib": 5204,
+        "available_kib": 291160,
+        "retrans": 271
+      },
+      "router": {
+        "cpu_pct": 10.848,
+        "rss_services_kib": 4596,
+        "available_kib": 292868,
+        "retrans": 0
+      },
+      "guard": [
+        1562,
+        0
+      ],
+      "forward": 1562,
+      "idle": {
+        "n": 5,
+        "p50": 3.374,
+        "p95": 5.162,
+        "p99": 5.162,
+        "variance": 0.54636
+      },
+      "loaded": {
+        "n": 228,
+        "p50": 6.17,
+        "p95": 12.35,
+        "p99": 44.816,
+        "variance": 42.71047
+      },
+      "lost": 0,
+      "sent": 228,
+      "drops": 250,
+      "tx_bytes": 2218436
+    },
+    {
+      "mode": "cake",
+      "direction": "down",
+      "rep": 3,
+      "utc": "2026-12-13T22:57:02.868557+00:00",
+      "mbps": 3.4808,
+      "duration_s": 4.82,
+      "sender": {
+        "cpu_pct": 10.846,
+        "rss_services_kib": 5188,
+        "available_kib": 291408,
+        "retrans": 481
+      },
+      "router": {
+        "cpu_pct": 10.02,
+        "rss_services_kib": 4596,
+        "available_kib": 291908,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1609
+      ],
+      "forward": 1609,
+      "idle": {
+        "n": 5,
+        "p50": 4.298,
+        "p95": 5.001,
+        "p99": 5.001,
+        "variance": 0.08942
+      },
+      "loaded": {
+        "n": 241,
+        "p50": 5.804,
+        "p95": 8.555,
+        "p99": 35.395,
+        "variance": 26.88704
+      },
+      "lost": 0,
+      "sent": 241,
+      "drops": 481,
+      "tx_bytes": 2219488
+    },
+    {
+      "mode": "cake",
+      "direction": "up",
+      "rep": 3,
+      "utc": "2026-12-13T22:57:08.765652+00:00",
+      "mbps": 3.5026,
+      "duration_s": 4.79,
+      "sender": {
+        "cpu_pct": 8.84,
+        "rss_services_kib": 5204,
+        "available_kib": 291980,
+        "retrans": 496
+      },
+      "router": {
+        "cpu_pct": 11.332,
+        "rss_services_kib": 4596,
+        "available_kib": 291844,
+        "retrans": 0
+      },
+      "guard": [
+        1629,
+        0
+      ],
+      "forward": 1629,
+      "idle": {
+        "n": 5,
+        "p50": 4.335,
+        "p95": 4.768,
+        "p99": 4.768,
+        "variance": 0.05167
+      },
+      "loaded": {
+        "n": 242,
+        "p50": 5.831,
+        "p95": 8.978,
+        "p99": 42.189,
+        "variance": 34.97743
+      },
+      "lost": 0,
+      "sent": 242,
+      "drops": 496,
+      "tx_bytes": 2219808
+    },
+    {
+      "mode": "flow",
+      "direction": "down",
+      "rep": 1,
+      "utc": "2026-12-13T22:57:14.671418+00:00",
+      "mbps": 3.5172,
+      "duration_s": 4.77,
+      "sender": {
+        "cpu_pct": 11.808,
+        "rss_services_kib": 5184,
+        "available_kib": 292316,
+        "retrans": 246
+      },
+      "router": {
+        "cpu_pct": 9.766,
+        "rss_services_kib": 4596,
+        "available_kib": 290824,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1516
+      ],
+      "forward": 8,
+      "idle": {
+        "n": 5,
+        "p50": 4.72,
+        "p95": 6.455,
+        "p99": 6.455,
+        "variance": 0.61317
+      },
+      "loaded": {
+        "n": 238,
+        "p50": 6.337,
+        "p95": 11.31,
+        "p99": 25.466,
+        "variance": 19.54789
+      },
+      "lost": 0,
+      "sent": 238,
+      "bypass_observed": true,
+      "drops": 212,
+      "tx_bytes": 2219152
+    },
+    {
+      "mode": "flow",
+      "direction": "up",
+      "rep": 1,
+      "utc": "2026-12-13T22:57:20.541665+00:00",
+      "mbps": 3.438,
+      "duration_s": 4.88,
+      "sender": {
+        "cpu_pct": 8.893,
+        "rss_services_kib": 5204,
+        "available_kib": 291808,
+        "retrans": 251
+      },
+      "router": {
+        "cpu_pct": 10.078,
+        "rss_services_kib": 4596,
+        "available_kib": 290824,
+        "retrans": 0
+      },
+      "guard": [
+        1533,
+        0
+      ],
+      "forward": 8,
+      "idle": {
+        "n": 5,
+        "p50": 4.134,
+        "p95": 4.988,
+        "p99": 4.988,
+        "variance": 0.6019
+      },
+      "loaded": {
+        "n": 249,
+        "p50": 6.369,
+        "p95": 11.492,
+        "p99": 35.242,
+        "variance": 24.92984
+      },
+      "lost": 0,
+      "sent": 249,
+      "bypass_observed": true,
+      "drops": 229,
+      "tx_bytes": 2220758
+    },
+    {
+      "mode": "flow",
+      "direction": "up",
+      "rep": 2,
+      "utc": "2026-12-13T22:57:26.488741+00:00",
+      "mbps": 3.488,
+      "duration_s": 4.81,
+      "sender": {
+        "cpu_pct": 8.872,
+        "rss_services_kib": 5204,
+        "available_kib": 291692,
+        "retrans": 256
+      },
+      "router": {
+        "cpu_pct": 10.277,
+        "rss_services_kib": 4596,
+        "available_kib": 293792,
+        "retrans": 0
+      },
+      "guard": [
+        1549,
+        0
+      ],
+      "forward": 8,
+      "idle": {
+        "n": 5,
+        "p50": 4.02,
+        "p95": 5.521,
+        "p99": 5.521,
+        "variance": 0.76354
+      },
+      "loaded": {
+        "n": 235,
+        "p50": 6.44,
+        "p95": 12.806,
+        "p99": 52.206,
+        "variance": 47.0282
+      },
+      "lost": 0,
+      "sent": 235,
+      "bypass_observed": true,
+      "drops": 234,
+      "tx_bytes": 2219122
+    },
+    {
+      "mode": "flow",
+      "direction": "down",
+      "rep": 2,
+      "utc": "2026-12-13T22:57:32.337936+00:00",
+      "mbps": 3.5545,
+      "duration_s": 4.72,
+      "sender": {
+        "cpu_pct": 8.72,
+        "rss_services_kib": 5188,
+        "available_kib": 291252,
+        "retrans": 247
+      },
+      "router": {
+        "cpu_pct": 9.109,
+        "rss_services_kib": 4596,
+        "available_kib": 292648,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1514
+      ],
+      "forward": 8,
+      "idle": {
+        "n": 5,
+        "p50": 4.426,
+        "p95": 4.821,
+        "p99": 4.821,
+        "variance": 0.15525
+      },
+      "loaded": {
+        "n": 234,
+        "p50": 6.25,
+        "p95": 11.588,
+        "p99": 35.623,
+        "variance": 20.54424
+      },
+      "lost": 0,
+      "sent": 234,
+      "bypass_observed": true,
+      "drops": 229,
+      "tx_bytes": 2218958
+    },
+    {
+      "mode": "flow",
+      "direction": "down",
+      "rep": 3,
+      "utc": "2026-12-13T22:57:38.102960+00:00",
+      "mbps": 3.5246,
+      "duration_s": 4.76,
+      "sender": {
+        "cpu_pct": 10.075,
+        "rss_services_kib": 5188,
+        "available_kib": 292132,
+        "retrans": 251
+      },
+      "router": {
+        "cpu_pct": 10.338,
+        "rss_services_kib": 4596,
+        "available_kib": 292588,
+        "retrans": 0
+      },
+      "guard": [
+        0,
+        1512
+      ],
+      "forward": 8,
+      "idle": {
+        "n": 5,
+        "p50": 4.122,
+        "p95": 4.632,
+        "p99": 4.632,
+        "variance": 0.15676
+      },
+      "loaded": {
+        "n": 238,
+        "p50": 6.646,
+        "p95": 11.741,
+        "p99": 47.04,
+        "variance": 36.4809
+      },
+      "lost": 0,
+      "sent": 238,
+      "bypass_observed": true,
+      "drops": 226,
+      "tx_bytes": 2219086
+    },
+    {
+      "mode": "flow",
+      "direction": "up",
+      "rep": 3,
+      "utc": "2026-12-13T22:57:43.913147+00:00",
+      "mbps": 3.5246,
+      "duration_s": 4.76,
+      "sender": {
+        "cpu_pct": 9.208,
+        "rss_services_kib": 5204,
+        "available_kib": 291044,
+        "retrans": 271
+      },
+      "router": {
+        "cpu_pct": 11.462,
+        "rss_services_kib": 4596,
+        "available_kib": 292528,
+        "retrans": 0
+      },
+      "guard": [
+        1550,
+        0
+      ],
+      "forward": 8,
+      "idle": {
+        "n": 5,
+        "p50": 4.013,
+        "p95": 5.419,
+        "p99": 5.419,
+        "variance": 0.44523
+      },
+      "loaded": {
+        "n": 243,
+        "p50": 6.188,
+        "p95": 10.93,
+        "p99": 35.23,
+        "variance": 26.01958
+      },
+      "lost": 0,
+      "sent": 243,
+      "bypass_observed": true,
+      "drops": 240,
+      "tx_bytes": 2219816
+    }
+  ],
+  "captures": [
+    {
+      "198.18.88.2": 2842,
+      "icmp6": 4,
+      "198.18.88.3": 2,
+      "198.19.88.2": 2824,
+      "tcp": 48513,
+      "synack": 120
+    },
+    {
+      "198.18.88.2": 2842,
+      "icmp6": 4,
+      "198.19.88.1": 2,
+      "198.19.88.2": 2824,
+      "tcp": 48562,
+      "synack": 120
+    },
+    {
+      "198.18.88.2": 2842,
+      "icmp6": 4,
+      "198.18.88.3": 2,
+      "198.19.88.2": 2824,
+      "tcp": 48513,
+      "synack": 120
+    },
+    {
+      "198.18.88.2": 2842,
+      "icmp6": 4,
+      "198.19.88.1": 2,
+      "198.19.88.2": 2824,
+      "tcp": 48562,
+      "synack": 120
+    }
+  ],
+  "links": [
+    {
+      "side": "left",
+      "wire_rx": 26267,
+      "wire_ip_bytes": 38633281,
+      "netdev_rx": 23319,
+      "netdev_bytes": 38479985,
+      "coalesced": 2948,
+      "datagram_loss_ingress": 0,
+      "datagram_loss_egress": 0
+    },
+    {
+      "side": "right",
+      "wire_rx": 26309,
+      "wire_ip_bytes": 38712670,
+      "netdev_rx": 23354,
+      "netdev_bytes": 38559010,
+      "coalesced": 2955,
+      "datagram_loss_ingress": 0,
+      "datagram_loss_egress": 0
+    }
+  ],
+  "evidence": {
+    "reports/transit-1797202453714074600-in.pcap": "92c0a707ea42944f9c61d4e1439af9aa417674ec3e24aae14011c1d29b75cb2f",
+    "reports/transit-1797202453714074600-out.pcap": "d65d6efe6ac3f0013e9fef1b8d1b8f15602cc53989764acbde3c9737decec689",
+    "reports/transit-1797202453714074600-left.pcap": "6ea43e72aa18a653333a2e882add33d92a4fda71e83932449da386ba92906d33",
+    "reports/transit-1797202453714074600-right.pcap": "409b86fde6cff266844936fdd7f14b1ad80144c44204a1fae548c9af72489311",
+    "reports/transit-router-1797202454421711100.log": "6a841fb04bdfa9928cd2fbfc1957fd5c4c6559a041d1bae6d4591b6555c978e0",
+    "reports/transit-left-1797202454508768700.log": "bd11ffa72d8d422c8129dcaf45297891b35e064923abb70f359beade9afc2b8f",
+    "reports/transit-right-1797202454598037200.log": "21472ee3969a0e0dcfe3231d83d30cc4eb65e1fda724e391d081286bf96e211f",
+    "build/transit-1797202453714074600.gz": "0424aa9637524a514e5749661b7e7f4ea6e41cffa6cbe261c0fe73450d64aa21",
+    "tests/transit.sh": "02f2a0a8a66006de276edd021d54eca89b5e71109c187cf8944db3ead69dd8db",
+    "tools/transit.py": "3fa2454f8780c50e97c5e5735aa11d546d3b2e24d6bc1612c850fa14a394c996",
+    "tools/queues.py": "9e02a858184b9eacc4f447c156afe7872a3c81dacaaa42d39a97e6f788920103"
+  },
+  "exit_code": 0
+}
