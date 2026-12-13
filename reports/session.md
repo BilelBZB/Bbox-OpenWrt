@@ -74,3 +74,15 @@ Voir docs/qualification-r10.md, docs/resume10.json et docs/rc1/. Aucun flash ni 
 Prochaine expérience sur un hôte réservé, mesurer par thread le temps prêt du vCPU, la fréquence effective et les temps avant et après S11mana-install, sans changer l’ordre ni les seuils. Avant toute promotion, refaire deux campagnes complètes après correction démontrée. Les rapports de dispersion et données par démarrage sont dans series11-0.json et series11-1.json.
 
 Voir docs/qualification-r11.md et docs/r11.json. Aucun flash ni connexion domestique.
+
+## R12 · nuit du 13 au 14 décembre 2026
+
+**Qualification QEMU x86/64 accordée sur le banc décrit.** Les deux campagnes satisfont chacune les onze critères. Le démarrage de Rust reste entre 25,51 et 26,61 s, le témoin entre 25,96 et 26,67 s. La charge Windows mesurée avant lancement est comprise entre 7,90 et 16,57 %. Aucun écart de veille mesuré au-delà de 14 ms. Les 16 disques virtuels sont distincts et les APK sont identiques à ceux de l’image standard. Aucune VM de qualification relancée ou écartée. Les traces de la série 1 et de la série 2 sont exportées dans series12-0.json et series12-1.json.
+
+**Surveillance du p99 sous contention.** 480 appels par moteur. Le p99 Rust représente 90,3 % puis 92,4 % du témoin. Maximum Rust de 176,798 puis 184,898 ms contre 193,330 et 197,182 ms. Aucun appel au-delà de 250 ou 500 ms. Les p95, p99, écarts types, maxima et dépassements par démarrage sont dans tails12-0.json et tails12-1.json. Le phénomène de la R11 n’est pas reproduit dans ces conditions. Un hôte saturé ou un autre ordonnanceur pourraient donner des résultats différents.
+
+La contre-épreuve exec de cross12.json donne 154,073 contre 158,786 ms au p95, à l’inverse du pilote. Le faible gain ponctuel ne justifie pas sa promotion. Les deux moteurs utilisent le même backend R11 inchangé. Le RSS de Rust est un peu supérieur et le CPU au repos augmente de 0,068 puis 0,317 point. Ces écarts restent dans les budgets. Le CPU sous charge inclut le générateur et tout l’invité. Le résultat ne mesure aucune optimisation radio.
+
+Les deux différentiels sur le module et l’adaptateur couvrent chacun 20 464 entrées dont 131 rejets et 3 830 prioritaires. Le noyau natif, son ABI et le cache n’ont pas été modifiés. Les 11 étapes de panne et les six paires de réarmements simultanés sont passées. Le secours préserve la gestion aux points de contrôle testés. Un crash peut perdre les événements en mémoire. Les essais ponctuels ne prouvent pas la continuité absolue du service.
+
+Voir docs/qualification-r12.md, docs/night12.md et docs/r12.json. Aucun flash ni connexion domestique.

@@ -1,3 +1,13 @@
+# Bbox-OpenWrt R12 · qualifiée sous QEMU x86/64
+
+**Aucun flash sur Bbox.** OpenWrt 25.12.6, Rust actif par défaut, secours ucode réversible. Les deux campagnes passent chacune les 11 critères historiques avec les mêmes seuils. 20 suites fonctionnelles réussies couvrant 29 objectifs, 323 200 événements sous pression mémoire et 3 200 prioritaires comptabilisés. Cette qualification vaut pour le banc documenté. `hardware_tested=false`, `flash_allowed=false`.
+
+Le banc R12 mesure les phases du démarrage, contrôle la charge Windows et limite les migrations entre classes de cœurs du seul QEMU de comparaison. Deux variantes du répartiteur RPC restent confinées aux tests faute de bénéfice reproductible. Les chemins de gestion et d’observation du firmware restent ceux de la R11.
+
+[Qualification et reconstruction](docs/qualification-r12.md) · [Rapport](docs/r12.json) · [Seuils](docs/gates-r12.md) · [Protocole](docs/protocol12.md) · [Issue 10](https://github.com/BilelBZB/Bbox-OpenWrt/issues/10)
+
+## Archives R11 et antérieures
+
 # Bbox-OpenWrt R11 · candidate QEMU non qualifiée
 
 Rust est le moteur actif au démarrage. Ucode assure le secours réversible. L’optimisation de la réponse RPC de statut réduit le p95 en charge de 47,3 % dans la comparaison sur une même VM. Les deux campagnes respectent les budgets CPU et le p95 en contention. Le démarrage de la première et le RPC au repos de la seconde échouent aux seuils R10. Aucune promotion stable.
