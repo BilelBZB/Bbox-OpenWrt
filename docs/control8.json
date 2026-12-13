@@ -1,0 +1,709 @@
+{
+  "commit": "47ee84c012f7240a2d8487502965f64d290689a9",
+  "checks": {
+    "observer_ab": {
+      "status": "PASS",
+      "marker": "PASS_NATIVE_TOPICS",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/observer_ab.py",
+      "start": "2026-12-13T14:30:26.969330+00:00",
+      "finish": "2026-12-13T14:31:29.396211+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-observer_ab-1797172226968022400.txt",
+      "log_sha256": "4327721b91b1bf7eac088bd55ef77937fc35660fa71472c884ba308af13f3261"
+    },
+    "integrity": {
+      "status": "PASS",
+      "marker": "PASS_INTEGRITY",
+      "proof": {
+        "reports/integrity-1797172214446156500.log": "6bbf4a97d84eaeeaaa82f250baa091069ad9870ac8197b7125933aee77e22c1f"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/integrity.py",
+      "start": "2026-12-13T14:30:13.668303+00:00",
+      "finish": "2026-12-13T14:30:38.725712+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-integrity-1797172213668303500.txt",
+      "log_sha256": "7bf5f8882c0ee7b5810cf10db1bcdc4b550657fdd0f13dbf1005aaf4f52528b9"
+    },
+    "hardware": {
+      "status": "PASS",
+      "marker": "Ran 10 tests",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -B -m unittest discover -s hardware -v",
+      "start": "2026-12-13T14:28:48.258179+00:00",
+      "finish": "2026-12-13T14:28:48.789911+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-hardware-1797172128258179200.txt",
+      "log_sha256": "911a1c1bfe8d6b9cd4a3a8778cdaa8cdf33c6225780cfbba6fe043201bdfa1f4"
+    },
+    "state": {
+      "status": "PASS",
+      "marker": "Ran 2 tests",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -B -m unittest discover -s tests -p state_test.py -v",
+      "start": "2026-12-13T14:28:48.791716+00:00",
+      "finish": "2026-12-13T14:28:49.107182+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-state-1797172128791716200.txt",
+      "log_sha256": "fd78b05858c297b6a56bdc34f73144d9dcf332272768494b6d7fa43f902c9978"
+    },
+    "ui": {
+      "status": "PASS",
+      "marker": "# pass 7",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "node --test tests/ui.test.js",
+      "start": "2026-12-13T14:28:49.109290+00:00",
+      "finish": "2026-12-13T14:28:49.721073+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-ui-1797172129109290300.txt",
+      "log_sha256": "d179900f265e6d8b00e9514644c4c036275a30017dab7fff9decf630905afaf9"
+    },
+    "fetch": {
+      "status": "PASS",
+      "marker": "OK version.buildinfo",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/fetch.py",
+      "start": "2026-12-13T14:28:49.723432+00:00",
+      "finish": "2026-12-13T14:28:50.299972+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-fetch-1797172129723432800.txt",
+      "log_sha256": "35261db74638692c573d5039bb6572bf29365d0a12a11406ebd766f032270ddb"
+    },
+    "recipe": {
+      "status": "PASS",
+      "marker": "MANA_EXIT=0",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/recipe.py",
+      "start": "2026-12-13T14:28:48.250250+00:00",
+      "finish": "2026-12-13T14:29:47.258161+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-recipe-1797172128250250600.txt",
+      "log_sha256": "dc06a151f5acdb6300e3fa0e639c9974acea3f8adefc5cdba2dc126f9cf039e5"
+    },
+    "smoke": {
+      "status": "PASS",
+      "marker": "LAB_READY",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/smoke.py",
+      "start": "2026-12-13T14:29:47.262161+00:00",
+      "finish": "2026-12-13T14:30:13.666363+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-smoke-1797172187262161000.txt",
+      "log_sha256": "e0b75915967d73192d3126f3849a91e7e44417f01988f27b900ac0ddc2d8d1cb"
+    },
+    "persistence": {
+      "status": "PASS",
+      "marker": "PASS T14",
+      "proof": {
+        "reports/t14-confirm-1797172129182158700.log": "81711eb444051afc5e17d35dcf14d57f1eff2e6a06d3d371a57b80a8edf64ab0",
+        "reports/t14-one-1797172167737905800.log": "7cd24d12bfdb27b7dcefecb32bfed44adb9e1a0cf373971e1c161fb2904b2550",
+        "reports/t14-two-1797172198541567800.log": "8081ec4c46abdfc2462f4975b0fe4624ef10f89bbadbad87620e1359ced49dbb",
+        "reports/t14-pending-1797172225213854300.log": "afd68ef36472521c946b4ba3465112df1ad5a9cf8cfc1ab5bdc38745e3fb9ace",
+        "reports/t14-rollback-1797172259691101500.log": "f0e7ccd24bbee69c857bb2fac14217dd6cb6424cf075dc24eb5d63b38573c17b",
+        "reports/t14-corrupt-1797172290173217600.log": "6a5d3f1723d7440341d1e2912ba480fdc23c323300afc82b476449003dc508a6",
+        "reports/t14-proposed-1797172290164181900.log": "a46407cc0955abe8a5ed5cc0f849b91b92689c26865b021d1a1571b2cd886025",
+        "reports/t14-cut-1797172318121169500.log": "f33466f824c84de0debb535e12e08bfa2f6631b5268d24509b6ecd88e71db21a",
+        "reports/t14-schema-1797172318317269700.log": "dcc99b25fb909fb123a044bcddaa86950266686178cabef8babe95f1b4b89de2",
+        "reports/t14-absent-1797172347874216500.log": "ede97445e59474efea30c1345055b1d743a88acb7ee8db5a0d141b95d9ce3d0a",
+        "reports/t14-inconsistent-1797172348117689900.log": "ea755deb80f637f462b4c544579b5d7e2136dbf58f06ea01506f4fac63afb7c3",
+        "reports/t14-duplicate-1797172376612075600.log": "eaa476c98f4a419804ae4092e0d9d8a350ce061562a245c72db4ec8f6ec89755",
+        "reports/t14-illegal-1797172377882809300.log": "9793c66bfe9a55779c985d118d445224a5485da4084b7ae4c99b24c1df36cc2e",
+        "reports/t14-owner-1797172405250596700.log": "ecfd9f55d35fb6e2e385f71eb47483e3f22caf75d58db4fbf2b5b3ff151c900e"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/persistence.py",
+      "start": "2026-12-13T14:28:48.314321+00:00",
+      "finish": "2026-12-13T14:33:52.968119+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-persistence-1797172128314321100.txt",
+      "log_sha256": "9614009fa9e4e4d133e2b630dad96af66495e4bff7252c3ce965e340104ca787"
+    },
+    "wire": {
+      "status": "PASS",
+      "marker": "PASS T08",
+      "proof": {
+        "reports/port0-1797172243596019900.pcap": "3b2e3a52ed5e45baa53ac06e0f2b0e5d3f16ed8d1c90696916fc78345eea3207",
+        "reports/port1-1797172243596019900.pcap": "8f9387bba8a8917c09f2c6ed8e91d6a12962b84d5fdcf491db35fb93edd2d804"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/wire.py",
+      "start": "2026-12-13T14:30:43.317094+00:00",
+      "finish": "2026-12-13T14:32:15.321399+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-wire-1797172243317094700.txt",
+      "log_sha256": "e9f45d09b9ba4e740456be243a05caf789ae9633284da876975f6b9f468fba29"
+    },
+    "segments": {
+      "status": "PASS",
+      "marker": "PASS VLAN DHCP",
+      "proof": {
+        "reports/port0-1797172335601816300.pcap": "7161c35f3b9e0e7716102b4b969f975990bd550dcf9b1653f62dc5ec52dc7e9c",
+        "reports/port1-1797172335601816300.pcap": "b47b792efdfdf004542d40740b97116dab04f0350b8f9ea4036eee6e32583dfa"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/segments.py",
+      "start": "2026-12-13T14:32:15.324340+00:00",
+      "finish": "2026-12-13T14:33:02.825035+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-segments-1797172335324340200.txt",
+      "log_sha256": "1e1781b41b9e165b83b16620cc69fedcf6afa6494a5cf2e8ef84861e7231fe94"
+    },
+    "dhcp6": {
+      "status": "PASS",
+      "marker": "PASS both PCAPs 60",
+      "proof": {
+        "reports/dhcp6-1797172383540742100.log": "124b801e06c92c05b0636e306e0d27777f5afaf585454ea548fcadb76d5ed0c8",
+        "reports/dhcp6-port0-1797172383094094500.pcap": "30220f08513136fa69497284bfe648dd409fc59244dfcbde5778cc88b3bebfce",
+        "reports/dhcp6-port1-1797172383094094500.pcap": "4d84611d20f0263a262db3e7acc40bb7c8245d882ac3a3206028da6a1437d12a"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/dhcp6.py",
+      "start": "2026-12-13T14:33:02.827034+00:00",
+      "finish": "2026-12-13T14:34:22.577334+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-dhcp6-1797172382827034700.txt",
+      "log_sha256": "042a3bae1bc1c4df1c172128fa844e612e77497658439e3b53784aad3d9646ad"
+    },
+    "extra": {
+      "status": "PASS",
+      "marker": "PASS T19-CAKE",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/extra.py",
+      "start": "2026-12-13T14:34:22.579335+00:00",
+      "finish": "2026-12-13T14:34:56.347489+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-extra-1797172462579335000.txt",
+      "log_sha256": "2cb8ccb8f9fe357347d2130d1394a9d07deff568bab455b08067cbc290a446ba"
+    },
+    "storm": {
+      "status": "PASS",
+      "marker": "PASS_detach",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/storm.py",
+      "start": "2026-12-13T14:44:11.633358+00:00",
+      "finish": "2026-12-13T14:44:44.638253+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-storm-1797173051633358800.txt",
+      "log_sha256": "1e1237f09462d0e6c38951038242408855324e8b2c1e216a99fd9c299c64298c"
+    },
+    "security": {
+      "status": "PASS",
+      "marker": "PASS R4.3",
+      "proof": {
+        "reports/security-1797172132877538500.log": "7cd7a0b2eb42110ac0fef8d23728a8fea6769b6261ef9a7e9e900239fe92c841",
+        "reports/security-1797172132877538500.json": "c75b30bd05b4901a8db7fcd9d40c2a969235dd87ab171340397263c5487a4576"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -B tools/security.py r7",
+      "start": "2026-12-13T14:28:51.948226+00:00",
+      "finish": "2026-12-13T14:30:00.808386+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-security-1797172131947220100.txt",
+      "log_sha256": "ce1ba4578b0a1fb0f19f369aa11c959132ef65e3f6c59400f41d57424d70d4f6"
+    },
+    "recovery": {
+      "status": "PASS",
+      "marker": "RECOVERY_RC=0",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/recovery.py",
+      "start": "2026-12-13T14:30:00.810377+00:00",
+      "finish": "2026-12-13T14:30:26.923478+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-recovery-1797172200809386900.txt",
+      "log_sha256": "ddc93a2440c47c0096c15e25120e5e6c9b116936ba9f866d65268d8871a505ad"
+    },
+    "browser": {
+      "status": "PASS",
+      "marker": "Chrome closed",
+      "proof": {
+        "reports/browser-1797172239821242700.log": "e147d34dbec395c0d5e86c5f39da440b343a356b09c8a1d149b1009a206dd232",
+        "reports/browser-1797172271594-desktop.png": "46acac4da747c9957c18c7c302ede7cdde3d8cd04046e40a395ed55ee79e0484",
+        "reports/browser-1797172271594-pending.png": "5c9bfc46b321f6d93df3bf9008372ced9bad73112d7e8908c3ddb94fa4f45b97",
+        "reports/browser-1797172271594-mobile.png": "3e2e112b688c3634a0e0a5fd589bbeaadb04dbaa5fcaf835f698220faf747f20",
+        "reports/browser-1797172271594-rollback.png": "3e2e112b688c3634a0e0a5fd589bbeaadb04dbaa5fcaf835f698220faf747f20",
+        "reports/browser-1797172351644129800.log": "3a8d7bf09e2b4ed34f447b9863c24542d6cbd7a67dbec5111e1924d523e2b7a8",
+        "reports/browser-1797172271594-reconnected.png": "6919673299752ef674ba7e84d56117686eca16107fe1e003fc30cc87d98b83d4"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/browser.py",
+      "start": "2026-12-13T14:30:38.728711+00:00",
+      "finish": "2026-12-13T14:33:09.473878+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-browser-1797172238727711600.txt",
+      "log_sha256": "3e27bb612521d696d9a4bc6e18e585721a7c55d5f0bd3a0160169f5128371c40"
+    },
+    "profile": {
+      "status": "PASS",
+      "marker": "PASS r7",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/profile_lab.py r7",
+      "start": "2026-12-13T14:40:31.642815+00:00",
+      "finish": "2026-12-13T14:44:11.630357+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-profile-1797172831641818000.txt",
+      "log_sha256": "86a19bb049843ba74cabd6d8237116fa91350866351dab16704e1829ca886c66"
+    },
+    "pathbench": {
+      "status": "PASS",
+      "marker": "PASS R5.2",
+      "proof": {
+        "reports/pathbench-1797172130681540600.log": "b707d0f50c0329866f47de63e2d6a35b16bafef9a80113c43239fdc69b4502ca",
+        "reports/pathbench-port0-1797172130680537700.pcap": "52ade114bd8d1c849b4f75e1a7b62ef6d55a0be8e4e3329335fefd68b50e1546",
+        "reports/pathbench-port1-1797172130681540600.pcap": "8793e571baf51d98cff9cc796cb9c9828eb3886e53d0309f7acc9492aa679415",
+        "reports/pathbench-1797172243287095900.json": "6725b21a2fa078483378f71a886d0a5ac8bdbf3a790d22bcf14c61a3bc88485d"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/pathbench.py",
+      "start": "2026-12-13T14:28:48.304315+00:00",
+      "finish": "2026-12-13T14:30:43.313097+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-pathbench-1797172128304315500.txt",
+      "log_sha256": "e24c43ba4b85bb8dd089603ab990cb453c996527c2e4e9eb1a896b9923bc5ba0"
+    },
+    "confinement": {
+      "status": "PASS",
+      "marker": "PASS T24",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/confinement.py",
+      "start": "2026-12-13T14:44:44.785764+00:00",
+      "finish": "2026-12-13T14:44:44.990897+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-confinement-1797173084784762900.txt",
+      "log_sha256": "26e622c893a40529467a41d6ebfc19ed0de67a860f7f926ab00312f5915bf52a"
+    },
+    "cake": {
+      "status": "PASS",
+      "marker": "PASS CAKE",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/cake.py",
+      "start": "2026-12-13T14:38:30.125977+00:00",
+      "finish": "2026-12-13T14:40:31.326996+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-cake-1797172710125977900.txt",
+      "log_sha256": "55bbe4279bb7f6482cd60b26e8ae26b864e8e42867157592020000c6afdb5427"
+    },
+    "transit": {
+      "status": "PASS",
+      "marker": "PASS TRANSIT",
+      "proof": {
+        "reports/transit-1797172497089000800-in.pcap": "9606c791fc38f44c4394f0fd65c7cb5cc09d29f8850d918d4ed38ed8dac67768",
+        "reports/transit-1797172497089000800-out.pcap": "de3916c22c8fa4ca79f956346fbed7f0385e75564168d09a0cc2b59ad2b242b6",
+        "reports/transit-1797172497089000800-left.pcap": "1c17a788529c5bc6080b330ccdee19088360e5e5f15afa9e0241500ecac52111",
+        "reports/transit-1797172497089000800-right.pcap": "6252153a27fcde7ff34037d5b9cdf8f0cab6b2132d55f3b93006a4f7cba74162"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/transit.py",
+      "start": "2026-12-13T14:34:56.584073+00:00",
+      "finish": "2026-12-13T14:38:29.983270+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-transit-1797172496583075300.txt",
+      "log_sha256": "63d159b8db1ced3964a53d2627061d1198ae1bc290a206f170910b55406a8b93"
+    },
+    "trust": {
+      "status": "PASS",
+      "marker": "PASS signature",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/trust.py",
+      "start": "2026-12-13T14:28:50.304972+00:00",
+      "finish": "2026-12-13T14:28:51.945221+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-trust-1797172130304972000.txt",
+      "log_sha256": "9fad2da3d38217f8b49eb044c94e187492aedc78cfb29450f4429fde79f68825"
+    }
+  },
+  "builds": [
+    {
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/build.py",
+      "start": "2026-12-13T14:27:49.399825+00:00",
+      "finish": "2026-12-13T14:28:18.435249+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-build-1797172069399825500.txt",
+      "log_sha256": "b2151d6cdd0bd8c10fbb28777206aae1df84691c977a0b30742a3adf23c13200"
+    },
+    {
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/build.py",
+      "start": "2026-12-13T14:28:18.735688+00:00",
+      "finish": "2026-12-13T14:28:47.869028+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-build-1797172098735688100.txt",
+      "log_sha256": "e053eb8f8ae3836957bd11cc591e9e26c3c834df15668fc29a7e82d08169d14b"
+    }
+  ],
+  "same_components": true,
+  "profile": {
+    "packages": {
+      "mana/mana-diagnostics-0.1.0-r7.apk": "8064d40a8477cfd31a88d37b01d4866f8aa0821d0dc2ee35b779ca26c79d5483",
+      "mana/mana-network-0.1.0-r7.apk": "d655f75c31896447f127f50d235fb04ff28bc1253e8351bc1f5125a88aa621b0",
+      "mana/luci-app-mana-network-0.1.0-r7.apk": "b30ca3234f125f2d70dae685bc14aac41f99fdd2f264ff415899405426f8cc18",
+      "mana/mana-events-0.1.0-r7.apk": "2253c3e805e904c1b0bf225327bf609dc5c689ccad5d1cda85cdd37abfa91e84"
+    },
+    "stage": "r7",
+    "command": "python tools/profile_lab.py r7",
+    "guest": "OpenWrt 25.12.6 x86/64, TCG, 384 MiB, 1 vCPU, no NIC",
+    "boots": [
+      {
+        "ready_s": 34.49,
+        "idle_cpu_pct": [
+          1.4778325123152691,
+          0.4950495049504955,
+          0.990099009900991,
+          1.9704433497536922,
+          1.980198019801982
+        ],
+        "available_kib": [
+          295868,
+          295868,
+          295868,
+          295868,
+          295868
+        ],
+        "ubus_us": [
+          96222,
+          97428,
+          101332,
+          101693,
+          95796,
+          100209,
+          98837,
+          90078,
+          97279,
+          80781
+        ],
+        "sha256": "264fa50af74c08023f2ac96281c90d7e99644fb2e036d1835570ec643f6dc957"
+      },
+      {
+        "ready_s": 32.05,
+        "idle_cpu_pct": [
+          7.881773399014779,
+          11.21951219512195,
+          0.990099009900991,
+          1.4778325123152691,
+          1.4851485148514865
+        ],
+        "available_kib": [
+          293552,
+          293552,
+          293552,
+          293552,
+          293552
+        ],
+        "ubus_us": [
+          99315,
+          66314,
+          91725,
+          70422,
+          79460,
+          85104,
+          84860,
+          89745,
+          104440,
+          107982
+        ],
+        "sha256": "81d53cb914658ff5deeff470cd1a32a65868974da8916bd02387467259f29e94"
+      },
+      {
+        "ready_s": 27.35,
+        "idle_cpu_pct": [
+          0.995024875621886,
+          0.990099009900991,
+          1.9704433497536922,
+          1.4778325123152691,
+          1.4851485148514865
+        ],
+        "available_kib": [
+          294468,
+          294468,
+          294468,
+          294468,
+          294468
+        ],
+        "ubus_us": [
+          74128,
+          85767,
+          83996,
+          73913,
+          72550,
+          57873,
+          60217,
+          56887,
+          70025,
+          57412
+        ],
+        "sha256": "4380ebf3be6d9a6ae7d6edf15cacfb12e0e31fa50da5114020b7cc474d909b02"
+      },
+      {
+        "ready_s": 28.67,
+        "idle_cpu_pct": [
+          7.881773399014779,
+          4.926108374384242,
+          1.9704433497536922,
+          1.4778325123152691,
+          0.990099009900991
+        ],
+        "available_kib": [
+          296104,
+          296104,
+          295984,
+          295984,
+          295984
+        ],
+        "ubus_us": [
+          102134,
+          89682,
+          87700,
+          104165,
+          86083,
+          106523,
+          71943,
+          93370,
+          103252,
+          93141
+        ],
+        "sha256": "6e6014c1ef0749cb140fe646b55bbb28b080f8e52e4988f26da939ba6f7cb5c0"
+      },
+      {
+        "ready_s": 24.63,
+        "idle_cpu_pct": [
+          1.4778325123152691,
+          1.4851485148514865,
+          1.9704433497536922,
+          0.4950495049504955,
+          1.9704433497536922
+        ],
+        "available_kib": [
+          293108,
+          293108,
+          293108,
+          293108,
+          293108
+        ],
+        "ubus_us": [
+          46737,
+          61114,
+          55718,
+          47746,
+          43939,
+          52314,
+          52311,
+          47445,
+          47921,
+          63808
+        ],
+        "sha256": "3c92ecf8562569b46ca19524445b24bdf604c963bd4384cd4d6eb91bfe353bf1"
+      }
+    ],
+    "ready_s": {
+      "n": 5,
+      "median": 28.67,
+      "p95": 34.49,
+      "p99": 34.49,
+      "variance": 12.082336000000002
+    },
+    "idle_cpu_pct": {
+      "n": 25,
+      "median": 1.4851485148514865,
+      "p95": 7.881773399014779,
+      "p99": 11.21951219512195,
+      "variance": 6.768616643858761
+    },
+    "available_kib": {
+      "n": 25,
+      "median": 294468,
+      "p95": 296104,
+      "p99": 296104,
+      "variance": 1400707.84
+    },
+    "ubus_us": {
+      "n": 50,
+      "median": 84982.0,
+      "p95": 104440,
+      "p99": 107982,
+      "variance": 372431884.6816
+    }
+  },
+  "storm": {
+    "command": "python tools/storm.py",
+    "exit_code": 0,
+    "sha256": "f36310de78cc77a2ff1c6a6c56230f6b58660804e0e020d8c6c7fc685ef4aab8",
+    "observer": "2253c3e805e904c1b0bf225327bf609dc5c689ccad5d1cda85cdd37abfa91e84",
+    "guest": "TCG x86/64 384 MiB 1 vCPU",
+    "warmup": 1,
+    "requested_rate": 1000,
+    "rows": [
+      {
+        "round": 1,
+        "duration_us": 997765,
+        "settle_us": 209528,
+        "first_pending": 0,
+        "received": 1010,
+        "merged": 980,
+        "critical": 10,
+        "latency_us": [
+          8806,
+          9074,
+          6108,
+          3015,
+          2216,
+          10073,
+          3454,
+          17372,
+          34368,
+          4918
+        ],
+        "ring": 32,
+        "priority": 16,
+        "pending": 0
+      },
+      {
+        "round": 2,
+        "duration_us": 1004964,
+        "settle_us": 207825,
+        "first_pending": 0,
+        "received": 1010,
+        "merged": 978,
+        "critical": 10,
+        "latency_us": [
+          1383,
+          5220,
+          6880,
+          935,
+          6683,
+          10785,
+          22635,
+          21727,
+          1619,
+          4105
+        ],
+        "ring": 32,
+        "priority": 16,
+        "pending": 0
+      },
+      {
+        "round": 3,
+        "duration_us": 1007719,
+        "settle_us": 207702,
+        "first_pending": 0,
+        "received": 1010,
+        "merged": 978,
+        "critical": 10,
+        "latency_us": [
+          14276,
+          4772,
+          1573,
+          5103,
+          4541,
+          3470,
+          1451,
+          1040,
+          1163,
+          7138
+        ],
+        "ring": 32,
+        "priority": 16,
+        "pending": 0
+      },
+      {
+        "round": 4,
+        "duration_us": 998505,
+        "settle_us": 208262,
+        "first_pending": 0,
+        "received": 1010,
+        "merged": 980,
+        "critical": 10,
+        "latency_us": [
+          16712,
+          4992,
+          2172,
+          2154,
+          3516,
+          1886,
+          2961,
+          3523,
+          1580,
+          1575
+        ],
+        "ring": 32,
+        "priority": 16,
+        "pending": 0
+      },
+      {
+        "round": 5,
+        "duration_us": 998023,
+        "settle_us": 211382,
+        "first_pending": 0,
+        "received": 1010,
+        "merged": 979,
+        "critical": 10,
+        "latency_us": [
+          12784,
+          758,
+          25363,
+          4733,
+          4092,
+          1823,
+          2538,
+          1066,
+          12136,
+          8071
+        ],
+        "ring": 32,
+        "priority": 16,
+        "pending": 0
+      }
+    ],
+    "rss_kib": [
+      1196,
+      1300
+    ],
+    "latency_us": {
+      "n": 50,
+      "median": 4323.0,
+      "p95": 22635,
+      "p99": 34368,
+      "variance": 50519825.0624
+    },
+    "snapshot_bytes": 7253
+  }
+}

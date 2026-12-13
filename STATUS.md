@@ -1,3 +1,11 @@
+# R8 — expérience terminée, promotion refusée
+
+[Qualification R8](docs/qualification-r8.md) · [Rapport](docs/r8.json) · [Mesures](docs/paired8.json) · [Réplication](docs/paired8-replica.json) · [Issue #6](https://github.com/BilelBZB/Bbox-OpenWrt/issues/6)
+
+Le moteur événementiel hybride réduit les latences prioritaires sous QEMU. Le p95 RPC dépasse le témoin dans les deux séries. **Rust reste expérimental et ucode reste la référence.** Le backend RPC R7 est conservé. La variante est séparée et inactive par défaut. Seule cible testée OpenWrt 25.12.6 x86/64 en laboratoire. Aucun flashage. hardware_tested=false et flash_allowed=false.
+
+## Archive des versions précédentes
+
 # R7 — qualification logicielle
 
 [Qualification et reconstruction](docs/qualification-r7.md) · [Preuves](docs/r7.json) · [RPC](docs/rpc-r7.md) · [Sécurité](docs/security-r7.md) · [Routeur](docs/transit-r7.md) · [Issue #5](https://github.com/BilelBZB/Bbox-OpenWrt/issues/5)

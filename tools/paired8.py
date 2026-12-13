@@ -72,12 +72,16 @@ def aggregate(rows):
     return out
 def main():
     if sys.argv[1:] not in ([],['--replica']):raise ValueError('usage: paired8.py [--replica]')
-    rows=[run('ucode' if mode=='A' else 'rust') for mode in 'ABBABAAB']
     repeat=sys.argv[1:]==['--replica']
     path=P('docs/paired8-replica.json' if repeat else 'docs/paired8.json')
+    if path.exists():
+        # Preserve the prior report before generating new measurements.
+        with (P('reports')/f'previous-{time.time_ns()}-{path.name}').open('xb') as f:
+            f.write(path.read_bytes())
+    rows=[run('ucode' if mode=='A' else 'rust') for mode in 'ABBABAAB']
     obj=evaluate(rows)
     if repeat:obj['command']+=' --replica'
-    with path.open('x',newline='\n') as f:f.write(json.dumps(obj,indent=2)+'\n')
+    with path.open('w',newline='\n') as f:f.write(json.dumps(obj,indent=2)+'\n')
     print('PASS accounting',obj['gates'])
 
 def evaluate(rows):
