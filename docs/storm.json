@@ -1,0 +1,132 @@
+{
+  "command": "python tools/storm.py",
+  "exit_code": 0,
+  "sha256": "2a732d140c519b169a5d9abc1fb5b441d4ac57bf87218954b883ea910976ef24",
+  "observer": "6ec4a380b1c60c7d66cd7ae88a5c4a228b907773b70b8815231c0b3ef9d13d44",
+  "guest": "TCG x86/64 384 MiB 1 vCPU",
+  "warmup": 1,
+  "requested_rate": 1000,
+  "rows": [
+    {
+      "round": 1,
+      "duration_us": 1000070,
+      "received": 1010,
+      "merged": 980,
+      "critical": 10,
+      "latency_us": [
+        1426,
+        1503,
+        5084,
+        1981,
+        2762,
+        3336,
+        5029,
+        2279,
+        4935,
+        2400
+      ],
+      "ring": 32,
+      "priority": 16,
+      "pending": 0
+    },
+    {
+      "round": 2,
+      "duration_us": 1007882,
+      "received": 1010,
+      "merged": 976,
+      "critical": 10,
+      "latency_us": [
+        12796,
+        11101,
+        36976,
+        58388,
+        102865,
+        95481,
+        142387,
+        154696,
+        135811,
+        130232
+      ],
+      "ring": 32,
+      "priority": 16,
+      "pending": 0
+    },
+    {
+      "round": 3,
+      "duration_us": 1015158,
+      "received": 1010,
+      "merged": 976,
+      "critical": 10,
+      "latency_us": [
+        3880,
+        7614,
+        5915,
+        11080,
+        54240,
+        87941,
+        115780,
+        126958,
+        160884,
+        130949
+      ],
+      "ring": 32,
+      "priority": 16,
+      "pending": 0
+    },
+    {
+      "round": 4,
+      "duration_us": 1019779,
+      "received": 1010,
+      "merged": 979,
+      "critical": 10,
+      "latency_us": [
+        10447,
+        5325,
+        24831,
+        35763,
+        31662,
+        21414,
+        27075,
+        8377,
+        11915,
+        30305
+      ],
+      "ring": 32,
+      "priority": 16,
+      "pending": 0
+    },
+    {
+      "round": 5,
+      "duration_us": 1003199,
+      "received": 1010,
+      "merged": 979,
+      "critical": 10,
+      "latency_us": [
+        3606,
+        18590,
+        5942,
+        6636,
+        1513,
+        12355,
+        25871,
+        5937,
+        1241,
+        1138
+      ],
+      "ring": 32,
+      "priority": 16,
+      "pending": 0
+    }
+  ],
+  "rss_kib": [
+    1240,
+    1340
+  ],
+  "latency_us": {
+    "n": 50,
+    "median": 11508.0,
+    "p95": 142387,
+    "p99": 160884,
+    "variance": 2437941197.5184
+  }
+}

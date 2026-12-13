@@ -28,7 +28,10 @@ def batch(script,extra,label):
     finally: v.close()
 
 names={'mana-diagnostics':'ucode jsonfilter','mana-network':'uci rpcd dnsmasq firewall4','luci-app-mana-network':'luci-base mana-network'}
-def build(selected=None):
+def build(selected=None,revision="r3"):
+    if revision not in ("r3","r4"):raise ValueError(revision)
+    dest=P("artifacts",revision,"packages")
+    dest.mkdir(exist_ok=True,parents=True)
     targets=names if not selected else {name:names[name] for name in selected}
     extra={'builder/apk':compiler()}
     script="echo 1 >/proc/sys/kernel/printk\ncd /builder\n./apk --version\nucode -h || true\n"
@@ -42,7 +45,7 @@ def build(selected=None):
                 extra['builder/'+name+'/'+rel]=b
         if name=='mana-diagnostics':
             script+='ucode -c -s -o mana-diagnostics/usr/share/mana/policy.ucb mana-diagnostics/usr/share/mana/policy.uc\n'
-        script+=f"""./apk mkpkg --info name:{name} --info version:0.1.0-r3 --info arch:noarch --info license:GPL-2.0-only --info 'depends:{deps}' --files {name} -o {name}.apk
+        script+=f"""./apk mkpkg --info name:{name} --info version:0.1.0-{revision} --info arch:noarch --info license:GPL-2.0-only --info 'depends:{deps}' --files {name} -o {name}.apk
 sha256sum {name}.apk
 set +x
 echo BEGIN-{name}
@@ -51,9 +54,9 @@ echo
 echo FIN-{name}
 set -x
 """
-    log=batch(script,extra,'compile')
+    log=batch(script,extra,'compile' if revision=='r3' else 'compile-r4')
     for n in targets:
         b=bytes.fromhex(log.split('BEGIN-'+n+'\n')[1].split('FIN-'+n)[0])
         if digest(b)+'  '+n+'.apk' not in log: raise ValueError(n)
-        (pkg/(n+'-0.1.0-r3.apk')).write_bytes(b)
+        (dest/(n+'-0.1.0-'+revision+'.apk')).write_bytes(b)
 if __name__=='__main__': build(sys.argv[1:])

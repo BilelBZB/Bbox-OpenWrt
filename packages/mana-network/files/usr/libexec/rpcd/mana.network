@@ -1,4 +1,8 @@
 #!/bin/sh
+reject() {
+    printf '{"ok":false,"error":"%s","message":"Requête de configuration refusée."}\n' "$1"
+    exit 0
+}
 case "$1" in
     list)
         echo '{"status":{},"preview":{"profile":"","dns":"","dhcp":""},"apply":{"profile":"","dns":"","dhcp":""},"confirm":{},"rollback":{},"restore":{}}'
@@ -7,7 +11,18 @@ case "$1" in
         case "$2" in
             preview|apply)
                 . /usr/share/libubox/jshn.sh
-                json_load "$(cat)" || exit 2
+                # Bound work before passing any field to jshn or UCI.
+                body=$(head -c 1025)
+                [ "${#body}" -le 1024 ] || reject E_SIZE
+                json_load "$body" 2>/dev/null || reject E_JSON
+                json_get_keys fields
+                for field in $fields; do
+                    case "$field" in profile|dns|dhcp) ;; *) reject E_FIELD ;; esac
+                done
+                for field in profile dns dhcp; do
+                    json_get_type kind "$field"
+                    [ "$kind" = string ] || reject E_TYPE
+                done
                 json_get_vars profile dns dhcp
                 /usr/sbin/mana-network "$2" "$profile" "$dns" "$dhcp"
                 ;;

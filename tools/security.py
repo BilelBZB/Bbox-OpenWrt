@@ -37,13 +37,17 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def main():
+def main(stage="r3"):
     if not __debug__:
         raise RuntimeError("Enable assertions")
     baseline = json.loads(Path("reports/tests.json").read_bytes())["verified_outputs"]
-    extra = payload()
+    if stage=='r4':
+        from adaptive import extended
+        extra=extended()
+    else:
+        extra = payload()
     packages = {Path(k).name: digest(b) for k, b in extra.items() if k.endswith(".apk")}
-    if len(packages) != 3 or any(baseline[k] != v for k, v in packages.items()):
+    if stage=="r3" and (len(packages) != 3 or any(baseline[k] != v for k, v in packages.items())):
         raise RuntimeError("Expected the three reviewed r3 packages")
     acl = Path("packages/mana-network/files/usr/share/rpcd/acl.d/mana-network.json")
     schema = {"read": ["status", "preview"], "write": ["apply", "confirm", "rollback", "restore"]}
@@ -54,6 +58,12 @@ def main():
     for mode, methods in schema.items():
         assert rules[mode] == {"ubus": {"mana.network": methods}}
     cases = corpus()
+    if stage!='r3':
+        extra['etc/hardened']=b'1'
+        valid=dict(profile='bridge',dns='198.18.0.2',dhcp='off')
+        for k,fields in [('extra-key',dict(valid,unexpected=True)),('list',dict(valid,dns=[])),('number',dict(valid,dhcp=1))]:
+            cases['malformed-'+k]=json.dumps(fields).encode()
+        cases['malformed-size']=json.dumps(dict(valid,profile='z'*2048)).encode()
     extra.update({"cases/" + k: v for k, v in cases.items()})
     extra["etc/security-fixture"] = b"1"
     extra["tests/security.sh"] = Path("tests/security.sh").read_bytes()
@@ -82,7 +92,7 @@ def main():
         assert len({x[1:] for x in rows}) == 1, name
         observations[name] = dict(exit_code=int(rows[0][1]), application_ok=(
             False if rows[0][2] == "false" else None), input_bytes=len(cases[name]))
-    report = dict(schema=1, status="PASS", command="python -B tools/security.py", start=start,
+    report = dict(schema=1, status="PASS", command="python -B tools/security.py "+stage, start=start,
                   finish=now(), exit_code=0, repetitions=5, isolated="QEMU TCG 384 MiB -nic none, OpenWrt 25.12.6 x86/64",
                   acl_decisions=26, cases=observations, negatives=len(cases)*5, packages=packages,
                   local_log=log.as_posix(), log_sha256=digest(log.read_bytes()),
@@ -95,4 +105,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv)>1 else "r3")

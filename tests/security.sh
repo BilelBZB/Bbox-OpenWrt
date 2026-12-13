@@ -113,6 +113,13 @@ for n in 1 2 3 4 5; do
             malformed*) "$plugin" call apply <"$input" > /tmp/out 2>/dev/null || rc=$? ;;
             *) ubus call mana.network apply "$(cat "$input")" > /tmp/out 2>/dev/null || rc=$? ;;
         esac
+        if test -e /etc/hardened; then
+            case "$step" in
+                malformed-extra-key) test "$(jsonfilter -i /tmp/out -e '@.error')" = E_FIELD ;;
+                malformed-size) test "$(jsonfilter -i /tmp/out -e '@.error')" = E_SIZE ;;
+                malformed-list|malformed-number) test "$(jsonfilter -i /tmp/out -e '@.error')" = E_TYPE ;;
+            esac
+        fi
         ok=none
         if [ -s /tmp/out ]; then ok=$(jsonfilter -i /tmp/out -e '@.ok' 2>/dev/null || true); fi
         printf 'CASE %s %s %s %s\n' "$n" "$step" "$rc" "$ok"
