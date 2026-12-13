@@ -89,3 +89,34 @@ class Monitor:
  def report(self):
   return dict(mask=self.mask,serial=self.serial,load_series=self.counters,
               suspend_s=round((time.monotonic_ns()-self.start)/1e9-(awake()-self.base),3))
+
+class Performance:
+    """Read-only PDH counters, English API independent of Windows locale."""
+    def __init__(self):
+        self.pdh=c.windll.pdh
+        self.q=c.c_void_p()
+        self.counters={}
+        self.status=self.pdh.PdhOpenQueryW(None,None,c.byref(self.q))
+        if self.status:return
+        for lp in selected():
+            for field in ('Processor Frequency','% Processor Performance','% Processor Time'):
+                path=rf'\Processor Information(0,{lp})\{field}'
+                h=c.c_void_p()
+                rc=self.pdh.PdhAddEnglishCounterW(self.q,path,None,c.byref(h))
+                if rc:self.status=rc
+                else:self.counters[str(lp)+' '+field]=h
+        self.pdh.PdhCollectQueryData(self.q)
+    def sample(self):
+        class Value(c.Structure):
+            _fields_=[('status',c.c_ulong),('number',c.c_double)]
+        row={}
+        if self.q and not self.pdh.PdhCollectQueryData(self.q):
+            for name,h in self.counters.items():
+                v=Value()
+                rc=self.pdh.PdhGetFormattedCounterValue(h,0x8200,None,c.byref(v))
+                row[name]=round(v.number,2) if not rc and v.status in (0,1) else None
+        return row
+    def close(self):
+        if self.q:
+            self.pdh.PdhCloseQuery(self.q)
+            self.q=c.c_void_p()

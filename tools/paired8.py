@@ -33,6 +33,9 @@ def run(mode,extend=None,standard=False,preflight=None):
         data['etc/rc.local']=data['etc/rc.local'].replace(b'sleep 4',check+b'\nsleep 4').replace(b'echo CHECKED_R8',check+b'\necho CHECKED_R8')
     target=P('build')/f'{label}-{mode}-{time.time_ns()}.gz'
     image(data,target)
+    if standard and edition=='r12':
+        from host12 import Performance
+        perf=Performance()
     then=datetime.now(timezone.utc).isoformat()
     idle,total=host()
     start_ns=time.monotonic_ns()
@@ -53,6 +56,10 @@ def run(mode,extend=None,standard=False,preflight=None):
         vm.close()
     end_ns=time.monotonic_ns()
     end_idle,end_total=host()
+    if monitor:
+        report=monitor.report()
+        try:processor=perf.sample()
+        finally:perf.close()
     if 'CHECKED_R8' not in s or 'R8_RC=0' not in s:raise RuntimeError(s[-600:])
     cpu=[list(map(int,l.split()[1:9])) for l in s.splitlines() if l.startswith('cpu ')]
     worker=list(map(int,re.findall(r'WORKER (\d+)',s)))
@@ -79,7 +86,9 @@ def run(mode,extend=None,standard=False,preflight=None):
                    host_start_ns=start_ns,host_end_ns=end_ns)
     if monitor:
         row['preflight_pct']=preflight
-        row['host']=monitor.report()
+        row['host']=report
+        row['processor']=processor
+        row['processor_status']=perf.status
         row['qemu_cycles']=cycles.value if have_cycles else None
         row['apks']={P(k).name:digest(v) for k,v in data.items() if k.endswith('.apk')}
         row['schedstat']=next([int(x) for x in l.split()] for l in s.splitlines() if re.fullmatch(r'\d+ +\d+ +\d+ *',l))
