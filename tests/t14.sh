@@ -48,7 +48,7 @@ case "$caseid" in
  rollback|corrupt|cut|proposed)
     bridge
     test "$(cat /etc/mana-state/phase)" = ROLLED_BACK ;;
- absent|schema|inconsistent|duplicate)
+ absent|schema|inconsistent|duplicate|illegal|owner)
     test "$(uci get mana.main.profile)" = lab
     test "$(cat /etc/mana-state/phase)" = UNAVAILABLE
     deny apply router 198.18.0.2 local

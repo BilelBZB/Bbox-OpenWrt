@@ -39,18 +39,38 @@ read_slot() {
     tuple_ok "$cp1" "$cp2" "$cp3" && tuple_ok "$old1" "$old2" "$old3" || return 1
     invalid=0
 }
+# Cross-check adjacent records, even if both checksums verify.
+# A disk snapshot restored in its entirety needs an external trust anchor.
+transition() {
+    case "$1/$phase" in
+        CONFIRMED/CONFIRMED)
+            [ "$seq" = 2 ] && [ "$cp1:$cp2:$cp3" = lab:198.18.0.2:off ] && [ "$2" = "$cp1:$cp2:$cp3" ] ;;
+        PENDING/CONFIRMED)
+            [ "$owner" = "$3" ] && [ "$old1:$old2:$old3" = "$2" ] ;;
+        PROPOSED/PENDING)
+            [ "$owner" = "$3" ] && [ "$cp1:$cp2:$cp3" = "$2" ] ;;
+        CONFIRMED/PROPOSED|ROLLED_BACK/PROPOSED|PROPOSED/EXPIRED|PENDING/EXPIRED|EXPIRED/EXPIRED|PENDING/ROLLED_BACK|EXPIRED/ROLLED_BACK|PROPOSED/ROLLED_BACK)
+            [ "$cp1:$cp2:$cp3" = "$2" ] ;;
+        *) return 1 ;;
+    esac
+}
 load_latest() {
     medium || return 1
     a=0 b=0 invalid=0
-    if read_slot 8; then a=$seq; fi
+    if read_slot 8; then a=$seq ap=$phase ac="$cp1:$cp2:$cp3" ao=$owner; fi
     [ "$invalid" = 0 ] || return 1
-    if read_slot 16; then b=$seq; fi
+    if read_slot 16; then b=$seq bp=$phase bc="$cp1:$cp2:$cp3" bo=$owner; fi
     [ "$invalid" = 0 ] || return 1
     if [ "$a" -gt 0 ] && [ "$b" -gt 0 ]; then
         [ "$((a-b))" = 1 ] || [ "$((b-a))" = 1 ] || return 1
     fi
     if [ "$a" -gt "$b" ]; then read_slot 8 || return 1
     elif [ "$b" = 0 ]; then return 1
+    fi
+    if [ "$a" -gt 0 ] && [ "$b" -gt 0 ]; then
+        if [ "$a" -gt "$b" ]; then transition "$bp" "$bc" "$bo" || return 1
+        else transition "$ap" "$ac" "$ao" || return 1
+        fi
     fi
     # A lone record can never authorize a routed or DHCP-server boot.
     if [ "$a" = 0 ] || [ "$b" = 0 ]; then

@@ -2,7 +2,7 @@ from adaptive import *
 from profile_lab import summary
 import re
 def run():
-    x=payload() if release=='r6' else extended()
+    x=payload() if release in ('r6','r7') else extended()
     x['etc/mana-observe']=b'1'
     x['tests/storm.uc']=P('tests/storm.uc').read_bytes()
     x['etc/rc.local']=b"""#!/bin/sh
@@ -41,17 +41,17 @@ echo PASS_detach
     assert 'STORM_EXIT=0' in log and 'PASS_detach' in log
     rows=[json.loads(line[6:]) for line in log.splitlines() if line.startswith('STORM ')][1:]
     assert len(rows)==5
-    output=dict(command='python tools/storm.py',exit_code=0,sha256=digest(P(v.log.name).read_bytes()),observer=digest((pkg/'mana-events-0.1.0-r6.apk' if release=='r6' else apk).read_bytes()),
+    output=dict(command='python tools/storm.py',exit_code=0,sha256=digest(P(v.log.name).read_bytes()),observer=digest((pkg/f'mana-events-0.1.0-{release}.apk' if release in ('r6','r7') else apk).read_bytes()),
                 guest='TCG x86/64 384 MiB 1 vCPU',warmup=1,requested_rate=1000,rows=rows,
                 rss_kib=list(map(int,re.findall(r'VmRSS:\s*(\d+)',log))),
                 latency_us=summary([t for row in rows for t in row['latency_us']]))
-    if release=='r6':
+    if release in ('r6','r7'):
         raw=next(l[9:] for l in log.splitlines() if l.startswith('SNAPSHOT '))
         evidence=json.loads(raw)
         body=raw.split('"facts":',1)[1][:-1].encode()
         assert evidence['sha256']==digest(body)
         assert digest(body+b'!')!=evidence['sha256']
         output['snapshot_bytes']=len(body)
-    P('docs/storm-r6.json' if release=='r6' else 'docs/storm.json').write_text(json.dumps(output,indent=2)+'\n',newline='\n')
+    P(f'docs/storm-{release}.json' if release in ('r6','r7') else 'docs/storm.json').write_text(json.dumps(output,indent=2)+'\n',newline='\n')
     print(output['latency_us'])
 if __name__=='__main__':run()

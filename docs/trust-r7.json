@@ -1,0 +1,23 @@
+{
+  "primary": "8A8BC12F46B836C0F9CDB36F1D53D1877742E911",
+  "signer": "92C561DE55AE6552F3C736B82B0151090606D1D9",
+  "manifest_sha256": "5515522e025c507802d03d25853c753e278d877dac04f64ef40578112f1d0319",
+  "signature_sha256": "dc77abcc074c1a4165d261f9556171ccf039cc6addd991f3f9b29aa00dc42b65",
+  "covered": {
+    "config.buildinfo": "config.buildinfo",
+    "feeds.buildinfo": "feeds.buildinfo",
+    "kernel.bin": "openwrt-25.12.6-x86-64-generic-kernel.bin",
+    "kmod-nft-netdev-6.12.112-r1.apk": "kmods/6.12.112-1-b4125196ecec75391093e1e2edeba490/kmod-nft-netdev-6.12.112-r1.apk",
+    "kmod-sched-cake-6.12.112-r1.apk": "kmods/6.12.112-1-b4125196ecec75391093e1e2edeba490/kmod-sched-cake-6.12.112-r1.apk",
+    "kmod-sched-core-6.12.112-r1.apk": "kmods/6.12.112-1-b4125196ecec75391093e1e2edeba490/kmod-sched-core-6.12.112-r1.apk",
+    "kmods.adb": "kmods/6.12.112-1-b4125196ecec75391093e1e2edeba490/packages.adb",
+    "manifest": "openwrt-25.12.6-x86-64.manifest",
+    "root.tar.gz": "openwrt-25.12.6-x86-64-rootfs.tar.gz",
+    "version.buildinfo": "version.buildinfo"
+  },
+  "negative_rejected": true,
+  "lab_only": {
+    "url": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/kmods/6.12.112-1-b4125196ecec75391093e1e2edeba490/kmod-nft-bridge-6.12.112-r1.apk",
+    "sha256": "f4c33a1df64441b06c49a8961b52dafc3d367c81ddaf4a947be87079140b535a"
+  }
+}

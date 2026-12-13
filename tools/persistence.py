@@ -54,9 +54,18 @@ def run():
         foreign[pos:pos+512]=sector('MANA4 '+' '.join(fields[1:]))
         duplicate[pos:pos+512]=sector('MANA3 999 PENDING '+' '.join(fields[3:]))
         broken[pos:pos+512]=sector(('MANA3 2 PENDING ' if pos==4096 else 'MANA3 999 PENDING ')+' '.join(fields[3:]))
+    # Recompute valid checksums over invalid transitions and wrong owner.
+    illegal=bytearray(temp)
+    mismatch=bytearray(temp)
+    _,offset,fields=slots(temp)[1]
+    fields[2]='CONFIRMED'
+    illegal[offset:offset+512]=sector(' '.join(fields))
+    fields[2]='PENDING'
+    fields[3]='00000000-0000-0000-0000-000000000000'
+    mismatch[offset:offset+512]=sector(' '.join(fields))
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
         jobs=[pool.submit(launch,new_disk(data) if data else None,k) for k,data in
-              [('proposed',proposed),('corrupt',corrupt),('cut',interrupted),('schema',foreign),('absent',None),('inconsistent',broken),('duplicate',duplicate)]]
+              [('proposed',proposed),('corrupt',corrupt),('cut',interrupted),('schema',foreign),('absent',None),('inconsistent',broken),('duplicate',duplicate),('illegal',illegal),('owner',mismatch)]]
         for j in jobs:j.result()
     print('PASS T14')
 if __name__=='__main__':run()

@@ -9,7 +9,7 @@ case "$1" in
         ;;
     call)
         case "$2" in
-            preview|apply)
+            preview|apply|confirm|rollback|restore)
                 . /usr/share/libubox/jshn.sh
                 # Bound work before passing any field to jshn or UCI.
                 body=$(head -c 1025)
@@ -18,7 +18,8 @@ case "$1" in
                 json_get_keys fields
                 for field in $fields; do
                     case "$field" in
-                        profile|dns|dhcp) ;;
+                        profile|dns|dhcp)
+                            case "$2" in preview|apply) ;; *) reject E_FIELD ;; esac ;;
                         ubus_rpc_session)
                             # Metadata added by uhttpd. The ACL is enforced by rpcd.
                             # Never use this field for authorization or pass it to UCI.
@@ -31,6 +32,11 @@ case "$1" in
                         *) reject E_FIELD ;;
                     esac
                 done
+                case "$2" in
+                    confirm|rollback|restore)
+                        /usr/sbin/mana-network "$2"
+                        exit 0 ;;
+                esac
                 for field in profile dns dhcp; do
                     json_get_type kind "$field"
                     [ "$kind" = string ] || reject E_TYPE
@@ -38,7 +44,7 @@ case "$1" in
                 json_get_vars profile dns dhcp
                 /usr/sbin/mana-network "$2" "$profile" "$dns" "$dhcp"
                 ;;
-            status|confirm|rollback|restore)
+            status)
                 /usr/sbin/mana-network "$2" ;;
             *) exit 2 ;;
         esac

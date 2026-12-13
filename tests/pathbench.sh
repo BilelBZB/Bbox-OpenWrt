@@ -26,7 +26,10 @@ if nft -f /tmp/path-invalid; then exit 1; else echo APPLY_RC=$?; fi
 if nft list table inet path_sentinel 2>/dev/null; then exit 1; fi
 test "$before" = "$(nft list table netdev mana_guard)"
 
-# Probe the actual hook families on this image without adding kernel modules.
+if test -e /etc/bridge-test; then
+    apk --no-network --repositories-file /repo/feeds add kmod-nft-bridge
+    kmodloader
+fi
 nft -f - <<'EOF'
 table inet path_audit {
  chain transit {
@@ -65,6 +68,33 @@ kill "$listener"
 wait "$listener" || true
 if kill -0 "$listener" 2>/dev/null; then exit 1; fi
 if test -e /etc/mana-observe; then
+    if test -e /etc/bridge-test; then
+        fingerprint() {
+            sha256sum /etc/config/network /etc/config/dhcp /etc/config/mana
+            pidof netifd dnsmasq
+            nft -s list table netdev mana_guard
+        }
+        original=$(fingerprint)
+        observer_pid() {
+            ubus call service list '{"name":"mana-events"}' | jsonfilter -e '@["mana-events"].instances.*.pid'
+        }
+        initial=$(observer_pid)
+        case "$initial" in ""|*[!0-9]*) exit 1 ;; esac
+        test "$initial" -gt 1
+        grep -aq '/usr/share/mana/events.ucb' /proc/"$initial"/cmdline
+        kill -KILL "$initial"
+        sleep 1
+        if ubus list | grep -qx mana.events; then exit 1; fi
+        echo PATH_CRASHED
+        sleep 2
+        if ubus list | grep -qx mana.events; then exit 1; fi
+        echo PATH_DOWN_END
+        sleep 5
+        test "$(observer_pid)" != "$initial"
+        ubus call mana.events status | jsonfilter -e '@.mode' | grep -qx observe
+        test "$original" = "$(fingerprint)"
+        echo PASS_RESPAWN
+    fi
     /etc/init.d/mana-events stop
     sleep 1
     if ubus list | grep -qx mana.events; then exit 1; fi

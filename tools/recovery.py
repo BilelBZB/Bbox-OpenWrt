@@ -39,5 +39,5 @@ test ! -e /etc/mana-state/pending
                 fixture_sha256=digest(fixture),proof=digest(P(v.log.name).read_bytes()),
                 fields=['duration_s','fixed_first_s','adaptive_first_s','threshold_s'],
                 development=trials[0],held_out=trials[1],promoted=False)
-    P('docs/recovery.json').write_text(json.dumps(result,indent=2)+'\n',newline='\n')
+    P('docs/recovery-r7.json' if release=='r7' else 'docs/recovery.json').write_text(json.dumps(result,indent=2)+'\n',newline='\n')
 if __name__=='__main__':run()

@@ -110,12 +110,13 @@ for n in 1 2 3 4 5; do
         step=${input##*/}
         rc=0
         case "$step" in
+            malformed-write-*) "$plugin" call "${step#malformed-write-}" <"$input" >/tmp/out 2>/dev/null || rc=$? ;;
             malformed*) "$plugin" call apply <"$input" > /tmp/out 2>/dev/null || rc=$? ;;
             *) ubus call mana.network apply "$(cat "$input")" > /tmp/out 2>/dev/null || rc=$? ;;
         esac
         if test -e /etc/hardened; then
             case "$step" in
-                malformed-extra-key|malformed-session) test "$(jsonfilter -i /tmp/out -e '@.error')" = E_FIELD ;;
+                malformed-write-*|malformed-extra-key|malformed-session) test "$(jsonfilter -i /tmp/out -e '@.error')" = E_FIELD ;;
                 malformed-size) test "$(jsonfilter -i /tmp/out -e '@.error')" = E_SIZE ;;
                 malformed-list|malformed-number) test "$(jsonfilter -i /tmp/out -e '@.error')" = E_TYPE ;;
             esac

@@ -63,7 +63,14 @@ def main(stage="r3"):
         valid=dict(profile='bridge',dns='198.18.0.2',dhcp='off')
         for k,fields in [('extra-key',dict(valid,unexpected=True)),('list',dict(valid,dns=[])),('number',dict(valid,dhcp=1))]:
             cases['malformed-'+k]=json.dumps(fields).encode()
-        if stage=='r6':
+        if stage in ('r6','r7'):
+            if stage=='r7':
+                for i,value in enumerate([None,True,{},['off'],0,-1,' '*1025,'x'*1024]):
+                    for field in ('profile','dns','dhcp'):
+                        obj={**valid,field:value}
+                        cases['malformed-fuzz-'+field+str(i)]=json.dumps(obj).encode()
+                for i,method in enumerate(['confirm','rollback','restore']):
+                    cases['malformed-write-'+method]=json.dumps(dict(profile='lab')).encode()
             cases['malformed-session']=json.dumps(dict(valid,ubus_rpc_session='invalid')).encode()
         cases['malformed-size']=json.dumps(dict(valid,profile='z'*2048)).encode()
     extra.update({"cases/" + k: v for k, v in cases.items()})
