@@ -3,7 +3,7 @@ def payload():
     extra={}
     checks=[]
     for n in names:
-        rev=edition if edition in ('r8','r9') and n=='mana-events' else release
+        rev=edition if edition in ('r8','r9','r10') and n=='mana-events' else release
         f=pkg/(n+'-0.1.0-'+rev+'.apk')
         extra['mana/'+f.name]=b=f.read_bytes()
         checks.append(digest(b)+'  '+f.name)
@@ -28,6 +28,17 @@ done
 logread | grep -E 'dnsmasq|ujail|netifd' | tail -20
 echo LAB_FAILED
 """
+    if edition=='r10':
+        from build10 import policy
+        extra['etc/mana-events.policy']=policy('rust')
+        extra['etc/rc.d/S11mana-install']+=b'/etc/init.d/mana-events start || echo OBSERVER_UNAVAILABLE >/dev/ttyS0\n'
+        extra['etc/rc.local']=extra['etc/rc.local'].replace(b'echo LAB_READY',b"""if /usr/sbin/mana-engine-status; then
+            echo OBSERVER_READY
+        else
+            echo OBSERVER_UNAVAILABLE
+        fi
+        echo LAB_READY""")
+        return extra
     if release in ('r6','r7'):
         # Read-only observer is opt-in. The main data path is independent of it.
         extra['etc/rc.d/S11mana-install']+=b'if test -f /etc/mana-observe; then /etc/init.d/mana-events start; fi\n'

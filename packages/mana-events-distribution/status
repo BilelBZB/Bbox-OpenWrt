@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Local status only. Deliberately do not expose another RPC endpoint.
+set -eu
+pid=$(ubus call service list '{"name":"mana-events"}' | jsonfilter -e '@.*.instances.*.pid')
+case "$pid" in ''|*[!0-9]*) exit 1 ;; esac
+test "$pid" -gt 1
+ubus call mana.events status | jsonfilter -e '@.mode' | grep -qx observe
+if grep -q '/usr/lib/ucode/mana_rust.so' /proc/"$pid"/maps; then
+    grep -aq '/usr/share/mana/events.ucb' /proc/"$pid"/cmdline
+    engine=rust
+else
+    grep -aq '/usr/share/mana/fallback.ucb' /proc/"$pid"/cmdline
+    engine=ucode
+fi
+ps w | grep -E "^[ ]*$pid " | grep -q '/usr/share/mana/'
+echo "mana-events active=$engine pid=$pid"

@@ -7,6 +7,7 @@ if release not in ('r3','r6','r7'):raise ValueError('unsupported lab release')
 edition='r6-final' if release=='r6' and os.getenv('MANA_CANDIDATE')=='2' else release
 if release=='r7' and os.getenv('MANA_CANDIDATE')=='rust':edition='r8'
 if release=='r7' and os.getenv('MANA_CANDIDATE')=='cached':edition='r9'
+if release=='r7' and os.getenv('MANA_CANDIDATE')=='default10':edition='r10'
 out=P("artifacts",edition,"lab")
 out.mkdir(parents=True,exist_ok=True)
 ram=out/"NON-INSTALLABLE-SUR-BBOX.cpio.gz"

@@ -1,0 +1,47 @@
+{
+  "command": "python tools/fault10.py",
+  "apk": "c5476fed94c3bc249ea9e136e062c4362d3e16fc0ed625cc38260ef847e2ca58",
+  "states": [
+    [
+      "default",
+      "rust"
+    ],
+    [
+      "crash-first",
+      "rust"
+    ],
+    [
+      "crash-second",
+      "ucode"
+    ],
+    [
+      "crash-third",
+      "ucode"
+    ],
+    [
+      "restored",
+      "rust"
+    ],
+    [
+      "explicit",
+      "ucode"
+    ],
+    [
+      "bad-schema",
+      "ucode"
+    ],
+    [
+      "ambiguous",
+      "ucode"
+    ],
+    [
+      "missing",
+      "ucode"
+    ],
+    [
+      "final",
+      "rust"
+    ]
+  ],
+  "log": "7cf3e4517a487212eb23a2687555dc5fbaf603bd7bc71bbb0b10c915cb79c1f6"
+}

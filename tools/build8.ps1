@@ -1,5 +1,5 @@
 # Run in the R8 worktree. No system-wide install and no Cargo registry access.
-param([string]$Python='python')
+param([string]$Python='python',[switch]$NativeOnly)
 $ErrorActionPreference='Stop'
 $env:PATH="$pwd\build\rust\bin;"+$env:PATH+';C:\Program Files\Git\usr\bin'
 $env:MANA_RELEASE='r7'
@@ -22,5 +22,6 @@ foreach ($target in 'native','native-repro') {
     $prior=$hash
     Write-Output $hash
 }
+if ($NativeOnly) {return}
 & $Python tools/hybrid.py
 if ($LASTEXITCODE) {throw 'APK verification failed'}

@@ -1,0 +1,30 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# procd starts this once per attempt. No resident shell, no network commands.
+set -eu
+umask 077
+policy=/etc/mana-events.policy
+attempt=/var/run/mana-events-attempt
+base=/usr/share/mana
+fallback() {
+    echo "mana-events: ucode ($1)" >&2
+    exec /usr/bin/ucode "$base/fallback.ucb"
+}
+test -f "$policy" && test ! -L "$policy" || fallback invalid-policy
+# Canonical two-line policy, compared as bytes. Never evaluate file contents.
+sum=$(sha256sum "$policy") || fallback unreadable-policy
+case "${sum%% *}" in
+    @UCODE@) fallback selected ;;
+    @RUST@) ;;
+    *) fallback invalid-policy ;;
+esac
+test -r /usr/lib/ucode/mana_rust.so && test -r "$base/events.ucb" || fallback missing-engine
+n=0
+if test -e "$attempt"; then
+    read -r n < "$attempt" || fallback invalid-counter
+fi
+case "$n" in
+    0|1) echo $((n+1)) > "$attempt" || fallback unavailable-counter ;;
+    *) fallback exhausted ;;
+esac
+exec /usr/bin/ucode "$base/events.ucb"

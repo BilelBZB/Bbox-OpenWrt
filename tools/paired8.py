@@ -11,15 +11,26 @@ def host():
     if not ctypes.windll.kernel32.GetSystemTimes(*map(ctypes.byref,(a,b,c))):raise OSError()
     return a.value,b.value+c.value
 
-def run(mode,extend=None):
-    data=variant(mode)
-    data['etc/mana-observe']=b'1'
+def run(mode,extend=None,standard=False):
+    if standard:
+        from build10 import policy,edition
+        assert edition=='r10'
+        data=payload()
+        assert 'etc/mana-observe' not in data and data['etc/mana-events.policy']==policy('rust')
+        if mode=='ucode':data['etc/mana-events.policy']=policy('ucode')
+    else:
+        data=variant(mode)
+        data['etc/mana-observe']=b'1'
     data['etc/mana-persistent']=b'3'
     data['etc/rc.local']=P('tests/paired8.sh').read_bytes()
     data['tests/profile.uc']=P('tests/profile.uc').read_bytes().replace(b'i<11',b'i<110').replace(b'if (i)',b'if (i>=10)')
     data['tests/storm.uc']=P('tests/storm.uc').read_bytes()
     label='paired8' if extend is None else 'paired9'
     if extend:extend(data)
+    if standard:
+        label='paired10'
+        check=b'test ! -e /etc/mana-observe\nmana-engine-status | grep -q "active='+mode.encode()+b' "'
+        data['etc/rc.local']=data['etc/rc.local'].replace(b'sleep 4',check+b'\nsleep 4').replace(b'echo CHECKED_R8',check+b'\necho CHECKED_R8')
     target=P('build')/f'{label}-{mode}-{time.time_ns()}.gz'
     image(data,target)
     then=datetime.now(timezone.utc).isoformat()

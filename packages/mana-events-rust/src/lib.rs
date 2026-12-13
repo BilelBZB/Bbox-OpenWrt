@@ -259,8 +259,15 @@ unsafe fn parse(vm: V) -> Option<(usize, i64, i64)> {
         return None;
     }
     // Tiny strings can point into the local tagged value, never return these slices.
-    let g = core::slice::from_raw_parts(_ucv_string_get(&mut group), gl);
-    let r = core::slice::from_raw_parts(_ucv_string_get(&mut reason), rl);
+    let gp = _ucv_string_get(&mut group);
+    let rp = _ucv_string_get(&mut reason);
+    if gp.is_null() || rp.is_null() {
+        return None;
+    }
+    // SAFETY: immutable string arguments stay rooted on the VM stack.
+    // These local V slots (including tagged strings) outlive both slices.
+    let g = core::slice::from_raw_parts(gp, gl);
+    let r = core::slice::from_raw_parts(rp, rl);
     let k = KEYS
         .iter()
         .position(|&(i, s)| GROUPS[i].as_bytes() == g && s.as_bytes() == r)?;
@@ -276,7 +283,11 @@ unsafe fn string(s: &str) -> V {
     ucv_string_new_length(s.as_ptr(), s.len())
 }
 unsafe fn put(o: V, k: &CStr, v: V) {
-    ucv_object_add(o, k.as_ptr(), v);
+    // Only fresh objects and unique keys. Ownership moves into libucode.
+    // Never return a partial snapshot if an insertion failed.
+    if o.is_null() || v.is_null() || !ucv_object_add(o, k.as_ptr(), v) {
+        abort();
+    }
 }
 unsafe fn array<const L: usize>(vm: V, r: &Ring<L>) -> V {
     let a = ucv_array_new(vm);
@@ -298,7 +309,9 @@ unsafe fn array<const L: usize>(vm: V, r: &Ring<L>) -> V {
         put(obj, c"code", ucv_int64_new(f.code));
         put(obj, c"action", string(ACTIONS[f.action]));
         put(obj, c"repeat", ucv_int64_new(f.repeat));
-        ucv_array_push(a, obj);
+        if a.is_null() || ucv_array_push(a, obj).is_null() {
+            abort();
+        }
     }
     a
 }
@@ -328,7 +341,8 @@ unsafe fn report(vm: V, s: &Engine) -> V {
         name[..group.len()].copy_from_slice(group.as_bytes());
         name[group.len()] = b':';
         name[group.len() + 1..group.len() + 1 + reason.len()].copy_from_slice(reason.as_bytes());
-        ucv_object_add(counts, name.as_ptr().cast(), ucv_int64_new(n));
+        let key = CStr::from_bytes_until_nul(&name).expect("bounded counter key");
+        put(counts, key, ucv_int64_new(n));
     }
     put(obj, c"counts", counts);
     put(obj, c"urgent", array(vm, &s.urgent));
