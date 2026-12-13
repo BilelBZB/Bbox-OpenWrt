@@ -17,7 +17,19 @@ case "$1" in
                 json_load "$body" 2>/dev/null || reject E_JSON
                 json_get_keys fields
                 for field in $fields; do
-                    case "$field" in profile|dns|dhcp) ;; *) reject E_FIELD ;; esac
+                    case "$field" in
+                        profile|dns|dhcp) ;;
+                        ubus_rpc_session)
+                            # Metadata added by uhttpd. The ACL is enforced by rpcd.
+                            # Never use this field for authorization or pass it to UCI.
+                            json_get_type kind "$field"
+                            [ "$kind" = string ] || reject E_TYPE
+                            json_get_var sid "$field"
+                            [ "${#sid}" -eq 32 ] || reject E_FIELD
+                            case "$sid" in *[!0-9a-f]*) reject E_FIELD ;; esac
+                            unset sid ;;
+                        *) reject E_FIELD ;;
+                    esac
                 done
                 for field in profile dns dhcp; do
                     json_get_type kind "$field"

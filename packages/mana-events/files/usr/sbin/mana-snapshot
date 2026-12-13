@@ -1,0 +1,10 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Manual export only. No path, transport or mutation selected by the caller.
+set -eu
+[ "$#" -eq 0 ] && [ "$(cat /etc/mana-lab)" = x86-64 ] || exit 64
+data=$(ubus -S -t 2 call mana.events status)
+[ "${#data}" -le 16384 ] || exit 75
+[ "$(jsonfilter -s "$data" -e '@.schema')" = 1 ] || exit 65
+hash=$(printf '%s' "$data" | sha256sum)
+printf '{"schema":1,"sha256":"%s","facts":%s}\n' "${hash%% *}" "$data"

@@ -1,6 +1,6 @@
 from lab import *
 import io,zlib,base64
-pkg=P('artifacts/r3/packages')
+pkg=P('artifacts',edition,'packages')
 pkg.mkdir(exist_ok=True)
 def compiler():
     data=P('cache/static.apk').read_bytes()
@@ -16,7 +16,7 @@ def compiler():
 
 def batch(script,extra,label):
     extra['etc/rc.local']=('exec >/dev/ttyS0 2>&1\necho MANA_START\n(\nset -ex\n'+script+'\n)\necho MANA_EXIT=$?\necho MANA_DONE\n').encode()
-    tmp=P('build',label+'-r3.cpio.gz')
+    tmp=P('build',label+'-'+release+'-'+str(time.time_ns())+'.cpio.gz')
     tmp.parent.mkdir(exist_ok=True)
     image(extra,tmp)
     v=VM(label,target=tmp)
@@ -28,13 +28,15 @@ def batch(script,extra,label):
     finally: v.close()
 
 names={'mana-diagnostics':'ucode jsonfilter','mana-network':'uci rpcd dnsmasq firewall4','luci-app-mana-network':'luci-base mana-network'}
-def build(selected=None,revision="r3"):
-    if revision not in ("r3","r4"):raise ValueError(revision)
-    dest=P("artifacts",revision,"packages")
+if release=='r6':
+    names['mana-events']='ucode ucode-mod-ubus ucode-mod-uloop'
+def build(selected=None,revision=release):
+    if revision not in ("r4","r6"):raise ValueError(revision)
+    dest=P("artifacts",edition if revision==release else revision,"packages")
     dest.mkdir(exist_ok=True,parents=True)
     targets=names if not selected else {name:names[name] for name in selected}
     extra={'builder/apk':compiler()}
-    script="echo 1 >/proc/sys/kernel/printk\ncd /builder\n./apk --version\nucode -h || true\n"
+    script="export SOURCE_DATE_EPOCH=1797120000\necho 1 >/proc/sys/kernel/printk\ncd /builder\n./apk --version\nucode -h || true\n"
     for name,deps in targets.items():
         src=P('packages',name,'files')
         for p in sorted(src.rglob('*')):
@@ -43,6 +45,8 @@ def build(selected=None,revision="r3"):
                 b=p.read_bytes().replace(b'\r\n',b'\n')
                 if b.startswith(b'#!'): script+='sh -n '+name+'/'+rel+'\n'
                 extra['builder/'+name+'/'+rel]=b
+        if name=='mana-events':
+            script+='ucode -c -s -o mana-events/usr/share/mana/events.ucb mana-events/usr/share/mana/events.uc\n'
         if name=='mana-diagnostics':
             script+='ucode -c -s -o mana-diagnostics/usr/share/mana/policy.ucb mana-diagnostics/usr/share/mana/policy.uc\n'
         script+=f"""./apk mkpkg --info name:{name} --info version:0.1.0-{revision} --info arch:noarch --info license:GPL-2.0-only --info 'depends:{deps}' --files {name} -o {name}.apk
@@ -54,7 +58,7 @@ echo
 echo FIN-{name}
 set -x
 """
-    log=batch(script,extra,'compile' if revision=='r3' else 'compile-r4')
+    log=batch(script,extra,'compile-'+revision)
     for n in targets:
         b=bytes.fromhex(log.split('BEGIN-'+n+'\n')[1].split('FIN-'+n)[0])
         if digest(b)+'  '+n+'.apk' not in log: raise ValueError(n)

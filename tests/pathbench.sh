@@ -56,11 +56,19 @@ sleep 1
 ubus send mana.pathbench '{"run":1}'
 sleep 1
 kill -0 "$listener"
+if test -e /etc/mana-observe; then
+    ubus call mana.events status | jsonfilter -e '@.mode' | grep -qx observe
+fi
 echo PATH_LISTEN
 sleep 4
 kill "$listener"
 wait "$listener" || true
 if kill -0 "$listener" 2>/dev/null; then exit 1; fi
+if test -e /etc/mana-observe; then
+    /etc/init.d/mana-events stop
+    sleep 1
+    if ubus list | grep -qx mana.events; then exit 1; fi
+fi
 echo PATH_REMOVED
 sleep 4
 nft list table netdev mana_guard

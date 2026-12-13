@@ -36,6 +36,12 @@ def run():
     launch(f,'rollback')
     assert slots(f.read_bytes())[1][2][2]=='ROLLED_BACK'
     # Test isolated copies, never alter the reference disk.
+    # Replay the precise boundary after PROPOSED and before PENDING.
+    proposed=bytearray(original)
+    _,offset,fields=slots(temp)[0]
+    assert fields[2]=='PROPOSED'
+    proposed[offset:offset+512]=temp[offset:offset+512]
+    assert slots(proposed)[1][2][2]=='PROPOSED'
     corrupt=bytearray(temp)
     corrupt[slots(temp)[1][1]+50]^=1
     interrupted=bytearray(temp)
@@ -50,7 +56,7 @@ def run():
         broken[pos:pos+512]=sector(('MANA3 2 PENDING ' if pos==4096 else 'MANA3 999 PENDING ')+' '.join(fields[3:]))
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
         jobs=[pool.submit(launch,new_disk(data) if data else None,k) for k,data in
-              [('corrupt',corrupt),('cut',interrupted),('schema',foreign),('absent',None),('inconsistent',broken),('duplicate',duplicate)]]
+              [('proposed',proposed),('corrupt',corrupt),('cut',interrupted),('schema',foreign),('absent',None),('inconsistent',broken),('duplicate',duplicate)]]
         for j in jobs:j.result()
     print('PASS T14')
 if __name__=='__main__':run()

@@ -3,7 +3,7 @@ def payload():
     extra={}
     checks=[]
     for n in names:
-        f=pkg/(n+'-0.1.0-r3.apk')
+        f=pkg/(n+'-0.1.0-'+release+'.apk')
         extra['mana/'+f.name]=b=f.read_bytes()
         checks.append(digest(b)+'  '+f.name)
     extra['mana/checks']=('\n'.join(checks)+'\n').encode()
@@ -27,6 +27,9 @@ done
 logread | grep -E 'dnsmasq|ujail|netifd' | tail -20
 echo LAB_FAILED
 """
+    if release=='r6':
+        # Read-only observer is opt-in. The main data path is independent of it.
+        extra['etc/rc.d/S11mana-install']+=b'if test -f /etc/mana-observe; then /etc/init.d/mana-events start; fi\n'
     return extra
 
 def test():

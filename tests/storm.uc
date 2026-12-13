@@ -32,11 +32,20 @@ for (let r=0;r<6;r++) {
     }
     let duration=us()-start;
     sleep(200);
-    let z=state(), times=[];
+    let z=state(), times=[], initial_pending=z.pending;
+    // The emit timestamp is not the last receive timestamp. Keep the 200 ms
+    // sample and measure the remaining drain time on a bounded deadline.
+    let deadline=us()+1000000;
+    while ((z.pending || z.received-a.received<1010) && us()<deadline) {
+        sleep(25);
+        z=state();
+    }
+    let settle=us()-start-duration;
+    check(z.received==z.emitted+z.merged,'unaccounted input');
     for (let f in z.urgent)
         if (f.group=='dhcp' && f.seq>a.received) push(times,f.at-sent[f.code]);
     let received=z.received-a.received, merged=z.merged-a.merged, critical=z.critical-a.critical;
-    print('STORM ',sprintf('%J',{round:r,duration_us:duration,received:received,merged:merged,critical:critical,latency_us:times,ring:length(z.history),priority:length(z.urgent),pending:z.pending}),'\n');
+    print('STORM ',sprintf('%J',{round:r,duration_us:duration,settle_us:settle,first_pending:initial_pending,received:received,merged:merged,critical:critical,latency_us:times,ring:length(z.history),priority:length(z.urgent),pending:z.pending}),'\n');
     check(length(times)==10 && critical==10 && received==1010 && merged>0,'missing events');
     check(length(z.history)<=32 && length(z.urgent)<=16 && z.pending==0,'bound');
 }

@@ -45,7 +45,7 @@ case "$caseid" in
     mana-network apply router 198.18.0.2 local
     test "$(uci get dhcp.lan.ignore)" = 0
     test "$(cat /etc/mana-state/phase)" = PENDING ;;
- rollback|corrupt|cut)
+ rollback|corrupt|cut|proposed)
     bridge
     test "$(cat /etc/mana-state/phase)" = ROLLED_BACK ;;
  absent|schema|inconsistent|duplicate)

@@ -63,6 +63,8 @@ def main(stage="r3"):
         valid=dict(profile='bridge',dns='198.18.0.2',dhcp='off')
         for k,fields in [('extra-key',dict(valid,unexpected=True)),('list',dict(valid,dns=[])),('number',dict(valid,dhcp=1))]:
             cases['malformed-'+k]=json.dumps(fields).encode()
+        if stage=='r6':
+            cases['malformed-session']=json.dumps(dict(valid,ubus_rpc_session='invalid')).encode()
         cases['malformed-size']=json.dumps(dict(valid,profile='z'*2048)).encode()
     extra.update({"cases/" + k: v for k, v in cases.items()})
     extra["etc/security-fixture"] = b"1"

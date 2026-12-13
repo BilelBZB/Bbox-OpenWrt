@@ -10,7 +10,7 @@ from struct import pack
 
 from confinement import verify
 from dhcp6 import AUTH, fixture, packet, request, v6
-from lab import VM, P, digest, image
+from lab import VM, P, digest, image, release, edition
 from recipe import payload
 from wire import Wire, capture, clients, dhcp, ip, tagged, udp
 
@@ -186,6 +186,7 @@ def main():
     started = datetime.now(timezone.utc).isoformat()
     target = P('build/pathbench-'+str(time.time_ns())+'.cpio.gz')
     extra = payload()
+    if release=='r6':extra['etc/mana-observe']=b'1'
     extra['etc/rc.local'] = P('tests/pathbench.sh').read_bytes()
     image(extra, target)
     w = Wire()
@@ -206,7 +207,7 @@ def main():
     assert len(expected) == 12*24 + 20*BATCH*(ROUNDS+1)
     files = [P('tools/pathbench.py'), P('tests/pathbench.sh'), GUARD, target, P(v.log.name),
              P('cache/kernel.bin'), P('cache/root.tar.gz'), P('cache/qemu/qemu-system-x86_64.exe'),
-             *paths, *[P('artifacts/r3/packages')/P(k).name for k in extra if k.endswith('.apk')]]
+             *paths, *[P('artifacts',edition,'packages')/P(k).name for k in extra if k.endswith('.apk')]]
     report.update(status='PASS', command='python -B tools/pathbench.py', started=started,
                   finished=datetime.now(timezone.utc).isoformat(), exit_code=0,
                   hardware_tested=False, flash_allowed=False, synthetic_dhcp=288,

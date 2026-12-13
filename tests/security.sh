@@ -57,8 +57,8 @@ access() {
     [ "$result" = "$4" ]
 }
 step=accounts
-r=$(hexdump -n 24 -e '1/1 "%02x"' /dev/urandom)
-w=$(hexdump -n 24 -e '1/1 "%02x"' /dev/urandom)
+r=$(hexdump -v -n 24 -e '1/1 "%02x"' /dev/urandom)
+w=$(hexdump -v -n 24 -e '1/1 "%02x"' /dev/urandom)
 [ "${#r}" = 48 ] && [ "${#w}" = 48 ] || exit 1
 make_user viewer 2101 "$r" '!mana-network'
 make_user manager 2102 "$w" mana-network
@@ -115,7 +115,7 @@ for n in 1 2 3 4 5; do
         esac
         if test -e /etc/hardened; then
             case "$step" in
-                malformed-extra-key) test "$(jsonfilter -i /tmp/out -e '@.error')" = E_FIELD ;;
+                malformed-extra-key|malformed-session) test "$(jsonfilter -i /tmp/out -e '@.error')" = E_FIELD ;;
                 malformed-size) test "$(jsonfilter -i /tmp/out -e '@.error')" = E_SIZE ;;
                 malformed-list|malformed-number) test "$(jsonfilter -i /tmp/out -e '@.error')" = E_TYPE ;;
             esac

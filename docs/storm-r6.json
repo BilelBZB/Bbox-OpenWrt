@@ -1,0 +1,143 @@
+{
+  "command": "python tools/storm.py",
+  "exit_code": 0,
+  "sha256": "f0e700bc5d0e9f3fda82c9d1c5602f0e7c5b0068233e64da3a63401e8dc1a829",
+  "observer": "d422d745891e78e3568199338facf96df9370b8106152e43fa156f087087713d",
+  "guest": "TCG x86/64 384 MiB 1 vCPU",
+  "warmup": 1,
+  "requested_rate": 1000,
+  "rows": [
+    {
+      "round": 1,
+      "duration_us": 1002038,
+      "settle_us": 209232,
+      "first_pending": 0,
+      "received": 1010,
+      "merged": 979,
+      "critical": 10,
+      "latency_us": [
+        17100,
+        26001,
+        37763,
+        46593,
+        45083,
+        45221,
+        34104,
+        62747,
+        79983,
+        68182
+      ],
+      "ring": 32,
+      "priority": 16,
+      "pending": 0
+    },
+    {
+      "round": 2,
+      "duration_us": 998291,
+      "settle_us": 207364,
+      "first_pending": 0,
+      "received": 1010,
+      "merged": 978,
+      "critical": 10,
+      "latency_us": [
+        6349,
+        6926,
+        1846,
+        1640,
+        2038,
+        3091,
+        2064,
+        2480,
+        2765,
+        1045
+      ],
+      "ring": 32,
+      "priority": 16,
+      "pending": 0
+    },
+    {
+      "round": 3,
+      "duration_us": 998994,
+      "settle_us": 206915,
+      "first_pending": 0,
+      "received": 1010,
+      "merged": 978,
+      "critical": 10,
+      "latency_us": [
+        1055,
+        4798,
+        1546,
+        1375,
+        641,
+        1233,
+        1417,
+        1515,
+        663,
+        1130
+      ],
+      "ring": 32,
+      "priority": 16,
+      "pending": 0
+    },
+    {
+      "round": 4,
+      "duration_us": 997902,
+      "settle_us": 205377,
+      "first_pending": 0,
+      "received": 1010,
+      "merged": 980,
+      "critical": 10,
+      "latency_us": [
+        1249,
+        2260,
+        1562,
+        697,
+        1059,
+        1365,
+        988,
+        592,
+        1671,
+        1404
+      ],
+      "ring": 32,
+      "priority": 16,
+      "pending": 0
+    },
+    {
+      "round": 5,
+      "duration_us": 999656,
+      "settle_us": 207346,
+      "first_pending": 0,
+      "received": 1010,
+      "merged": 979,
+      "critical": 10,
+      "latency_us": [
+        1746,
+        743,
+        1772,
+        8339,
+        707,
+        1409,
+        2520,
+        4229,
+        3597,
+        1450
+      ],
+      "ring": 32,
+      "priority": 16,
+      "pending": 0
+    }
+  ],
+  "rss_kib": [
+    1204,
+    1308
+  ],
+  "latency_us": {
+    "n": 50,
+    "median": 1759.0,
+    "p95": 62747,
+    "p99": 79983,
+    "variance": 381776051.3764
+  },
+  "snapshot_bytes": 7253
+}

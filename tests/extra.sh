@@ -14,12 +14,12 @@ allowed() {
 [ "$(allowed "$anon" apply)" = false ]
 [ "$(allowed "$anon" status)" = false ]
 echo PASS anonymous-denied
-p=$(hexdump -n 24 -e '1/1 "%02x"' /dev/urandom)
-[ "${#p}" -eq 48 ]
-printf '%s\n%s\n' "$p" "$p" | passwd root >/dev/null 2>&1
+p=$(hexdump -v -n 24 -e '1/1 "%02x"' /dev/urandom)
+[ "${#p}" -eq 48 ] || { echo BAD_RANDOM_LENGTH; exit 1; }
+printf '%s\n%s\n' "$p" "$p" | passwd root >/dev/null 2>&1 || { echo PASSWORD_SETUP_FAILED; exit 1; }
 id=$(ubus call session login "{\"username\":\"root\",\"password\":\"$p\"}" | jsonfilter -e '@.ubus_rpc_session')
 unset p
-[ -n "$id" ]
+[ "${#id}" = 32 ] || { echo LOGIN_FAILED; exit 1; }
 [ "$(allowed "$id" apply)" = true ]
 [ "$(allowed "$id" status)" = true ]
 unset id

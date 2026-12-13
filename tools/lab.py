@@ -1,7 +1,11 @@
 """Assemble a newc ramdisk and boot it without host networking."""
 from pathlib import Path as P
 import tarfile, gzip, stat, subprocess, threading, time, sys, re, hashlib, queue
-out=P("artifacts/r3/lab")
+import os
+release=os.environ.get('MANA_RELEASE','r3')
+if release not in ('r3','r6'):raise ValueError('unsupported lab release')
+edition='r6-final' if release=='r6' and os.getenv('MANA_CANDIDATE')=='2' else release
+out=P("artifacts",edition,"lab")
 out.mkdir(parents=True,exist_ok=True)
 ram=out/"NON-INSTALLABLE-SUR-BBOX.cpio.gz"
 kernel=out/"kernel.bin"

@@ -3,7 +3,6 @@
 'use strict';
 let loop = require('uloop');
 let ubus = require('ubus');
-let fs = require('fs');
 function us() { let t=clock(true); return t[0]*1000000+int(t[1]/1000); }
 let groups = {
     dns: ['ok','timeout','refused','servfail','nxdomain','unknown'],
@@ -13,7 +12,7 @@ let groups = {
     service: ['ok','stop','failed','unknown']
 };
 let seq=0, critical=0, rejected=0, merged=0, emitted=0, overwritten=0;
-let ring=[], urgent=[], waiting={}, incidents={}, counts={}, latency=[];
+let ring=[], urgent=[], waiting={}, incidents={}, counts={};
 let timer, scheduled=false;
 function logfact(f, high) {
     let list=high ? urgent : ring;
@@ -39,8 +38,8 @@ function observe(x,now) {
     let id=g+':'+reason;
     counts[id]=(counts[id] ?? 0)+1;
     let state=incidents[g];
-    if (!state || reason=='ok') {
-        state={id:seq,first:now,tries:0,next:now+3000000,open:false};
+    if (!state || state.healthy!=(reason=='ok')) {
+        state={healthy:reason=='ok',id:seq,first:now,tries:0,next:now+3000000,open:false};
         incidents[g]=state;
     }
     // A diagnostic budget only. No command, DNS substitution, restart or UCI write.
@@ -72,7 +71,7 @@ function observe(x,now) {
 function status() {
     return {schema:1,mode:'observe',received:seq,rejected:rejected,critical:critical,emitted:emitted,
         merged:merged,overwritten:overwritten,pending:length(keys(waiting)),counts:counts,urgent:urgent,
-        history:ring,latency_us:latency};
+        history:ring};
 }
 loop.init();
 let bus=ubus.connect();
