@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-13",
+  "firmware_commit": "ea62b9494b52597122d6faf1df11cc1594432d93",
+  "test_sources": "313267f3440b56baa5da7485f5f2bc0677060f27",
+  "environment": "Windows 11 x64, Python 3.12.14, Node 22.21.1, QEMU TCG 384 MiB, OpenWrt 25.12.6 x86/64, 0.1.0-r2",
+  "hardware_tested": false,
+  "flash_allowed": false,
+  "checks": [
+    {
+      "id": "T01",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python -m unittest discover -s hardware -v",
+      "exit_code": 0,
+      "expected": "Bloquer la construction matérielle",
+      "observed": "Valeurs inconnues préservées, refus même si les preuves synthétiques sont complètes",
+      "limits": "Aucun boot testé",
+      "local_log": "reports/hardware-r2.log",
+      "log_sha256": "9b88d1756fa0fcb4070655e5095b5d0cef5d02b0619417fcedaf3d7992a6abcf"
+    },
+    {
+      "id": "T02",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python -m unittest discover -s hardware -v",
+      "exit_code": 0,
+      "expected": "Refuser une autre cible",
+      "observed": "Cinq divergences d’identité refusées",
+      "limits": "Cibles synthétiques",
+      "local_log": "reports/hardware-r2.log",
+      "log_sha256": "9b88d1756fa0fcb4070655e5095b5d0cef5d02b0619417fcedaf3d7992a6abcf"
+    },
+    {
+      "id": "T03",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/recipe.py",
+      "exit_code": 0,
+      "expected": "Rejeter les entrées invalides",
+      "observed": "Rejets et empreintes des trois configurations identiques",
+      "limits": "Choix restreints au banc",
+      "local_log": "reports/backend-1797119876931514700.log",
+      "log_sha256": "e7fc8aa436d9c53eb02452116df41f033529eba63b579406b867cbd8c2b5d1bb"
+    },
+    {
+      "id": "T04",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/recipe.py",
+      "exit_code": 0,
+      "expected": "Réappliquer sans effet de bord",
+      "observed": "Empreintes et PID dnsmasq inchangés",
+      "limits": "Même profil pont",
+      "local_log": "reports/backend-1797119876931514700.log",
+      "log_sha256": "e7fc8aa436d9c53eb02452116df41f033529eba63b579406b867cbd8c2b5d1bb"
+    },
+    {
+      "id": "T05",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/recipe.py",
+      "exit_code": 0,
+      "expected": "Détecter une collision",
+      "observed": "Refus de l’adresse de gestion comme DNS",
+      "limits": "Pas de découverte des réseaux externes",
+      "local_log": "reports/backend-1797119876931514700.log",
+      "log_sha256": "e7fc8aa436d9c53eb02452116df41f033529eba63b579406b867cbd8c2b5d1bb"
+    },
+    {
+      "id": "T06",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/wire.py",
+      "exit_code": 0,
+      "expected": "Couper le serveur DHCPv4",
+      "observed": "Après transition et restart, zéro réponse locale observée sur DISCOVER, REQUEST, renouvellement et rebinding",
+      "limits": "Fenêtre de trois secondes après envois, pas un test sur radio",
+      "local_log": "reports/wire-1797119873048758000.log",
+      "log_sha256": "1150487ea2a918295b073ad81c1fd87c0d9ffd64c99c8dc86e3323890910d2d1"
+    },
+    {
+      "id": "T07",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/wire.py",
+      "exit_code": 0,
+      "expected": "Attribuer et renouveler les baux",
+      "observed": "Deux séquences DORA, deux ACK de renouvellement, ACK externe transporté ensuite en pont",
+      "limits": "Serveur dnsmasq local puis réponse externe synthétique",
+      "local_log": "reports/wire-1797119873048758000.log",
+      "log_sha256": "1150487ea2a918295b073ad81c1fd87c0d9ffd64c99c8dc86e3323890910d2d1"
+    },
+    {
+      "id": "T08",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/wire.py",
+      "exit_code": 0,
+      "expected": "Filtrer les NAK indésirables",
+      "observed": "Deux compteurs de rejet à un et un ACK légitime accepté",
+      "limits": "Non tagué, ports contrôlés, sans accélération",
+      "local_log": "reports/wire-1797119873048758000.log",
+      "log_sha256": "1150487ea2a918295b073ad81c1fd87c0d9ffd64c99c8dc86e3323890910d2d1"
+    },
+    {
+      "id": "T09",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/wire.py",
+      "exit_code": 0,
+      "expected": "Résoudre via un DNS externe",
+      "observed": "Question TXT relayée, réponse synthétique revenue au client",
+      "limits": "Pas de serveur AdGuard réel",
+      "local_log": "reports/wire-1797119873048758000.log",
+      "log_sha256": "1150487ea2a918295b073ad81c1fd87c0d9ffd64c99c8dc86e3323890910d2d1"
+    },
+    {
+      "id": "T10",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/recipe.py",
+      "exit_code": 0,
+      "expected": "Distinguer les causes DNS",
+      "observed": "Sept catégories injectées, aucun contournement du filtrage",
+      "limits": "Politique ucode, pas une panne amont réelle",
+      "local_log": "reports/backend-1797119876931514700.log",
+      "log_sha256": "e7fc8aa436d9c53eb02452116df41f033529eba63b579406b867cbd8c2b5d1bb"
+    },
+    {
+      "id": "T11",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/segments.py",
+      "exit_code": 0,
+      "expected": "Préserver NDP sans annonce RA",
+      "observed": "Deux réponses NA et zéro RA après sollicitations, aucune réponse DHCPv6 spontanée observée dans le test pont",
+      "limits": "Pas de délégation ni de sollicitation DHCPv6 active",
+      "local_log": "reports/segments-1797119966949393600.log",
+      "log_sha256": "c88a62c4c1ed193a2ff27db7d2bf9e991e61d0d0e7f90b49110c06b266880815"
+    },
+    {
+      "id": "T12",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/segments.py",
+      "exit_code": 0,
+      "expected": "Isoler invités et objets",
+      "observed": "Deux rejets IPv4 et deux IPv6, aucun des quatre datagrammes reçu de l’autre côté",
+      "limits": "VLAN 20 et 30, variante autonome",
+      "local_log": "reports/segments-1797119966949393600.log",
+      "log_sha256": "c88a62c4c1ed193a2ff27db7d2bf9e991e61d0d0e7f90b49110c06b266880815"
+    },
+    {
+      "id": "T13",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/recipe.py",
+      "exit_code": 0,
+      "expected": "Restaurer après perte du client",
+      "observed": "Échéance accélérée et redémarrage du superviseur, retour aux empreintes initiales",
+      "limits": "Pas de coupure électrique",
+      "local_log": "reports/backend-1797119876931514700.log",
+      "log_sha256": "e7fc8aa436d9c53eb02452116df41f033529eba63b579406b867cbd8c2b5d1bb"
+    },
+    {
+      "id": "T14",
+      "status": "BLOCKED",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/recipe.py",
+      "exit_code": 0,
+      "expected": "Retrouver les paramètres sûrs",
+      "observed": "Démarrage à froid en lab, DHCP local, WPS et adoption désactivés",
+      "limits": "Le stockage RAM ne conserve pas un profil confirmé entre deux démarrages",
+      "local_log": "reports/backend-1797119876931514700.log",
+      "log_sha256": "e7fc8aa436d9c53eb02452116df41f033529eba63b579406b867cbd8c2b5d1bb",
+      "reason": "Démarrage sûr validé. Persistance du profil modifié impossible sur la racine volatile actuelle."
+    },
+    {
+      "id": "T15",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/wire.py",
+      "exit_code": 0,
+      "expected": "Transporter deux clients",
+      "observed": "Deux adresses MAC distinctes traversent le pont Ethernet",
+      "limits": "Pas de WDS",
+      "local_log": "reports/wire-1797119873048758000.log",
+      "log_sha256": "1150487ea2a918295b073ad81c1fd87c0d9ffd64c99c8dc86e3323890910d2d1"
+    },
+    {
+      "id": "T16",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/recipe.py",
+      "exit_code": 0,
+      "expected": "Éviter le NAT implicite",
+      "observed": "Pont déclaré avec deux ports et masquage WAN à zéro",
+      "limits": "Vérification UCI, aucun raccordement Internet",
+      "local_log": "reports/backend-1797119876931514700.log",
+      "log_sha256": "e7fc8aa436d9c53eb02452116df41f033529eba63b579406b867cbd8c2b5d1bb"
+    },
+    {
+      "id": "T17",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python -m unittest discover -s hardware -v",
+      "exit_code": 0,
+      "expected": "Interdire la radio sans preuve",
+      "observed": "Quatre tests du modèle et six profils refusés dans le backend",
+      "limits": "Aucune radio matérielle",
+      "local_log": "reports/hardware-r2.log",
+      "log_sha256": "9b88d1756fa0fcb4070655e5095b5d0cef5d02b0619417fcedaf3d7992a6abcf"
+    },
+    {
+      "id": "T18",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/recipe.py",
+      "exit_code": 0,
+      "expected": "Borner les reconnexions",
+      "observed": "Délais 1, 2, 4, 8, 16, 32 secondes puis arrêt",
+      "limits": "Décision sur événement synthétique, pas de reconnexion physique",
+      "local_log": "reports/backend-1797119876931514700.log",
+      "log_sha256": "e7fc8aa436d9c53eb02452116df41f033529eba63b579406b867cbd8c2b5d1bb"
+    },
+    {
+      "id": "T19",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/extra.py",
+      "exit_code": 0,
+      "expected": "Configurer la discipline de file",
+      "observed": "CAKE installé et lu à 20 Mbit/s sur br-mana, entrées invalides refusées par ucode",
+      "limits": "Pas de test de débit sous charge",
+      "local_log": "reports/extra-1797119936360697400.log",
+      "log_sha256": "22f8ac29b4f6632592981260cce34cd500aefb4ff3cd7f93b692c9820dd63fc7"
+    },
+    {
+      "id": "T20",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/extra.py",
+      "exit_code": 0,
+      "expected": "Refuser la gestion anonyme",
+      "observed": "HTTP 403 et formulaire, ACL refusée en anonyme et autorisée après login éphémère",
+      "limits": "Administration interne à la VM",
+      "local_log": "reports/extra-1797119936360697400.log",
+      "log_sha256": "22f8ac29b4f6632592981260cce34cd500aefb4ff3cd7f93b692c9820dd63fc7"
+    },
+    {
+      "id": "T21",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/recipe.py",
+      "exit_code": 0,
+      "expected": "Restauration et contrôle du schéma",
+      "observed": "Restauration, annulation, refus du schéma 2, export de compteurs",
+      "limits": "Sauvegarde UCI volatile, pas un dump",
+      "local_log": "reports/backend-1797119876931514700.log",
+      "log_sha256": "e7fc8aa436d9c53eb02452116df41f033529eba63b579406b867cbd8c2b5d1bb"
+    },
+    {
+      "id": "T22",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python -m unittest discover -s hardware -v",
+      "exit_code": 0,
+      "expected": "Refuser les faux manifestes",
+      "observed": "Contrôle sur archive officielle et altérations synthétiques",
+      "limits": "Pas de chaîne de signature constructeur",
+      "local_log": "reports/hardware-r2.log",
+      "log_sha256": "9b88d1756fa0fcb4070655e5095b5d0cef5d02b0619417fcedaf3d7992a6abcf"
+    },
+    {
+      "id": "T23",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "node --test tests/ui.test.js",
+      "exit_code": 0,
+      "expected": "Piloter les transitions dans LuCI",
+      "observed": "Six tests Node réussis et empreinte JS servie conforme, HTTP et RPC testés en VM",
+      "limits": "DOM et transports simulés dans Node, pas de navigateur bout en bout",
+      "local_log": "reports/ui.tap",
+      "log_sha256": "be4f27af1f8d1459e706df45da10ad4a86cd9d826a4c3a5248c775c80be3b4b4"
+    },
+    {
+      "id": "T24",
+      "status": "PASS",
+      "scope": "assertions documentées uniquement",
+      "command": "python tools/confinement.py",
+      "exit_code": 0,
+      "expected": "Confiner les interfaces",
+      "observed": "Six commandes QEMU et écoute uhttpd conformes, quatre variantes négatives rejetées",
+      "limits": "Revue des commandes enregistrées et des écoutes invitées",
+      "local_log": "reports/confinement-r2.log",
+      "log_sha256": "f2ec19c623b45eb2c2a67dfc6d235fb2ca143604b4e1e4e8c455ba479cdcead2"
+    }
+  ],
+  "additional": [
+    {
+      "id": "T11-DHCPv6",
+      "status": "SKIPPED",
+      "reason": "Pas de client DHCPv6 actif dans le générateur"
+    },
+    {
+      "id": "T19-load",
+      "status": "SKIPPED",
+      "reason": "Pas de générateur de charge soutenue dans cette recette"
+    },
+    {
+      "id": "T23-browser",
+      "status": "SKIPPED",
+      "reason": "Aucune redirection HTTP de la VM vers le poste"
+    },
+    {
+      "id": "Bbox",
+      "status": "BLOCKED",
+      "reason": "Carte non reçue, BSP et récupération non établis"
+    }
+  ],
+  "verified_outputs": {
+    "kernel.bin": "8f70595f3a6eec3112e007450a1a600153904deffa52ab368712342583cb387c",
+    "NON-INSTALLABLE-SUR-BBOX.cpio.gz": "4a107c92bd3f6254fe75d0b3897c8b797f4397775d7ce149391c72833652c93b",
+    "luci-app-mana-network-0.1.0-r2.apk": "72194f13503f67636fae6f2e6512aa9568d0d9a71855bb430dec6d65240ed0cd",
+    "mana-diagnostics-0.1.0-r2.apk": "0dc78eeb391ec84423833f00702a96af32366f9e3860ef4c68195814470bdcfa",
+    "mana-network-0.1.0-r2.apk": "bcf90b5610ccb03f342c121ca7098637cb6b1f53c2509c741cf3a5c2eecf503e"
+  },
+  "sources_sha256": "f7bed5177ab652764f83ccd62355dd26d298bd3cdd7d8431f0fe0a873328b226"
+}

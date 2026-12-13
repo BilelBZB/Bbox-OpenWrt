@@ -31,3 +31,6 @@ tc qdisc replace dev br-mana root cake bandwidth 20mbit
 tc -s qdisc show dev br-mana
 tc qdisc show dev br-mana | grep -q cake
 echo PASS T19-CAKE
+
+# Extract package-declared versions and licenses without contributor metadata.
+awk '/^P:/{keep=($0 ~ /^P:(kmod-(sched-cake|sched-core|nft-netdev)|libbpf1|libelf1|tc-tiny)$/)} keep && /^[PVL]:/{print "LICENSE_META",$0}' /lib/apk/db/installed
