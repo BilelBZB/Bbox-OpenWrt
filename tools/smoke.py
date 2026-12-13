@@ -6,7 +6,7 @@ try:
     log=v.wait(b'LAB_READY',240)
     if '"ok": true' not in log or '"transaction": "CONFIRMED"' not in log or '"dhcp": "off"' not in log:
         raise RuntimeError(log[-500:])
-    if edition in ('r10','r11'):
+    if edition in ('r10','r11','r12'):
         assert 'mana-events active=rust pid=' in log and 'OBSERVER_READY' in log
     print(log[-500:])
 finally: v.close()

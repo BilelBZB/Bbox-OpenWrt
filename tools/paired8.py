@@ -11,10 +11,10 @@ def host():
     if not ctypes.windll.kernel32.GetSystemTimes(*map(ctypes.byref,(a,b,c))):raise OSError()
     return a.value,b.value+c.value
 
-def run(mode,extend=None,standard=False):
+def run(mode,extend=None,standard=False,preflight=None):
     if standard:
         from build10 import policy,edition
-        assert edition in ('r10','r11')
+        assert edition in ('r10','r11','r12')
         data=payload()
         assert 'etc/mana-observe' not in data and data['etc/mana-events.policy']==policy('rust')
         if mode=='ucode':data['etc/mana-events.policy']=policy('ucode')
@@ -28,7 +28,7 @@ def run(mode,extend=None,standard=False):
     label='paired8' if extend is None else 'paired9'
     if extend:extend(data)
     if standard:
-        label='paired11' if edition=='r11' else 'paired10'
+        label='paired'+edition[1:]
         check=b'test ! -e /etc/mana-observe\nmana-engine-status | grep -q "active='+mode.encode()+b' "'
         data['etc/rc.local']=data['etc/rc.local'].replace(b'sleep 4',check+b'\nsleep 4').replace(b'echo CHECKED_R8',check+b'\necho CHECKED_R8')
     target=P('build')/f'{label}-{mode}-{time.time_ns()}.gz'
@@ -36,13 +36,19 @@ def run(mode,extend=None,standard=False):
     then=datetime.now(timezone.utc).isoformat()
     idle,total=host()
     start_ns=time.monotonic_ns()
-    vm=VM(label+'-'+mode,attach(new_disk()),target)
+    monitor=None
+    if standard and edition=='r12':
+        from host12 import Monitor
+        monitor=Monitor()
+    vm=VM(label+'-'+mode,attach(new_disk()),target,monitor=monitor)
     try:
         verify(P(vm.log.name).read_text(errors='replace').splitlines()[0])
         s=vm.wait(b'END_R8',420)
     finally:
-        if standard and edition=='r11':
+        if standard and edition in ('r11','r12'):
             times=[ctypes.c_ulonglong() for _ in range(4)]
+            cycles=ctypes.c_ulonglong()
+            have_cycles=ctypes.windll.kernel32.QueryProcessCycleTime(ctypes.c_void_p(int(vm.p._handle)),ctypes.byref(cycles))
             ok=ctypes.windll.kernel32.GetProcessTimes(ctypes.c_void_p(int(vm.p._handle)),*map(ctypes.byref,times))
         vm.close()
     end_ns=time.monotonic_ns()
@@ -67,10 +73,16 @@ def run(mode,extend=None,standard=False):
         load_cpu_pct=busy[-1],rss=list(map(int,re.findall(r'VmRSS:\s*(\d+)',s))),
         peak=list(map(int,re.findall(r'VmHWM:\s*(\d+)',s))),rpc_us=rpc,storms=storms,warmup=warmup,
         latency=summary([x for r in storms for x in r['latency_us']]),rpc=summary(rpc))
-    if standard and edition=='r11':
+    if standard and edition in ('r11','r12'):
         assert ok
         row.update(qemu_kernel_us=times[2].value//10,qemu_user_us=times[3].value//10,
                    host_start_ns=start_ns,host_end_ns=end_ns)
+    if monitor:
+        row['preflight_pct']=preflight
+        row['host']=monitor.report()
+        row['qemu_cycles']=cycles.value if have_cycles else None
+        row['apks']={P(k).name:digest(v) for k,v in data.items() if k.endswith('.apk')}
+        row['schedstat']=next([int(x) for x in l.split()] for l in s.splitlines() if re.fullmatch(r'\d+ +\d+ +\d+ *',l))
     if extend:extend(row,s)
     assert len(row['rss'])==len(row['peak'])==(3 if extend else 2)
     P(vm.log.name).with_suffix('.json').write_text(json.dumps(row))

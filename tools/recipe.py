@@ -5,8 +5,8 @@ def payload():
     for n in names:
         rev=edition if edition in ('r8','r9','r10') and n=='mana-events' else release
         version='0.1.1' if rev=='r10' else '0.1.0'
-        if edition=='r11' and n in ('mana-events','mana-network'):
-            version,rev='0.1.0','r11'
+        if edition in ('r11','r12') and n in ('mana-events','mana-network'):
+            version,rev='0.1.0',edition
         f=pkg/(n+'-'+version+'-'+rev+'.apk')
         extra['mana/'+f.name]=b=f.read_bytes()
         checks.append(digest(b)+'  '+f.name)
@@ -31,7 +31,7 @@ done
 logread | grep -E 'dnsmasq|ujail|netifd' | tail -20
 echo LAB_FAILED
 """
-    if edition in ('r10','r11'):
+    if edition in ('r10','r11','r12'):
         from build10 import policy
         extra['etc/mana-events.policy']=policy('rust')
         extra['etc/rc.d/S11mana-install']+=b'/etc/init.d/mana-events start || echo OBSERVER_UNAVAILABLE >/dev/ttyS0\n'

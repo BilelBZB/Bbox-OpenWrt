@@ -31,8 +31,8 @@ names={'mana-diagnostics':'ucode jsonfilter','mana-network':'uci rpcd dnsmasq fi
 if release in ('r6','r7'):
     names['mana-events']='ucode ucode-mod-ubus ucode-mod-uloop'
 def build(selected=None,revision=release):
-    if revision not in ("r4","r6","r7","r11"):raise ValueError(revision)
-    dest=P("artifacts",edition if revision==release or revision=="r11" else revision,"packages")
+    if revision not in ("r4","r6","r7","r11","r12"):raise ValueError(revision)
+    dest=P("artifacts",edition if revision==release or revision in ("r11","r12") else revision,"packages")
     dest.mkdir(exist_ok=True,parents=True)
     targets=names if not selected else {name:names[name] for name in selected}
     extra={'builder/apk':compiler()}
@@ -63,7 +63,7 @@ set -x
         b=bytes.fromhex(log.split('BEGIN-'+n+'\n')[1].split('FIN-'+n)[0])
         if digest(b)+'  '+n+'.apk' not in log: raise ValueError(n)
         path=dest/(n+'-0.1.0-'+revision+'.apk')
-        if revision=='r11' and path.exists():
+        if revision in ('r11','r12') and path.exists():
             if path.read_bytes()!=b:raise ValueError('non-reproducible '+n)
         else:path.write_bytes(b)
 if __name__=='__main__': build(sys.argv[1:])

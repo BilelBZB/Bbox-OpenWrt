@@ -47,7 +47,7 @@ def direct(ref,candidate,mode,rev):
         previous.extend(r for r in history if r['exit_code'])
         row=history[-1]
         assert row['command']==control['command'],name
-        if rev in ('10','11'):assert row['policy']=='rust'
+        if rev in ('10','11','12'):assert row['policy']=='rust'
         else:assert row['observe_requested']==(name not in 'fetch trust hardware state ui recipe smoke integrity observer_ab confinement'.split()),name
         text=evidence(name,row)
         assert control['marker'] in text,name
