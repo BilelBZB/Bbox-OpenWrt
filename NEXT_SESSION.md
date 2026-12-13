@@ -1,41 +1,44 @@
-# Reprendre le chantier sans repartir de zéro
+# Reprendre la r3 sans reconstruire le banc
 
-Lire [STATUS](STATUS.md), [l’architecture](docs/architecture.md), [le journal de correction](reports/session.md) et [les limites par essai](reports/tests.json). Réutiliser le worktree dev/bbox-wifi7-custom et cache/. Contrôler les processus concurrents, git worktree list, git status, git remote -v et l’espace libre avant de construire. Aucun nettoyage automatique.
+Lire [STATUS](STATUS.md), [l’architecture](docs/architecture.md), [le journal](reports/session.md) et [les limites par scénario](reports/tests.json). Vérifier les sessions Codex, les processus Git, QEMU et de compilation, l’espace libre, les worktrees et les changements locaux. Conserver les caches, les disques virtuels, les preuves et les sorties r2 et r3. Worktree unique sur `dev/bbox-wifi7-custom`, origin personnel et upstream OpenWrt. Le projet est un dépôt d’intégration.
 
-## Poste déjà préparé
+## Relancer la livraison locale
 
-Ouvrir PowerShell à la racine du dépôt. Le projet utilise Python 3.12 standard et Node 22. Si python pointe vers le Microsoft Store, utiliser le chemin indiqué dans hardware/evidence.md. Pour redémarrer exactement la livraison déjà produite localement, sans téléchargement ni compilation, utiliser ces commandes.
+Dans PowerShell à la racine du dépôt, contrôler d’abord les empreintes des trois APK, du noyau et de la racine. Le démarrage suivant utilise le ramdisk livré sans NIC et un nouveau fichier virtuel de 1 Mio.
 
 ```powershell
 $py="$HOME\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
 & $py tools/manifest.py
-if ($LASTEXITCODE) {throw "Empreinte différente, interrompre la recette"}
+if ($LASTEXITCODE) {throw "Empreinte différente"}
 & $py tools/smoke.py
 ```
 
-Le dernier script démarre le noyau et le ramdisk sans NIC, attend LAB_READY puis ferme cette seule VM. Les fichiers sont dans artifacts/lab/ et artifacts/packages/. Ne pas les utiliser sur une Bbox. Les captures PCAP, originaux, clés et sauvegardes ne sont jamais destinés au dépôt.
+[La recette T14](docs/persistence.md) réutilise automatiquement le même disque pour ses redémarrages. Pour une reprise manuelle du banc sans modifier la preuve d’origine, passer une copie via `new_disk(original.read_bytes())` puis `attach(copie)` dans une VM de test. Utiliser uniquement un fichier produit par le banc. Ne jamais associer de disque physique.
 
-## Depuis les sources publiques
+## Reconstruction et tests
 
-Sur Windows x64, vérifier sources.lock et tools/prepare.ps1. Ce dernier récupère les entrées absentes et extrait QEMU localement. Un index de paquets amont peut évoluer. En cas de somme différente, conserver les sources précédentes, obtenir la révision vérifiée ou ouvrir une mise à jour distincte du verrou. Ne pas remplacer les contrôles d'intégrité par une acceptation automatique.
+Windows x64, Python 3.12 sans optimisation, Node 22 et [prérequis du navigateur](tests/browser.md). Réutiliser cache/. Sur un poste vierge, lire sources.lock et tools/prepare.ps1 avant la préparation. Un index distant peut évoluer. En cas d’écart, retrouver la copie validée ou réviser le verrou séparément avec vérification de provenance et nouvelle recette complète.
 
 ```powershell
 $py="python"
 .\tools\prepare.ps1 -Python $py
-& $py -m unittest discover -s hardware -v
-node --test tests/ui.test.js
-foreach ($step in 'build','recipe','smoke','wire','segments','extra','confinement') {
-    & $py "tools/$step.py"
-    if ($LASTEXITCODE) {throw "Échec de $step"}
-}
+if ($LASTEXITCODE) {throw "Préparation"}
+& $py tools/provenance.py
+if ($LASTEXITCODE) {throw "Provenance"}
+& $py tools/run_case.py hardware state ui fetch build
+if ($LASTEXITCODE) {throw "Construction"}
+& $py tools/run_case.py recipe smoke persistence wire dhcp6 segments extra cake browser confinement
+if ($LASTEXITCODE) {throw "Examiner les journaux run-*"}
 ```
 
-Exécuter sans optimisation Python pour conserver les assertions. Les scripts sont conçus pour une exécution séquentielle. build produit les APK, recipe assemble l'image de référence et teste une variante instrumentée. smoke teste l'image exacte. wire et segments utilisent des clients Ethernet synthétiques sur sockets locales. extra contrôle les ACL et CAKE. confinement analyse les arguments QEMU et l'écoute HTTP. Les scripts de test peuvent régénérer les sorties de la même version. Conserver les preuves originales et changer le numéro de révision avant de modifier les paquets. Les empreintes de build peuvent varier. manifest.py refuse d’attribuer l'ancienne recette à un build différent.
+Exécuter en série. Les essais créent des journaux horodatés et des fichiers de retour JSON dans reports/. build produit les APK locaux, recipe assemble l’image et teste une variante instrumentée. Le contrôle final examine les commandes QEMU r3 enregistrées et l’écoute HTTP du backend. Le rapport de livraison est un instantané relu, aucune recette ne le remplace automatiquement. Les APK peuvent contenir des horodatages différents. Avant une nouvelle construction dans le même worktree, préserver artifacts/r3/ et choisir une nouvelle révision pour toute évolution des paquets. Ne jamais attribuer l’ancien rapport à de nouveaux binaires.
 
-## Prochaines étapes techniques
+Sur le poste qui conserve les preuves originales, `python tools/check_evidence.py` compare les empreintes des journaux, captures, mesures et dépendances à la recette. Ces fichiers restent exclus de Git.
 
-1. T14 doit conserver uniquement les fichiers UCI validés et l’état transactionnel sur un support virtuel dédié. Tester l’expiration sur changement de boot_id et le retour à un profil confirmé après deux démarrages. La livraison actuelle démarre de façon éphémère.
-2. Ajouter un client DHCPv6 actif et des cas de garde DHCP tagués, une charge mesurée sur la file CAKE, puis le parcours LuCI complet avec session éphémère. Intégrer les profils optionnels uniquement avec les dépendances requises.
-3. À réception, suivre [la procédure matérielle](hardware/reception-materiel.md). Aucun paramètre de carte ne doit être déduit du x86. Exiger une preuve de l’identité et une récupération avant toute nouvelle phase d’écriture.
+Pour reproduire le dernier correctif sans remplacer les APK réseau et diagnostic, exécuter `python tools/build.py luci-app-mana-network` puis rejouer recipe, smoke, browser et confinement. Le [registre des dépendances](docs/provenance.md) détaille les licences. Après revue des résultats et actualisation des empreintes, `python tools/delivery.py` crée une archive locale de laboratoire et vérifie chaque entrée. Les sources doivent être commitées et auditées. Ne jamais joindre cette archive à une publication GitHub.
 
-Avant publication, contrôler les chemins et le diff, commiter localement et lancer `python tools/audit.py`. Vérifier à nouveau les workflows et la destination. Ne pousser que la branche de développement, sans forcer. Le rapport est un instantané de recette et doit être renouvelé après les essais d’une nouvelle version.
+## Suite
+
+- Comparer les files à débit identique avec goulot indépendant et séries plus longues. Étendre les essais aux relais et à la délégation IPv6 si ces usages sont retenus.
+- Sur la seconde Bbox uniquement après réception, suivre [la procédure matérielle](hardware/reception-materiel.md). Vérifier l’identité exacte, les documents de carte, la récupération et les pilotes avant toute proposition de portage. La présente mission n’autorise aucune écriture sur le matériel.
+- Avant publication, revoir le diff et les fichiers suivis, exécuter `python tools/audit.py`, contrôler les workflows et comparer la tête distante à la référence attendue. Ne jamais publier les captures brutes, les disques ou les ramdisks.

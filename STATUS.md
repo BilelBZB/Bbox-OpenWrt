@@ -1,29 +1,38 @@
-# État de la livraison du 13 décembre 2026
+# R3 du 13 décembre 2026
 
-**Banc x86/64 testé. Aucun démarrage sur Bbox. Aucun flash autorisé.**  
-La base reste OpenWrt 25.12.6. Les trois APK locaux 0.1.0-r2 sont construits avec les sources de ea62b94. Le commit 313267f complète les contrôles hors ligne. Le noyau amont et le ramdisk local démarrent ensemble sous QEMU TCG.
+**OpenWrt 25.12.6 x86/64, trois paquets 0.1.0-r3. Aucune image installable sur Bbox.**
 
-Le [rapport de tests](reports/tests.json) donne la commande, la portée, le résultat, le journal et les limites de chaque contrôle. Les assertions exécutées pour 23 identifiants passent dans le périmètre décrit. T14 est bloqué pour la persistance du profil après extinction. Le démarrage par défaut sûr est vérifié. Les essais DHCPv6 actif, charge soutenue et navigateur complet restent distincts et non exécutés. Aucun résultat de performance radio.
+Le [rapport de recette](reports/tests.json) compte **29 PASS, 0 FAIL, 0 BLOCKED et 0 SKIPPED** dans le laboratoire. Les 24 scénarios de [r2](docs/tests-r2.json) sont complétés par T25 DHCPv6 actif, T26 performance, T27 navigateur, T28 image livrée et T29 stockage côté hôte. La validation Bbox reste **BLOCKED** hors de cette série. La FAST 5696b est une cible candidate. Voir [les éléments matériels](hardware/evidence.md).
+
+## Résultats déterminants
+
+- **T14** a conservé le pont confirmé et le DNS après deux redémarrages complets. Le disque est resté identique. Un routeur temporaire avec serveur DHCP a été abandonné au démarrage suivant. Les onze exécutions couvrent aussi les refus, confirmations concurrentes, corruption, interruption de secteur, disque absent et générations incohérentes. Voir [la persistance](docs/persistence.md).
+- **Réseau** — 27 trames transmises et 27 bloquées sur le pont IPv4, 60 sondes de pont IPv6, quatre échanges avec odhcpd. Aucune fuite observée entre segments 20 et 30 dans [les cas testés](docs/dhcp.md).
+- **CAKE** — les [douze mesures](docs/cake.md) montrent la limitation de débit. Aucun gain de délai démontré. Zéro perte ICMP sur 96 sondes, malgré les rejets de file et retransmissions TCP.
+- **LuCI** — [Chrome et Playwright](tests/browser.md) vérifient le formulaire français, les accès RPC, l’application temporaire, la confirmation, l’expiration naturelle, le retour automatique à la valeur confirmée et la reconnexion après arrêt. Le contrôle indépendant lit UCI et netifd. Les cinq captures sont locales.
+- **Livraison** — le dernier changement de paquet, 019dc79, concerne la reprise de lecture dans LuCI. Les APK réseau et diagnostic des essais T14 et DHCP sont identiques aux exemplaires livrés. La mesure CAKE a utilisé la construction précédente de la même révision avant intégration du filtre IPv6 facultatif, sans chargement de ce filtre ni utilisation de la vue. La recette du backend, le navigateur et le démarrage du ramdisk livré ont été rejoués après mise à jour de la vue.
+
+`hardware_tested=false` · `flash_allowed=false`
+
+## Couverture fonctionnelle
 
 | Fonction | Réalisation et vérification logicielle | Limite |
 |---|---|---|
 | F01 | Profils lab, pont, routeur dans mana-network, T03–05, T16 | AP et clients désactivés |
 | F02 | Deux clients MAC, bail et pont virtuel, T07 et T15 | Ni station réelle ni WDS. Voie IPv4 relayée indisponible |
-| F03 | Serveur DHCPv4 LAN coupé après transition et redémarrage du service, T06 | Persistance complète T14 en attente |
+| F03 | Serveur DHCPv4 LAN coupé après transition et redémarrage du service, T06 | Profil confirmé conservé, T14 |
 | F04 | DNS externes de laboratoire, transfert TXT et erreurs injectées, T09–10 | Aucun AdGuard réel sollicité |
-| F05 | Validation, aperçu, sauvegarde, confirmation, watchdog procd et annulation, T13 et T21 | Échéance accélérée pour la recette |
+| F05 | Validation, aperçu, sauvegarde, confirmation, watchdog procd et annulation, T13 et T21 | Échéance accélérée dans T13, réelle dans T27 |
 | F06 | Inventaire, contrôle de cible et blocage de fabrication, T01–02 et T22 | Pas de profil carte |
 | F07–08 | Contrats Python de bande, SSID, horaire, canal, PMF, MLO, paire et 320 MHz, T17 | Aucun réglage radio appliqué |
 | F09 | WPS et adoption à zéro dans les profils et le test de démarrage | Sans démonstration du pilote |
 | F10 | Variante VLAN 20/30 et nftables exercée dans segments.py, T12 | Variante distincte des transitions LuCI |
-| F11 | Garde netdev facultative, deux NAK synthétiques rejetés et ACK transmis, T08 | Non tagué, pas de protection hors chemin |
-| F12 | IPv6 ULA, NDP, absence de RA après sollicitations, T11 | DHCPv6 actif, relais et délégation non validés |
-| F13 | Décision compilée ucode et CAKE 20 Mbit/s via tc-tiny dans le banc étendu, T19 | Pas de débit mesuré, pas de réglage persistant |
-| F14 | Vue LuCI française, menu, ACL, RPC réel, JS servi et six essais Node, T20 et T23 | Pas de session navigateur intégrale |
+| F11 | Garde DHCPv4 et DHCPv6 sur le pont, T08 et T25 | Natif et simple tag 20/30, sans garantie contre usurpation côté amont |
+| F12 | IPv6 ULA, NDP, RS/RA et client actif IA_NA, T11 et T25 | Relais et délégation non validés |
+| F13 | CAKE à 20 Mbit/s et mesures comparatives à 2 et 4 Mbit/s, T19 et T26 | Aucun gain de latence démontré |
+| F14 | Vue française, menu, ACL et RPC, sept tests Node et parcours Chrome, T20, T23 et T27 | Menus généraux LuCI en anglais |
 | F15–16 | Empreintes, sauvegarde UCI, export sélectif, compteurs, décisions DNS et délais de reconnexion, T10 et T18–22 | Pas d'historique durable ni de boucle de pilotage radio |
 | F17 | Administration locale verrouillée | WireGuard non intégré |
 | F18 | Validation séparée 802.11s, Multi-AP, contrôleur et k/v/r | Aucune session Mesh active |
 | F19 | Référence à un résolveur externe explicite | AdGuard embarqué non intégré |
 | F20 | [Inventaire et contrats](hardware/support-matrix.md) | Périphériques et thermique en attente de preuves |
-
-Les produits locaux portent hardware_tested=false et flash_allowed=false. Les APK r1 conservés servent uniquement à l'historique de développement. Les fichiers de référence r2 et leurs SHA-256 figurent dans verified_outputs du rapport.

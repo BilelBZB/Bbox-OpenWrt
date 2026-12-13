@@ -6,11 +6,17 @@ Ce projet étudie un lien Wi-Fi vers Ethernet pour plusieurs clients au bureau. 
 
 ## Ce qui fonctionne
 
-- OpenWrt 25.12.6 démarre dans QEMU en émulation logicielle avec une racine volatile. Le laboratoire de base ne possède aucune carte réseau.
+- OpenWrt 25.12.6 démarre dans QEMU en émulation logicielle avec une racine volatile et un [journal de profils confirmés](docs/persistence.md) sur disque virtuel dédié. Le laboratoire de base ne possède aucune carte réseau.
 - Le paquet mana-network valide les profils lab, bridge et router, applique des réglages UCI, contrôle la santé locale et restaure la configuration sans dépendre du navigateur. Les profils radio restent verrouillés. Aucun NAT ajouté.
 - luci-app-mana-network fournit la vue française et utilise rpcd avec ACL. Le serveur HTTP écoute sur la boucle locale de la VM.
 - mana-diagnostics fournit des compteurs expurgés et des décisions ucode testables sur les erreurs DNS, les délais de reconnexion et les paramètres de file. Ces décisions ne pilotent pas encore une radio.
 - Les outils de [contrôle hors ligne](hardware/board.py) vérifient les manifestes, les tailles et les empreintes. Le verrou de fabrication de carte reste fermé.
+
+## Compilation et essais r3
+
+Suivre [la procédure de construction](NEXT_SESSION.md). Les scripts assemblent le noyau et la racine officiels avec trois APK locaux et compilent la politique ucode. Les résultats portent sur le laboratoire. Voir [DHCP et VLAN](docs/dhcp.md), [les mesures CAKE](docs/cake.md), [le navigateur](tests/browser.md) et [la recette détaillée](reports/tests.json). Le réseau domestique et les radios restent hors du banc.
+
+`hardware_tested=false` · `flash_allowed=false`
 
 ## Reprise
 

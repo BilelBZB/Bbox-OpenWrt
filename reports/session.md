@@ -18,3 +18,20 @@ Le dépôt a été initialisé indépendamment sur lab/openwrt-v3. La branche de
 | Lecture HTTP vide avec wget ou fermeture immédiate | Requête interne sur boucle locale avec attente, statut 403 et formulaire LuCI confirmés. Vérification ACL séparée |
 
 Les limites restantes et les résultats de la dernière passe se trouvent dans [tests.json](tests.json). La présence du banc logiciel ne permet aucune conclusion sur le mode station ni les performances du matériel.
+
+## R3 · 13 décembre 2026
+
+Le point de départ est 9924962, avec reprise des caches et du seul worktree. Les contrôles matériels, Node, le démarrage et les essais réseau r2 ont été rejoués avant la modification des paquets. Le rapport [r2](../docs/tests-r2.json) reste distinct. Aucun changement de distribution, de noyau ou de feed.
+
+| Observation | Correction et preuve |
+|---|---|
+| Les valeurs confirmées disparaissaient avec la racine | Journal MANA3 en alternance, contrôle de schéma, empreintes et relecture. Deux redémarrages complets conservent le pont. Le routeur temporaire disparaît |
+| Deux générations dupliquées avec condensat correct laissaient subsister une copie acceptable | Une incohérence sémantique vérifiée invalide le support. Les cas doublon et générations disjointes reviennent au profil isolé. Onze démarrages réussis, y compris sur les APK réseau définitifs |
+| Vérification de santé trop tôt dans rc.local | Attente bornée de dnsmasq, du superviseur et du RPC. Contrôle du fichier livré via smoke |
+| Distinguer une émission d’une réception dans la capture | Transactions IPv4 uniques par sens, contrôle des deux PCAP, des tags et des compteurs. Client IPv6 testé avec odhcpd puis réponses synthétiques |
+| CAKE chargé sans preuve de performance | Deux invités TCG, douze essais TCP avec mesures ICMP et compteurs de file. Ajustement de la syntaxe des commandes BusyBox et de la longueur de capture QEMU. Résultats dans docs/cake.md |
+| Attente sur le flux de contrôle Windows et fichier en cours d’utilisation | Ramdisk de test par disque unique, fermeture explicite du contexte et du navigateur, synchronisation des flux par message de fin |
+| Une lecture LuCI peut échouer pendant le verrou du watchdog | Six relectures automatiques au maximum après perte du statut en attente, sans renvoyer les mutations. Sept tests Node. Reconstruction du seul APK LuCI, réassemblage, contrôle du backend et nouvelle recette navigateur |
+| Vérification des arguments QEMU | L’ancienne sonde de faisabilité utilisait un fichier de 1 Mio dans build/ avec le noyau de la livraison précédente. Revue séparément. Le contrôle automatisé parcourt toutes les commandes du noyau sous artifacts/r3 et vérifie aussi la dernière instance de chaque catégorie |
+
+Les preuves complètes restent locales. Les essais utilisent exclusivement les invités virtuels et le transport en boucle locale. Les versions et licences sont dans [le registre](../docs/provenance.md). Le [rapport r3](tests.json) référence les commandes, les limites et les empreintes des exécutions retenues. Les erreurs intermédiaires restent dans les journaux locaux.
