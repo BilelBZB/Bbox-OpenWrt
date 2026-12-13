@@ -1,3 +1,13 @@
+# Reprendre sur dev/bbox-wifi7-r4-r6
+
+[Qualification et reconstruction r6](docs/qualification-r6.md) · [Résultats](docs/r6.json) · [Décisions réseau](docs/queues.md) · [Observateur](docs/events.md)
+
+OpenWrt 25.12.6 sous QEMU x86/64. Les 20 suites techniques passent. Le délai adaptatif est rejeté et l’observation est désactivée par défaut. Poursuivre les mesures de latence avant toute promotion. hardware_tested=false et flash_allowed=false.
+
+## Archive r3 sur dev/bbox-wifi7-custom
+
+Les commandes ci-dessous concernent la référence gelée 9f2d6c9. Pour r6 suivre la procédure en tête de page.
+
 # Reprendre la r3 sans reconstruire le banc
 
 Lire [STATUS](STATUS.md), [l’architecture](docs/architecture.md), [le journal](reports/session.md) et [les limites par scénario](reports/tests.json). Vérifier les sessions Codex, les processus Git, QEMU et de compilation, l’espace libre, les worktrees et les changements locaux. Conserver les caches, les disques virtuels, les preuves et les sorties r2 et r3. Worktree unique sur `dev/bbox-wifi7-custom`, origin personnel et upstream OpenWrt. Le projet est un dépôt d’intégration.

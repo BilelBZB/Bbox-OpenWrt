@@ -1,3 +1,13 @@
+# Bbox-OpenWrt — r6 de laboratoire
+
+[Qualification et reconstruction r6](docs/qualification-r6.md) · [Résultats](docs/r6.json) · [Décisions réseau](docs/queues.md) · [Observateur](docs/events.md)
+
+OpenWrt 25.12.6 sous QEMU x86/64. Les 20 suites techniques passent. Le délai adaptatif est rejeté et l’observation est désactivée par défaut. Poursuivre les mesures de latence avant toute promotion. hardware_tested=false et flash_allowed=false.
+
+## Archive r3 sur dev/bbox-wifi7-custom
+
+Les commandes ci-dessous concernent la référence gelée 9f2d6c9. Pour r6 suivre la procédure en tête de page.
+
 # Bbox-OpenWrt
 
 **Laboratoire x86/64 uniquement. Aucune image installable sur Bbox. Aucun flash.**

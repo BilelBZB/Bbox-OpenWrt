@@ -35,3 +35,7 @@ Le point de départ est 9924962, avec reprise des caches et du seul worktree. Le
 | Vérification des arguments QEMU | L’ancienne sonde de faisabilité utilisait un fichier de 1 Mio dans build/ avec le noyau de la livraison précédente. Revue séparément. Le contrôle automatisé parcourt toutes les commandes du noyau sous artifacts/r3 et vérifie aussi la dernière instance de chaque catégorie |
 
 Les preuves complètes restent locales. Les essais utilisent exclusivement les invités virtuels et le transport en boucle locale. Les versions et licences sont dans [le registre](../docs/provenance.md). Le [rapport r3](tests.json) référence les commandes, les limites et les empreintes des exécutions retenues. Les erreurs intermédiaires restent dans les journaux locaux.
+
+## 2026-12-13 — r4 à r6
+
+Référence r3 figée, second worktree et cache partagé. R4 ajoute le profilage, les diagnostics en RAM et les contrôles RPC. R5 mesure les files et les chemins du pont, puis écarte le seuil adaptatif après rejeu. R6 corrige le refus d’une requête LuCI légitime, rend la génération de données du banc robuste aux blocs répétés et mesure les entrées en attente pendant les rafales. Les échecs initiaux restent dans les journaux locaux. La [qualification](../docs/qualification-r6.md) et les [empreintes](../docs/r6.json) couvrent la seconde candidate. Aucun flash, aucune importation privée, aucune promotion des réglages expérimentaux.

@@ -1,3 +1,13 @@
+# État de la candidate r6
+
+[Qualification et reconstruction r6](docs/qualification-r6.md) · [Résultats](docs/r6.json) · [Décisions réseau](docs/queues.md) · [Observateur](docs/events.md)
+
+OpenWrt 25.12.6 sous QEMU x86/64. Les 20 suites techniques passent. Le délai adaptatif est rejeté et l’observation est désactivée par défaut. Poursuivre les mesures de latence avant toute promotion. hardware_tested=false et flash_allowed=false.
+
+## Archive r3 sur dev/bbox-wifi7-custom
+
+Les commandes ci-dessous concernent la référence gelée 9f2d6c9. Pour r6 suivre la procédure en tête de page.
+
 # R3 du 13 décembre 2026
 
 **OpenWrt 25.12.6 x86/64, trois paquets 0.1.0-r3. Aucune image installable sur Bbox.**
