@@ -11,18 +11,20 @@ def host():
     if not ctypes.windll.kernel32.GetSystemTimes(*map(ctypes.byref,(a,b,c))):raise OSError()
     return a.value,b.value+c.value
 
-def run(mode):
+def run(mode,extend=None):
     data=variant(mode)
     data['etc/mana-observe']=b'1'
     data['etc/mana-persistent']=b'3'
     data['etc/rc.local']=P('tests/paired8.sh').read_bytes()
     data['tests/profile.uc']=P('tests/profile.uc').read_bytes().replace(b'i<11',b'i<110').replace(b'if (i)',b'if (i>=10)')
     data['tests/storm.uc']=P('tests/storm.uc').read_bytes()
-    target=P('build')/f'paired8-{mode}-{time.time_ns()}.gz'
+    label='paired8' if extend is None else 'paired9'
+    if extend:extend(data)
+    target=P('build')/f'{label}-{mode}-{time.time_ns()}.gz'
     image(data,target)
     then=datetime.now(timezone.utc).isoformat()
     idle,total=host()
-    vm=VM('paired8-'+mode,attach(new_disk()),target)
+    vm=VM(label+'-'+mode,attach(new_disk()),target)
     try:
         verify(P(vm.log.name).read_text(errors='replace').splitlines()[0])
         s=vm.wait(b'END_R8',420)
@@ -48,14 +50,15 @@ def run(mode):
         load_cpu_pct=busy[-1],rss=list(map(int,re.findall(r'VmRSS:\s*(\d+)',s))),
         peak=list(map(int,re.findall(r'VmHWM:\s*(\d+)',s))),rpc_us=rpc,storms=storms,warmup=warmup,
         latency=summary([x for r in storms for x in r['latency_us']]),rpc=summary(rpc))
-    assert len(row['rss'])==len(row['peak'])==2
+    if extend:extend(row,s)
+    assert len(row['rss'])==len(row['peak'])==(3 if extend else 2)
     P(vm.log.name).with_suffix('.json').write_text(json.dumps(row))
     print(mode,row['latency'],row['rpc']['p95'],row['rss'],flush=True)
     return row
 
-def aggregate(rows):
+def aggregate(rows,modes=('ucode','rust')):
     out={}
-    for mode in ('ucode','rust'):
+    for mode in modes:
         group=[r for r in rows if r['mode']==mode]
         storms=[s for r in group for s in r['storms']]
         out[mode]=dict(boot=summary([r['ready_s'] for r in group]),
