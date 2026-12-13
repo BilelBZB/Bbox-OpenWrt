@@ -1,5 +1,5 @@
 """Install the pinned cross compiler in build only (Python 3.12+)."""
-import hashlib,tomllib,subprocess,tarfile,json,shutil
+import hashlib,tomllib,subprocess,tarfile,json
 from pathlib import Path as P
 HOST='x86_64-pc-windows-msvc'
 TARGET='x86_64-unknown-linux-gnu'
@@ -16,6 +16,17 @@ def main():
     out.mkdir(parents=True,exist_ok=True)
     channel=P('build/channel.toml')
     get(BASE+'channel-rust-1.91.1.toml',channel,PIN)
+    keys=P('build/rust-keys')
+    keys.mkdir(exist_ok=True)
+    for name,url in [('pub.asc','https://static.rust-lang.org/rust-key.gpg.ascii'),('channel.asc',BASE+'channel-rust-1.91.1.toml.asc')]:
+        if not (keys/name).exists():
+            b=subprocess.check_output(['curl.exe','--proto','=https','--proto-redir','=https','-fsSL',url])
+            with (keys/name).open('xb') as f:f.write(b)
+    gpg=['gpg','--no-options','--batch','--homedir',str(keys),'--no-auto-key-retrieve']
+    subprocess.run(gpg+['--import',str(keys/'pub.asc')],check=True,capture_output=True)
+    valid=subprocess.check_output(gpg+['--status-fd','1','--verify',str(keys/'channel.asc'),str(channel)],stderr=subprocess.PIPE)
+    if b'[GNUPG:] VALIDSIG 108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE ' not in valid:raise ValueError('Rust channel signature')
+    print('PASS Rust signature')
     pkgs=tomllib.loads(channel.read_text('utf8'))['pkg']
     record=[]
     for name,target in [('rustc',HOST),('cargo',HOST),('rust-std',TARGET),('rustfmt-preview',HOST)]:

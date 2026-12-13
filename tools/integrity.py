@@ -1,8 +1,8 @@
 """Fault fixture in RAM only. Fail if any local package is installed."""
 from recipe import *
-if __name__=='__main__':
+def corrupt(component):
     data=payload()
-    name=next(n for n in data if n.endswith('.apk') and 'mana-network-' in n and 'luci-' not in n)
+    name=next(n for n in data if n.endswith('.apk') and component in n and 'luci-' not in n)
     pristine=data[name]
     data[name]=pristine[:-1]+bytes([pristine[-1]^1])
     data['etc/rc.local']=b"""#!/bin/sh
@@ -14,6 +14,7 @@ if sha256sum -c checks; then exit 1; fi
 if apk info | grep -Eq '^(mana-events|mana-network|luci-app-mana-network|mana-diagnostics)$'; then exit 1; fi
 test ! -x /usr/sbin/mana-network
 test ! -e /usr/share/mana/events.ucb
+test ! -e /usr/lib/ucode/mana_rust.so
 test "$(uci get dhcp.lan.ignore)" = 1
 test "$(uci get dhcp.lan.dhcpv6)" = disabled
 test "$(uci get dhcp.lan.ra)" = disabled
@@ -30,3 +31,8 @@ echo PASS_INTEGRITY
     assert 'INTEGRITY_RC=0' in out and 'PASS_INTEGRITY' in out
     assert digest((pkg/P(name).name).read_bytes())==digest(pristine)
     print(v.log.name,digest(P(v.log.name).read_bytes()))
+
+if __name__=='__main__':
+    corrupt('mana-network-')
+    if edition=='r8':
+        corrupt('mana-events-')

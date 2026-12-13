@@ -34,3 +34,5 @@ reports/*
 private/
 secrets/
 node_modules/
+/packages/mana-events-rust/target/
+*.so

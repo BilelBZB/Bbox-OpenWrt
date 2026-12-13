@@ -71,7 +71,16 @@ def aggregate(rows):
           received=sum(s['received'] for s in storms),critical=sum(s['critical'] for s in storms))
     return out
 def main():
+    if sys.argv[1:] not in ([],['--replica']):raise ValueError('usage: paired8.py [--replica]')
     rows=[run('ucode' if mode=='A' else 'rust') for mode in 'ABBABAAB']
+    repeat=sys.argv[1:]==['--replica']
+    path=P('docs/paired8-replica.json' if repeat else 'docs/paired8.json')
+    obj=evaluate(rows)
+    if repeat:obj['command']+=' --replica'
+    with path.open('x',newline='\n') as f:f.write(json.dumps(obj,indent=2)+'\n')
+    print('PASS accounting',obj['gates'])
+
+def evaluate(rows):
     stats=aggregate(rows)
     a,b=stats['ucode'],stats['rust']
     wins=sum(all(pair['rust']['latency'][k]<pair['ucode']['latency'][k] for k in ('p95','p99'))
@@ -82,6 +91,5 @@ def main():
         rss=b['rss']['median']<=a['rss']['median']*1.10,peak=b['peak']['median']<=a['peak']['median']*1.10)
     obj=dict(command='python tools/paired8.py',order='ABBABAAB',pair_wins=wins,stats=stats,gates=gates,
         candidate=digest(candidate.read_bytes()),rows=rows)
-    P('docs/paired8.json').write_text(json.dumps(obj,indent=2)+'\n',newline='\n')
-    print('PASS accounting',gates)
+    return obj
 if __name__=='__main__':main()
