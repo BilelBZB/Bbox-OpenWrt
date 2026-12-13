@@ -39,6 +39,15 @@ def series(local):
     return results
 
 def common():
+    from profile_lab import summary
+    cross=load('docs/cross11.json')
+    assert cross['contracts']==4 and ''.join(r['mode'] for r in cross['rows'])=='ABBABAAB'
+    for mode in 'AB':
+        times=[x for r in cross['rows'] if r['mode']==mode for x in r['rpc_us']]
+        assert len(times)==120 and summary(times)==cross['stats'][mode]
+    race=load('docs/race11.json')
+    assert len(race['pairs'])==6 and all(a=='0' or b=='0' for _,a,b in race['pairs'])
+    assert [r['log'] for r in load('docs/boot11.json')]==[r['log_sha256'] for i in range(2) for r in load(f'docs/series11-{i}.json')['rows']]
     d=load('docs/clean11.json')
     assert set(d['modes'])=={'ucode','rust'}
     fault=load('docs/fault11.json')
@@ -99,6 +108,8 @@ def main():
         d=load('docs/'+n+'.json')
         assert d['apk']==sha(apk)
         recorded(n,[d['log']],marker)
+    recorded('cross11',[load('docs/cross11.json')['log']],'PASS_AB11','AB11_RC=0')
+    recorded('race11',[load('docs/race11.json')['log']],'PASS_RACE11','FAULT_RC=0')
     report=load('docs/clean11.json')
     current,_,_=inspect()
     assert report['tree']==current['tree']
@@ -125,7 +136,7 @@ def main():
         if p not in [ram,apk] and not p.name.startswith('mana-network-'):assert sha(p)==ref['components'][p.name]['sha256']
     files=['docs/gates-r10.md','docs/elf10.json','sources.lock','docs/rust-dist.json','docs/rootfs-licenses.json','docs/r9.json','docs/r7.json','docs/control8.json','packages/mana-events-rust/Cargo.lock']
     for f in files:assert P(f).read_bytes()==subprocess.check_output(['git','show',BASE+':'+f]),f
-    files+=['docs/baseline11.json','docs/probe11.json','docs/r10.json','docs/series10-0.json','docs/series10-1.json']
+    files+=['docs/boot11.json','docs/cross11.json','docs/race11.json','docs/baseline11.json','docs/probe11.json','docs/r10.json','docs/series10-0.json','docs/series10-1.json']
     files+=['docs/'+n+'.json' for n in ('elf11','diff11','adapter11','fault11','stress11','clean11','series11-0','series11-1','pathbench11','transit11','cake11','observer-ab-r11','security11','trust-r7')]
     files+=['docs/gates-r11.md']+subprocess.check_output(['git','ls-files','--','packages','tools','tests','profiles/lab']).decode().splitlines()
     dump('r11',dict(previous_candidate='docs/r10.json',base=BASE,default='rust',fallback='ucode',hardware_tested=False,flash_allowed=False,verdict=verdict,

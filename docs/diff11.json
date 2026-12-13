@@ -1,0 +1,14 @@
+{
+  "command": "python tools/diff8.py --cached",
+  "rc": 0,
+  "apk": "3dc109fa9110b85a6e22aa1aa6730c2c8405566a3e89368289f4d3488d3e07a8",
+  "fixture": "3724bc48f3df6cbf9d6b9f66706d0dbdc78d6688a082df02945e36bad0d2f175",
+  "log_sha256": "844692c43f3a03db68c7560174fb192c36f5119b55bb82b1dd0e781681ce2374",
+  "inputs": 20464,
+  "barriers": 556,
+  "accepted": 20333,
+  "rejected": 131,
+  "priority": 3830,
+  "overwritten": 10108,
+  "merged": 10177
+}
