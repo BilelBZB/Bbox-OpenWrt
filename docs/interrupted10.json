@@ -1,0 +1,11 @@
+{
+  "stage": "series 2, first boot",
+  "result": "INCOMPLETE",
+  "exit_code": 1,
+  "reason": "host sleep during QEMU, guest RCU warning, VM deadline exceeded",
+  "evidence": "42718533e70b6a83f5ae58342ac4f7fa29b1388dfee040b3f9b128cef0550f7a",
+  "completed_bursts": 6,
+  "busy_calls": 58,
+  "last_guest_s": 1633.441116,
+  "action": "restart entire second series with identical gates"
+}

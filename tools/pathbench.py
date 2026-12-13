@@ -195,7 +195,7 @@ def main():
     started = datetime.now(timezone.utc).isoformat()
     target = P('build/pathbench-'+str(time.time_ns())+'.cpio.gz')
     extra = payload()
-    if release in ('r6','r7'):extra['etc/mana-observe']=b'1'
+    if edition!='r10' and release in ('r6','r7'):extra['etc/mana-observe']=b'1'
     extra['etc/rc.local'] = P('tests/pathbench.sh').read_bytes()
     if release=='r7':
         from extra import feeds

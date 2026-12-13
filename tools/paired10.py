@@ -33,7 +33,13 @@ def evaluate(rows,i):
     return dict(order=ORDERS[i],wins=wins,stats=stats,gates=gates,rows=rows)
 def main():
     if not __debug__ or edition!='r10':raise ValueError('R10 only')
+    import sys
+    if sys.argv[1:] not in ([],['--second']):raise ValueError('usage: paired10.py [--second]')
+    if sys.argv[1:]:
+        first=json.loads(P('docs/series10-0.json').read_bytes())
+        assert first==evaluate(first['rows'],0)
     for i,order in enumerate(ORDERS):
+        if i==0 and sys.argv[1:]:continue
         archive=P('reports')/f'cycle10-{i}-{time.time_ns()}.json'
         rows=[]
         for key in order:

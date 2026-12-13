@@ -5,18 +5,27 @@ trap 'echo AB_RC=$?; echo END_AB' EXIT
 test -f /etc/mana-lab
 test ! -e /sys/class/net/eth0
 test ! -e /etc/mana-observe
-if ubus list | grep -qx mana.events; then exit 1; fi
-touch /etc/mana-observe
+if test -f /etc/mana-events.policy; then
+    mana-engine-status | grep -q active=rust
+else
+    if ubus list | grep -qx mana.events; then exit 1; fi
+    touch /etc/mana-observe
+fi
 sleep 3
 initial=$(sha256sum /etc/config/mana /etc/config/dhcp /etc/config/network)
 for mode in off on on off off on on off off on; do
     if test "$mode" = on; then
-        /etc/init.d/mana-events start
+        if test -f /etc/mana-events.policy; then
+            /etc/init.d/mana-events rearm
+        else
+            /etc/init.d/mana-events start
+        fi
     else
         /etc/init.d/mana-events stop
     fi
     sleep 2
     if test "$mode" = on; then
+        if test -f /etc/mana-events.policy; then mana-engine-status | grep -q active=rust; fi
         ubus call mana.events status | jsonfilter -e '@.mode' | grep -qx observe
     elif ubus list | grep -qx mana.events; then exit 1; fi
     echo BEGIN_SAMPLE "$mode"

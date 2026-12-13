@@ -59,7 +59,7 @@ sleep 1
 ubus send mana.pathbench '{"run":1}'
 sleep 1
 kill -0 "$listener"
-if test -e /etc/mana-observe; then
+if test -e /etc/mana-observe || test -e /etc/mana-events.policy; then
     ubus call mana.events status | jsonfilter -e '@.mode' | grep -qx observe
 fi
 echo PATH_LISTEN
@@ -67,7 +67,7 @@ sleep 4
 kill "$listener"
 wait "$listener" || true
 if kill -0 "$listener" 2>/dev/null; then exit 1; fi
-if test -e /etc/mana-observe; then
+if test -e /etc/mana-observe || test -e /etc/mana-events.policy; then
     if test -e /etc/bridge-test; then
         fingerprint() {
             sha256sum /etc/config/network /etc/config/dhcp /etc/config/mana
@@ -93,6 +93,7 @@ if test -e /etc/mana-observe; then
         test "$(observer_pid)" != "$initial"
         ubus call mana.events status | jsonfilter -e '@.mode' | grep -qx observe
         test "$original" = "$(fingerprint)"
+        if test -f /etc/mana-events.policy; then mana-engine-status | grep -q active=rust; fi
         echo PASS_RESPAWN
     fi
     /etc/init.d/mana-events stop

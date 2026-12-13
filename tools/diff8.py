@@ -27,7 +27,13 @@ def run():
         script=script.replace("let rust=require('mana_rust');",factory)
         script=script.replace("    barriers++;","    equal('stable',b,rust.status()); barriers++;")
         script=script.replace("function drain_both(){flush();","function drain_both(){compare();flush();")
-    data=variant('cached' if fast else 'rust')
+    from lab import edition
+    if edition=='r10':
+        from build10 import apk
+        data=payload()
+        label='adapter10' if wrap else 'diff10'
+        assert fast
+    else:data=variant('cached' if fast else 'rust')
     data['tests/diff.uc']=script.encode()
     data['etc/rc.local']=b"""#!/bin/sh
 exec >/dev/ttyS0 2>&1
@@ -42,6 +48,8 @@ ucode /tests/diff.uc
 test "$before" = "$(sha256sum /etc/config/mana /etc/config/dhcp /etc/config/network)"
 test ! -e /etc/mana-state/pending
 """
+    if edition=='r10':
+        data['etc/rc.local']=data['etc/rc.local'].replace(b'if ubus list | grep -qx mana.events; then exit 1; fi',b"mana-engine-status | grep -q active=rust")
     target=P('build',f'diff8-{time.time_ns()}.gz')
     image(data,target)
     v=VM(label,target=target)
@@ -55,5 +63,5 @@ test ! -e /etc/mana-state/pending
     row=json.loads(re.search('^DIFF (.+)',log,re.M)[1])
     assert row['inputs']>20200 and row['rejected'] and row['barriers']>=404
     P(f'docs/{label}.json').write_text(json.dumps(dict(command='python tools/diff8.py'+(' --adapter' if wrap else ' --cached' if fast else ''),rc=0,
-        apk=digest((optimized if fast else candidate).read_bytes()),fixture=digest(script.encode()),log_sha256=digest(P(v.log.name).read_bytes()),**row),indent=2)+'\n',newline='\n')
+        apk=digest((apk if edition=='r10' else optimized if fast else candidate).read_bytes()),fixture=digest(script.encode()),log_sha256=digest(P(v.log.name).read_bytes()),**row),indent=2)+'\n',newline='\n')
 if __name__=='__main__':run()

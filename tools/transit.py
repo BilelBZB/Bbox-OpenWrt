@@ -141,6 +141,6 @@ def run(probe=False):
     files.extend([boot,Path('tests/transit.sh'),Path('tools/transit.py'),Path('tools/queues.py')])
     out=dict(command='python tools/transit.py',warmup=rows[:6],runs=rows[6:],captures=caps,links=links,
              evidence={p.as_posix():digest(p.read_bytes()) for p in files},exit_code=0)
-    (Path('reports',ident+'-probe.json') if probe else Path('docs/transit9.json' if edition=='r9' else 'docs/transit8.json' if edition=='r8' else 'docs/transit-r7.json')).write_text(json.dumps(out,indent=2)+'\n',newline='\n')
+    (Path('reports',ident+'-probe.json') if probe else Path('docs/transit10.json' if edition=='r10' else 'docs/transit9.json' if edition=='r9' else 'docs/transit8.json' if edition=='r8' else 'docs/transit-r7.json')).write_text(json.dumps(out,indent=2)+'\n',newline='\n')
     print('PASS TRANSIT')
 if __name__=='__main__':run('--probe' in sys.argv)

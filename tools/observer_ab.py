@@ -22,5 +22,5 @@ def run():
         assert len(samples)==50 and len(ticks)==5
         obj[mode]=dict(rpc_us=summary(samples),samples=samples,busy_ticks=ticks)
         print(mode,summary(samples),ticks)
-    P('docs/observer-ab-r9.json' if edition=='r9' else 'docs/observer-ab-r8.json' if edition=='r8' else 'docs/observer-ab-r7.json' if release=='r7' else 'docs/observer-ab.json').write_text(json.dumps(obj,indent=2)+'\n',newline='\n')
+    P('docs/observer-ab-r10.json' if edition=='r10' else 'docs/observer-ab-r9.json' if edition=='r9' else 'docs/observer-ab-r8.json' if edition=='r8' else 'docs/observer-ab-r7.json' if release=='r7' else 'docs/observer-ab.json').write_text(json.dumps(obj,indent=2)+'\n',newline='\n')
 if __name__=='__main__':run()
