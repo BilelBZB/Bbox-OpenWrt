@@ -1,3 +1,15 @@
+# Bbox-OpenWrt — R7 expérimentale
+
+[Qualification et reconstruction](docs/qualification-r7.md) · [Preuves](docs/r7.json) · [RPC](docs/rpc-r7.md) · [Sécurité](docs/security-r7.md) · [Routeur](docs/transit-r7.md) · [Issue #5](https://github.com/BilelBZB/Bbox-OpenWrt/issues/5)
+
+**Laboratoire OpenWrt 25.12.6 sous QEMU x86/64. Aucune image installable sur Bbox.** hardware_tested=false et flash_allowed=false.
+
+Le projet étudie un lien Wi-Fi vers Ethernet. La R7 réduit le coût du statut en regroupant les lectures UCI sous verrou, vérifie les transitions du journal et mesure les files derrière un routeur virtuel. Aucun choix de file ou d’accélération n’est imposé. L’observateur reste facultatif. Le matériel FAST 5696b est une hypothèse à vérifier.
+
+## Historique de la branche r4–r6
+
+Les commandes historiques qui suivent concernent uniquement les anciennes versions.
+
 # Bbox-OpenWrt — r6 de laboratoire
 
 [Qualification et reconstruction r6](docs/qualification-r6.md) · [Résultats](docs/r6.json) · [Décisions réseau](docs/queues.md) · [Observateur](docs/events.md)

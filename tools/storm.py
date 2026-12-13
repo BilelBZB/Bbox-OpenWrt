@@ -1,6 +1,6 @@
 from adaptive import *
 from profile_lab import summary
-import re
+import re,os
 def run():
     x=payload() if release in ('r6','r7') else extended()
     x['etc/mana-observe']=b'1'
@@ -34,7 +34,7 @@ echo PASS_detach
 """
     target=P('build',f'storm-{time.time_ns()}.gz')
     image(x,target)
-    v=VM('storm',target=target)
+    v=VM('pair-'+release if os.getenv('MANA_STORM_PAIR') else 'storm',target=target)
     try:log=v.wait(b'END_STORM',420)
     finally:v.close()
     print(log[-2200:])
@@ -52,6 +52,11 @@ echo PASS_detach
         assert evidence['sha256']==digest(body)
         assert digest(body+b'!')!=evidence['sha256']
         output['snapshot_bytes']=len(body)
-    P(f'docs/storm-{release}.json' if release in ('r6','r7') else 'docs/storm.json').write_text(json.dumps(output,indent=2)+'\n',newline='\n')
+    target=P(f'docs/storm-{release}.json' if release in ('r6','r7') else 'docs/storm.json')
+    pair=os.getenv('MANA_STORM_PAIR')
+    if pair:
+        if not re.fullmatch('paired-storm-[0-9]+',pair):raise ValueError('output name')
+        target=P('reports',pair+'.json')
+    target.write_text(json.dumps(output,indent=2)+'\n',newline='\n')
     print(output['latency_us'])
 if __name__=='__main__':run()

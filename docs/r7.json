@@ -1,0 +1,618 @@
+{
+  "stage": "r7",
+  "reference": "8c6eeb8c0b5f298fbb8de058ee59d661825c70ac",
+  "hardware_tested": false,
+  "flash_allowed": false,
+  "sources_sha256": "f7bed5177ab652764f83ccd62355dd26d298bd3cdd7d8431f0fe0a873328b226",
+  "sbom_base_sha256": "728f3d14139aa7c599fb516931e9d0f46a351d6ba90ba333502c6f6ab1a58d43",
+  "builds": [
+    {
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/build.py",
+      "start": "2026-12-13T13:23:51.444894+00:00",
+      "finish": "2026-12-13T13:24:19.865137+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-build-1797168231444894800.txt",
+      "log_sha256": "b2151d6cdd0bd8c10fbb28777206aae1df84691c977a0b30742a3adf23c13200"
+    },
+    {
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/build.py",
+      "start": "2026-12-13T13:24:20.203997+00:00",
+      "finish": "2026-12-13T13:24:50.258861+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-build-1797168260203997200.txt",
+      "log_sha256": "e053eb8f8ae3836957bd11cc591e9e26c3c834df15668fc29a7e82d08169d14b"
+    }
+  ],
+  "firmware_commit": "0bceceefec626e55b097552e440b55f3a33d9abc",
+  "components": {
+    "kernel.bin": {
+      "bytes": 5706752,
+      "sha256": "8f70595f3a6eec3112e007450a1a600153904deffa52ab368712342583cb387c",
+      "license": "see docs/provenance.md"
+    },
+    "NON-INSTALLABLE-SUR-BBOX.cpio.gz": {
+      "bytes": 5113200,
+      "sha256": "dd542517f65e9cc5d088ab742601e4f91fd7117cbdd6926b5558f95d80152871",
+      "license": "see docs/provenance.md"
+    },
+    "luci-app-mana-network-0.1.0-r7.apk": {
+      "bytes": 4375,
+      "sha256": "b30ca3234f125f2d70dae685bc14aac41f99fdd2f264ff415899405426f8cc18",
+      "license": "GPL-2.0-only"
+    },
+    "mana-diagnostics-0.1.0-r7.apk": {
+      "bytes": 2234,
+      "sha256": "8064d40a8477cfd31a88d37b01d4866f8aa0821d0dc2ee35b779ca26c79d5483",
+      "license": "GPL-2.0-only"
+    },
+    "mana-events-0.1.0-r7.apk": {
+      "bytes": 4508,
+      "sha256": "2253c3e805e904c1b0bf225327bf609dc5c689ccad5d1cda85cdd37abfa91e84",
+      "license": "GPL-2.0-only"
+    },
+    "mana-network-0.1.0-r7.apk": {
+      "bytes": 7179,
+      "sha256": "d655f75c31896447f127f50d235fb04ff28bc1253e8351bc1f5125a88aa621b0",
+      "license": "GPL-2.0-only"
+    }
+  },
+  "environment": "Windows x64, OpenWrt 25.12.6, QEMU TCG 384 MiB 1 vCPU per guest",
+  "r3_coverage": {
+    "T01": {
+      "suite": "hardware",
+      "objective": "Bloquer la construction mat\u00e9rielle",
+      "status": "PASS"
+    },
+    "T02": {
+      "suite": "hardware",
+      "objective": "Refuser une autre cible",
+      "status": "PASS"
+    },
+    "T03": {
+      "suite": "recipe",
+      "objective": "Rejeter les entr\u00e9es invalides",
+      "status": "PASS"
+    },
+    "T04": {
+      "suite": "recipe",
+      "objective": "R\u00e9appliquer sans effet de bord",
+      "status": "PASS"
+    },
+    "T05": {
+      "suite": "recipe",
+      "objective": "D\u00e9tecter une collision",
+      "status": "PASS"
+    },
+    "T06": {
+      "suite": "wire",
+      "objective": "Couper le serveur DHCPv4",
+      "status": "PASS"
+    },
+    "T07": {
+      "suite": "wire",
+      "objective": "Obtenir, renouveler et redemander les baux",
+      "status": "PASS"
+    },
+    "T08": {
+      "suite": "wire",
+      "objective": "Filtrer OFFER, ACK et NAK en conservant les r\u00e9ponses l\u00e9gitimes",
+      "status": "PASS"
+    },
+    "T09": {
+      "suite": "wire",
+      "objective": "R\u00e9soudre via un DNS externe",
+      "status": "PASS"
+    },
+    "T10": {
+      "suite": "recipe",
+      "objective": "Distinguer les causes DNS",
+      "status": "PASS"
+    },
+    "T11": {
+      "suite": "segments",
+      "objective": "R\u00e9pondre aux NS sans \u00e9mettre de RA locale",
+      "status": "PASS"
+    },
+    "T12": {
+      "suite": "segments",
+      "objective": "Isoler les VLAN en IPv4 et IPv6",
+      "status": "PASS"
+    },
+    "T13": {
+      "suite": "recipe",
+      "objective": "Restaurer apr\u00e8s perte du client",
+      "status": "PASS"
+    },
+    "T14": {
+      "suite": "persistence",
+      "objective": "Conserver le pont confirm\u00e9 apr\u00e8s deux extinctions et restaurer sans activation non autoris\u00e9e",
+      "status": "PASS"
+    },
+    "T15": {
+      "suite": "wire",
+      "objective": "Transporter deux clients",
+      "status": "PASS"
+    },
+    "T16": {
+      "suite": "recipe",
+      "objective": "\u00c9viter le NAT implicite",
+      "status": "PASS"
+    },
+    "T17": {
+      "suite": "hardware",
+      "objective": "Interdire la radio sans preuve",
+      "status": "PASS"
+    },
+    "T18": {
+      "suite": "recipe",
+      "objective": "Borner les reconnexions",
+      "status": "PASS"
+    },
+    "T19": {
+      "suite": "extra",
+      "objective": "Configurer la discipline de file",
+      "status": "PASS"
+    },
+    "T20": {
+      "suite": "extra",
+      "objective": "Refuser la gestion anonyme",
+      "status": "PASS"
+    },
+    "T21": {
+      "suite": "recipe",
+      "objective": "Restauration et contr\u00f4le du sch\u00e9ma",
+      "status": "PASS"
+    },
+    "T22": {
+      "suite": "hardware",
+      "objective": "Refuser les faux manifestes",
+      "status": "PASS"
+    },
+    "T23": {
+      "suite": "ui",
+      "objective": "Valider les transitions de la vue fran\u00e7aise",
+      "status": "PASS"
+    },
+    "T24": {
+      "suite": "confinement",
+      "objective": "V\u00e9rifier les commandes QEMU et l\u2019\u00e9coute de gestion standard",
+      "status": "PASS"
+    },
+    "T25": {
+      "suite": "dhcp6",
+      "objective": "V\u00e9rifier DHCPv6 actif et garde sur les trois chemins",
+      "status": "PASS"
+    },
+    "T26": {
+      "suite": "cake",
+      "objective": "Comparer la file native et deux plafonds CAKE",
+      "status": "PASS"
+    },
+    "T27": {
+      "suite": "browser",
+      "objective": "V\u00e9rifier LuCI en navigateur et relire le backend",
+      "status": "PASS"
+    },
+    "T28": {
+      "suite": "smoke",
+      "objective": "D\u00e9marrer le ramdisk livr\u00e9",
+      "status": "PASS"
+    },
+    "T29": {
+      "suite": "state",
+      "objective": "Refuser les chemins hors banc et contr\u00f4ler le format",
+      "status": "PASS"
+    }
+  },
+  "r6_suites": [
+    "observer_ab",
+    "integrity",
+    "hardware",
+    "state",
+    "ui",
+    "fetch",
+    "recipe",
+    "smoke",
+    "persistence",
+    "wire",
+    "segments",
+    "dhcp6",
+    "extra",
+    "storm",
+    "security",
+    "recovery",
+    "browser",
+    "profile",
+    "pathbench",
+    "confinement"
+  ],
+  "checks": {
+    "observer_ab": {
+      "status": "PASS",
+      "marker": "PASS_NATIVE_TOPICS",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/observer_ab.py",
+      "start": "2026-12-13T13:26:27.487492+00:00",
+      "finish": "2026-12-13T13:27:50.923821+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-observer_ab-1797168387487492300.txt",
+      "log_sha256": "2d8724116af278e445d612f97cf8be2986b4efffbb44fd7790d2aed6986c10ee"
+    },
+    "integrity": {
+      "status": "PASS",
+      "marker": "PASS_INTEGRITY",
+      "proof": {
+        "reports/integrity-1797168382614414300.log": "2c5cf8cf298703e2db60bd4acd38640e5be79cb717665c1ad0f4e023d4c2694e"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/integrity.py",
+      "start": "2026-12-13T13:26:21.869211+00:00",
+      "finish": "2026-12-13T13:26:53.675992+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-integrity-1797168381869211800.txt",
+      "log_sha256": "c8dca04998db1535b55de23cc0963e192d5c7c5bb7ee14e30f38986b51abef04"
+    },
+    "hardware": {
+      "status": "PASS",
+      "marker": "Ran 10 tests",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -B -m unittest discover -s hardware -v",
+      "start": "2026-12-13T13:24:50.614499+00:00",
+      "finish": "2026-12-13T13:24:51.333776+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-hardware-1797168290613500500.txt",
+      "log_sha256": "c64771f097f00a294a9d60db59a881d47dd4e4d37a9c760db6bdbe574d55878b"
+    },
+    "state": {
+      "status": "PASS",
+      "marker": "Ran 2 tests",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -B -m unittest discover -s tests -p state_test.py -v",
+      "start": "2026-12-13T13:24:51.336773+00:00",
+      "finish": "2026-12-13T13:24:51.699126+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-state-1797168291336773900.txt",
+      "log_sha256": "fd78b05858c297b6a56bdc34f73144d9dcf332272768494b6d7fa43f902c9978"
+    },
+    "ui": {
+      "status": "PASS",
+      "marker": "# pass 7",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "node --test tests/ui.test.js",
+      "start": "2026-12-13T13:24:51.745562+00:00",
+      "finish": "2026-12-13T13:24:52.400435+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-ui-1797168291745562800.txt",
+      "log_sha256": "387510701e53efd7c1c09d0826ca95a67ebe06d9b8ee7cfa85faa6fba803eb7f"
+    },
+    "fetch": {
+      "status": "PASS",
+      "marker": "OK version.buildinfo",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/fetch.py",
+      "start": "2026-12-13T13:24:52.404437+00:00",
+      "finish": "2026-12-13T13:24:52.958773+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-fetch-1797168292404437300.txt",
+      "log_sha256": "35261db74638692c573d5039bb6572bf29365d0a12a11406ebd766f032270ddb"
+    },
+    "recipe": {
+      "status": "PASS",
+      "marker": "MANA_EXIT=0",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/recipe.py",
+      "start": "2026-12-13T13:24:50.686676+00:00",
+      "finish": "2026-12-13T13:25:45.765049+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-recipe-1797168290685687300.txt",
+      "log_sha256": "cd7462de452f00b3252af22918f9bdd81dc8ef3ad084b446f6539d425db8bdb1"
+    },
+    "smoke": {
+      "status": "PASS",
+      "marker": "LAB_READY",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/smoke.py",
+      "start": "2026-12-13T13:25:45.768062+00:00",
+      "finish": "2026-12-13T13:26:21.868207+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-smoke-1797168345768062100.txt",
+      "log_sha256": "a3f1cb8ab4a5491a8224a3920d7fe0872415d2b481bfaed580e2585d0d862ed6"
+    },
+    "persistence": {
+      "status": "PASS",
+      "marker": "PASS T14",
+      "proof": {
+        "reports/t14-confirm-1797168291758558700.log": "d086ff3e14d9045f602f1f44288f1b9896b6d754389d43e8dad6f8daaefb2d8c",
+        "reports/t14-one-1797168325080843900.log": "ecf8085cce07345857b23c4a6a5264b481ae66eb36fb34f28495fcb5683d3464",
+        "reports/t14-two-1797168358785588800.log": "29c736c12f43ab1de4fe04f8a74fb1b94caf6cf59f3c4cc2814ab9ae0701e30b",
+        "reports/t14-pending-1797168389530599300.log": "f6e4348251c44c83bd06d62d18bc437a7f695998d556e402c1e685d7bb6eaf13",
+        "reports/t14-rollback-1797168440486930400.log": "049527dc402ceecd0e8a12f4678a3d237a54afd80d1d9387bc2548aacb9e91ec",
+        "reports/t14-corrupt-1797168479803841100.log": "d25164f552e092df71522ef3cb3415a926a3f4639c18b3cc71e68f1c4323e1f9",
+        "reports/t14-proposed-1797168479795839900.log": "49646b7f67e66bc41622d27c7f534a9ab9ea6695b144c0ed889b52354cb16bed",
+        "reports/t14-schema-1797168512189006000.log": "67ba78ea3787d32fbbc14f911d30f78c739f273548672425f29e9e0b05f01ce4",
+        "reports/t14-cut-1797168511586740400.log": "cffb4e0d7a3e2b2729c291474624fe294f1f3befb624a86b8b2c5e013fbc01c8",
+        "reports/t14-absent-1797168548116421300.log": "36be065ed58d1cfac338a497fde896f1d3586afa27c59f0e3f3df47b67545298",
+        "reports/t14-inconsistent-1797168549591186700.log": "7a7297ec1b81d2198e784e0b1818d830a3215ac727f67d24c79e011abb473397",
+        "reports/t14-duplicate-1797168580459322700.log": "20facab3e7fee18e20267fab08725cec0ed9953d79f53638e10d70a06120c296",
+        "reports/t14-illegal-1797168582011510200.log": "2a3f9919e74a4078fc5b91af19c695a3ea39f209de98497c537da074f94654c4",
+        "reports/t14-owner-1797168612250731900.log": "0462aa90ab9e7c5d134e3e60fbba5be98ce0175360488e1f01a6ad7af198cd24"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/persistence.py",
+      "start": "2026-12-13T13:24:50.640278+00:00",
+      "finish": "2026-12-13T13:30:40.130729+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-persistence-1797168290640278400.txt",
+      "log_sha256": "16caa380cde2adbb72ea736e200a95ffa27f1c3d6ee5e682307d27ff1a22e2d8"
+    },
+    "wire": {
+      "status": "PASS",
+      "marker": "PASS T08",
+      "proof": {
+        "reports/port0-1797168400207384600.pcap": "4bdd547959fefbe47854fa6a315f892b1fc52cc695a4811f3b32758b6b909b10",
+        "reports/port1-1797168400207384600.pcap": "8795a8d9633bd59f8293ece3598e2aace8a423cc81bc311509952347fff6c30d"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/wire.py",
+      "start": "2026-12-13T13:26:39.862549+00:00",
+      "finish": "2026-12-13T13:28:27.988220+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-wire-1797168399862549500.txt",
+      "log_sha256": "8a6344887c1eedfe9b239d544a4ca8afa08bc8faeaaf1e772b9366e7f7cc4d4d"
+    },
+    "segments": {
+      "status": "PASS",
+      "marker": "PASS VLAN DHCP",
+      "proof": {
+        "reports/port0-1797168508227778900.pcap": "3e946f6c65ad1ce6a46cc4af96d7cfc68a0c8c5d9c5f861f8354be74124d55f3",
+        "reports/port1-1797168508227778900.pcap": "c9edf906b4d7019d61797e18fa3f864f1c6ae860383986ccbc5e4248b9a084e1"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/segments.py",
+      "start": "2026-12-13T13:28:27.990219+00:00",
+      "finish": "2026-12-13T13:29:22.761774+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-segments-1797168507990219900.txt",
+      "log_sha256": "4a94be0e91f087b73b6c150c5e2b4a284758deb55ee9ef2b1ffae68828d08c7e"
+    },
+    "dhcp6": {
+      "status": "PASS",
+      "marker": "PASS both PCAPs 60",
+      "proof": {
+        "reports/dhcp6-1797168563644614200.log": "4d7fa4c9b0ece2f7efee4f8e4fe443b01449bd9b8291085327cc34b6a25609c5",
+        "reports/dhcp6-port0-1797168563076823400.pcap": "1de21508b0e5d2f069fe1501ad98a44110c8d727bd1777c54f0ef762f051273b",
+        "reports/dhcp6-port1-1797168563076823400.pcap": "44f1093f378512ec17bb80457be6f34377b5a1cea823c8c78ddd845a357ccdf1"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/dhcp6.py",
+      "start": "2026-12-13T13:29:22.763775+00:00",
+      "finish": "2026-12-13T13:30:46.255184+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-dhcp6-1797168562763775300.txt",
+      "log_sha256": "db949627b4dad53e229123ff4f9bf214d0eea9421bbc806d0442eb87237ff2b7"
+    },
+    "extra": {
+      "status": "PASS",
+      "marker": "PASS T19-CAKE",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/extra.py",
+      "start": "2026-12-13T13:30:46.258183+00:00",
+      "finish": "2026-12-13T13:31:20.939356+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-extra-1797168646258183100.txt",
+      "log_sha256": "2cb8ccb8f9fe357347d2130d1394a9d07deff568bab455b08067cbc290a446ba"
+    },
+    "storm": {
+      "status": "PASS",
+      "marker": "PASS_detach",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/storm.py",
+      "start": "2026-12-13T13:39:26.122997+00:00",
+      "finish": "2026-12-13T13:40:07.570367+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-storm-1797169166122997000.txt",
+      "log_sha256": "5e9ffe81066d02c63499d9291d44ec5de282722b49e33519a5e2f06d08f478c7"
+    },
+    "security": {
+      "status": "PASS",
+      "marker": "PASS R4.3",
+      "proof": {
+        "reports/security-1797168295325568300.log": "ceecea25e011c65b77b0bd9dfe48f0e7b492197b17334c16a0097839ae2c3727",
+        "reports/security-1797168295325568300.json": "9e9873250cd5ec6d3e380fbaaabb11b950abd275f58dcb76a3a6c99e503bce25"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -B tools/security.py r7",
+      "start": "2026-12-13T13:24:54.291256+00:00",
+      "finish": "2026-12-13T13:25:57.940875+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-security-1797168294291256900.txt",
+      "log_sha256": "6976651c931d3c4f978cb8098ccc359f1939d523e5275cab980437b5e8d8abad"
+    },
+    "recovery": {
+      "status": "PASS",
+      "marker": "RECOVERY_RC=0",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/recovery.py",
+      "start": "2026-12-13T13:25:57.942429+00:00",
+      "finish": "2026-12-13T13:26:27.485492+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-recovery-1797168357942429500.txt",
+      "log_sha256": "fe925f7c63be874511afeb76f98188c3111388ce214650f6cf9ffee2feac20ce"
+    },
+    "browser": {
+      "status": "PASS",
+      "marker": "Chrome closed",
+      "proof": {
+        "reports/browser-1797168415236768400.log": "ba92a8d090215734c490367e5d4d44ff9a0da12b480baba87a3df7f71976385d",
+        "reports/browser-1797168457418-desktop.png": "bd34aedc8cdf0e69f2365bbfd7e05758f0c9a65cf16819904fe569d28e964a9b",
+        "reports/browser-1797168457418-pending.png": "a48fcb4b83d7e4744863cc3d186d448eb209f917f428f354fe286fed9c26b14f",
+        "reports/browser-1797168457418-mobile.png": "b67a257fa7a0ab541541677f10de7d1c0c163c346da50e657220630155b86886",
+        "reports/browser-1797168457418-rollback.png": "b93afc7fbe863be8d006ca0af83836c5c20c858c3b50d6b36eb1ee8bd5573a6d",
+        "reports/browser-1797168544540972700.log": "d8b7166cfb96f0e2e7395e053191afdd7e9c8a9720b97200e614547ea8b42fad",
+        "reports/browser-1797168457418-reconnected.png": "323defabec46cdcacebe0b3947e2ca8351642f9dc78de29598a9211607d19f34"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/browser.py",
+      "start": "2026-12-13T13:26:53.677991+00:00",
+      "finish": "2026-12-13T13:29:48.066781+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-browser-1797168413677991400.txt",
+      "log_sha256": "ef484d33eb62e72e61a1323c0f0421c98065fbc287abe64e8ace0f81ca9b9b51"
+    },
+    "profile": {
+      "status": "PASS",
+      "marker": "PASS r7",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/profile_lab.py r7",
+      "start": "2026-12-13T13:36:13.110326+00:00",
+      "finish": "2026-12-13T13:39:26.120996+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-profile-1797168973110326400.txt",
+      "log_sha256": "62d0be0ee1b74e5436198db6018b62ce6fb2ac9fb2181d3e7d06518fbb0559fe"
+    },
+    "pathbench": {
+      "status": "PASS",
+      "marker": "PASS R5.2",
+      "proof": {
+        "reports/pathbench-1797168423397446100.log": "2a0f9785ec5f7557d7382eef683414785206d725847e5523b2fe0da7dbc60cf8",
+        "reports/pathbench-port0-1797168423396448000.pcap": "32c2bd6199c2c9d13d39e9a149660831d7111e3f45bda7593af090dfb5a18620",
+        "reports/pathbench-port1-1797168423396448000.pcap": "806970e8f4abd82f76226a7055938b4f6e6bf51ab5c20ba39f3b4cf91e6b20c1",
+        "reports/pathbench-1797168546049106400.json": "fa5103b6c74e231e77ba6380745115975808b87c637e960888406c6f5493e9b7"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/pathbench.py",
+      "start": "2026-12-13T13:27:00.396491+00:00",
+      "finish": "2026-12-13T13:29:06.094097+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-pathbench-1797168420395490100.txt",
+      "log_sha256": "91fd966b109a829bdf197cfabe599aa41bcb1cb68ab005007535f469b11ec638"
+    },
+    "confinement": {
+      "status": "PASS",
+      "marker": "PASS T24",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/confinement.py",
+      "start": "2026-12-13T13:46:44.079908+00:00",
+      "finish": "2026-12-13T13:46:44.484599+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-confinement-1797169604079908000.txt",
+      "log_sha256": "f64802909ed81e2d2197b2fd5c6885357d0d7c9e371424a3c9b4b02a223f5eae"
+    },
+    "cake": {
+      "status": "PASS",
+      "marker": "PASS CAKE",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/cake.py",
+      "start": "2026-12-13T13:34:22.059585+00:00",
+      "finish": "2026-12-13T13:36:12.777039+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-cake-1797168862059585700.txt",
+      "log_sha256": "f19cadb9f1b373d72b7b23820c1c58310737d4f94b79276056080a0f80678d53"
+    },
+    "transit": {
+      "status": "PASS",
+      "marker": "PASS TRANSIT",
+      "proof": {
+        "reports/transit-1797169209875496400-in.pcap": "a265a0fc46217c474abe00c8a2310bd7c4edf88cb13dcc1a8d03eae076792d2d",
+        "reports/transit-1797169209875496400-out.pcap": "9b5fe7ac8c65fc1f5ea670d3cede06c6f121d73d23a0f00be06a6a9b73de4ce0",
+        "reports/transit-1797169209875496400-left.pcap": "d114aaca7c11efed1f504779890d5f86800cb2b29046ecd087e3b3da7100b608",
+        "reports/transit-1797169209875496400-right.pcap": "a007652c5c2d04956ee04ebf44d78d6566b2432fc08e6cefff208f15113f02d1"
+      },
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/transit.py",
+      "start": "2026-12-13T13:40:09.476361+00:00",
+      "finish": "2026-12-13T13:43:40.542240+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-transit-1797169209475362900.txt",
+      "log_sha256": "c83a317b29c75fa235010cf5f4f46a9823301e87c3d509cdbcbb02ebad465813"
+    },
+    "trust": {
+      "status": "PASS",
+      "marker": "PASS signature",
+      "proof": {},
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/trust.py",
+      "start": "2026-12-13T13:35:30.072007+00:00",
+      "finish": "2026-12-13T13:35:31.805938+00:00",
+      "exit_code": 0,
+      "local_log": "reports/run-trust-1797168930072007600.txt",
+      "log_sha256": "9fad2da3d38217f8b49eb044c94e187492aedc78cfb29450f4429fde79f68825"
+    }
+  },
+  "previous_failures": [
+    {
+      "name": "pathbench",
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/pathbench.py",
+      "start": "2026-12-13T13:24:50.583169+00:00",
+      "finish": "2026-12-13T13:26:39.859552+00:00",
+      "exit_code": 1,
+      "local_log": "reports/run-pathbench-1797168290583169100.txt",
+      "log_sha256": "392a1607fd91c5ef938933f7bfcf4f9185f7fae1480215048da921345dfd40e7"
+    },
+    {
+      "name": "transit",
+      "candidate": "1",
+      "release": "r7",
+      "command": "python -u tools/transit.py",
+      "start": "2026-12-13T13:31:21.168668+00:00",
+      "finish": "2026-12-13T13:34:21.741654+00:00",
+      "exit_code": 1,
+      "local_log": "reports/run-transit-1797168681168668400.txt",
+      "log_sha256": "7375eee6eeb1d8f84032c878a644f941cf59fadc47c978a6cffc56475372b38c"
+    }
+  ],
+  "limitations": [
+    "unsigned local APKs",
+    "QEMU signing certificate validity unresolved",
+    "7-Zip MSI unsigned",
+    "idle CPU and priority event latency require longer controlled trials"
+  ],
+  "exceptions": {
+    "physical": "BLOCKED",
+    "qosify": "SKIPPED",
+    "hardware_offload": "SKIPPED",
+    "adaptive_delay": "FAIL"
+  }
+}

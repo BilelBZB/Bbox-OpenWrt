@@ -1,3 +1,17 @@
+# Reprise sur dev/bbox-wifi7-r7
+
+[Qualification et reconstruction](docs/qualification-r7.md) · [Preuves](docs/r7.json) · [RPC](docs/rpc-r7.md) · [Sécurité](docs/security-r7.md) · [Routeur](docs/transit-r7.md) · [Issue #5](https://github.com/BilelBZB/Bbox-OpenWrt/issues/5)
+
+**Laboratoire OpenWrt 25.12.6 sous QEMU x86/64. Aucune image installable sur Bbox.** hardware_tested=false et flash_allowed=false.
+
+Vérifier le HEAD distant, les trois worktrees et les travaux concurrents. Utiliser uniquement la procédure R7 ci-dessus et conserver le cache, les journaux et les disques virtuels. Consulter docs/r7.json pour les commandes, les codes retour et les empreintes. Le commit de sources embarquées est 0bcecee. Les APK et l’image sont sous artifacts/r7.
+
+Poursuivre les mesures longues du coût au repos et des délais événementiels sur un hôte maîtrisé. Tester les garde-fous sur trafic accéléré avant toute activation. Établir une politique de signature et une ancre de confiance pour le démarrage avant toute diffusion binaire. Le prochain travail matériel exige l’identification de la carte et une méthode de récupération éprouvée.
+
+## Historique de la branche r4–r6
+
+Les commandes historiques qui suivent concernent uniquement les anciennes versions.
+
 # Reprendre sur dev/bbox-wifi7-r4-r6
 
 [Qualification et reconstruction r6](docs/qualification-r6.md) · [Résultats](docs/r6.json) · [Décisions réseau](docs/queues.md) · [Observateur](docs/events.md)

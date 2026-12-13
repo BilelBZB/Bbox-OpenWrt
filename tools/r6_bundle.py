@@ -4,17 +4,20 @@ from recipe import image, payload
 import subprocess, json, zipfile, io
 
 def bundle(check_only=False):
-    if edition!='r6-final' or not __debug__:
-        raise ValueError('R6 candidate 2 only')
-    data=load('docs/r6.json')
+    if edition not in ('r6-final','r7') or not __debug__:
+        raise ValueError('R6 candidate 2 or R7 only')
+    version='r7' if edition=='r7' else 'r6'
+    data=load(f'docs/{version}.json')
     assert not data['flash_allowed'] and not data['hardware_tested']
-    assert len(data['checks'])==20 and all(c['status']=='PASS' for c in data['checks'].values())
+    assert len(data['checks'])==(23 if version=='r7' else 20) and all(c['status']=='PASS' for c in data['checks'].values())
     assert sha('sources.lock')==data['sources_sha256']
     assert sha('docs/rootfs-licenses.json')==data['sbom_base_sha256']
     assert git('log','-1','--format=%H','--','packages')==data['firmware_commit']
     compare=P('build')/('reassembled-'+sha(ram)+'.gz')
-    if not compare.exists():
-        image({**payload(),'etc/mana-persistent':b'3'},compare)
+    if compare.exists():
+        import time
+        compare=compare.with_name(f'reassembled-{time.time_ns()}.gz')
+    image({**payload(),'etc/mana-persistent':b'3'},compare)
     assert sha(compare)==sha(ram)
     binaries=[kernel,ram,*sorted(pkg.glob('*.apk'))]
     assert len(binaries)==len(data['components'])==6
@@ -25,7 +28,7 @@ def bundle(check_only=False):
         assert sha(path)==entry['sha256']
         items[path.relative_to(ram.parent.parent).as_posix()]=path.read_bytes()
         if path.suffix=='.apk':
-            inventory.append(dict(name=path.name.removesuffix('-0.1.0-r6.apk'),version='0.1.0-r6',**entry))
+            inventory.append(dict(name=path.name.removesuffix(f'-0.1.0-{version}.apk'),version='0.1.0-'+version,**entry))
     print('Reassembled',sha(compare),'inventory',len(inventory))
     if check_only:return
     if git('status','--porcelain'):raise RuntimeError('commit qualification first')
@@ -36,7 +39,7 @@ def bundle(check_only=False):
     with zipfile.ZipFile(io.BytesIO(archive)) as src:
         for obj in src.infolist():
             if not obj.is_dir():items['source/'+obj.filename]=src.read(obj)
-    dest=ram.parent.parent/('R6-QEMU-NON-INSTALLABLE-'+head[:12]+'.zip')
+    dest=ram.parent.parent/(version.upper()+'-QEMU-NON-INSTALLABLE-'+head[:12]+'.zip')
     with zipfile.ZipFile(dest,'x') as out:
         for name,content in sorted(items.items()):
             out.writestr(zipfile.ZipInfo(name,(2026,12,13,0,0,0)),content,zipfile.ZIP_DEFLATED)

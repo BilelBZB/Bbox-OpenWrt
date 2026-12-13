@@ -39,3 +39,11 @@ Les preuves complètes restent locales. Les essais utilisent exclusivement les i
 ## 2026-12-13 — r4 à r6
 
 Référence r3 figée, second worktree et cache partagé. R4 ajoute le profilage, les diagnostics en RAM et les contrôles RPC. R5 mesure les files et les chemins du pont, puis écarte le seuil adaptatif après rejeu. R6 corrige le refus d’une requête LuCI légitime, rend la génération de données du banc robuste aux blocs répétés et mesure les entrées en attente pendant les rafales. Les échecs initiaux restent dans les journaux locaux. La [qualification](../docs/qualification-r6.md) et les [empreintes](../docs/r6.json) couvrent la seconde candidate. Aucun flash, aucune importation privée, aucune promotion des réglages expérimentaux.
+
+## 2026-12-13 — R7
+
+Départ sur 8c6eeb8 dans un worktree indépendant. Le premier démarrage r3 atypique est conservé dans la série ABBA. Après instrumentation, le regroupement UCI et les lectures intégrées réduisent les temps de statut. Aucun cache de réponse. Deux compilations identiques de la candidate durcie. Validation des contrôles du journal, du crash du collecteur et du navigateur.
+
+Le premier rapport du pont cherchait les modules amont dans le répertoire des APK locaux. Le banc corrigé sépare les chemins et ajoute un échange pendant la panne du collecteur. Le routeur a d’abord partagé un préfixe IPv6 avec la gestion, puis les captures ont révélé un défaut de découverte des voisins. Le banc isole le préfixe et autorise les types NDP nécessaires. Les premières comparaisons de trames ont révélé des pertes de datagrammes et des regroupements TCP. La recette finale vérifie la provenance des trames et réconcilie les octets après regroupement. Le débit est plafonné à l’identique y compris avec flowtable.
+
+[Résultats et anciennes tentatives](../docs/r7.json) et [instructions de reprise](../docs/qualification-r7.md). Les sources et les journaux locaux sont conservés sans nettoyage.

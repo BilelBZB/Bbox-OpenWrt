@@ -1,3 +1,15 @@
+# R7 — qualification logicielle
+
+[Qualification et reconstruction](docs/qualification-r7.md) · [Preuves](docs/r7.json) · [RPC](docs/rpc-r7.md) · [Sécurité](docs/security-r7.md) · [Routeur](docs/transit-r7.md) · [Issue #5](https://github.com/BilelBZB/Bbox-OpenWrt/issues/5)
+
+**Laboratoire OpenWrt 25.12.6 sous QEMU x86/64. Aucune image installable sur Bbox.** hardware_tested=false et flash_allowed=false.
+
+23 contrôles exécutables réussis, avec couverture des 20 suites r6 et des 29 scénarios r3. Les périmètres se recouvrent. Deux essais du banc ont échoué avant correction et rejeu. La règle adaptative ne franchit toujours pas le seuil expérimental. Les limites de confiance de QEMU et 7-Zip, les APK locaux non signés et le coût sous rafales restent documentés. Aucune validation physique.
+
+## Historique de la branche r4–r6
+
+Les commandes historiques qui suivent concernent uniquement les anciennes versions.
+
 # État de la candidate r6
 
 [Qualification et reconstruction r6](docs/qualification-r6.md) · [Résultats](docs/r6.json) · [Décisions réseau](docs/queues.md) · [Observateur](docs/events.md)
