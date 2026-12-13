@@ -53,7 +53,7 @@ def image(extra, target=ram):
     target.write_bytes(gzip.compress(buf,compresslevel=3,mtime=0))
 
 class VM:
-    def __init__(self,label='boot',net=None, target=ram,case=''):
+    def __init__(self,label='boot',net=None, target=ram,case='',monitor=None):
         if case and not re.fullmatch('[a-z]+',case): raise ValueError(case)
         P('reports').mkdir(exist_ok=True)
         self.log=open('reports/'+label+'-'+str(time.time_ns())+'.log','wb')
@@ -62,8 +62,14 @@ class VM:
         self.q=queue.Queue()
         self.log.flush()
         self.p=subprocess.Popen(args,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        if monitor:
+            try:monitor.attach(self.p)
+            except Exception:
+                self.close()
+                raise
         def collect():
             while b:=self.p.stdout.read1(8192):
+                if monitor:monitor.observe(b)
                 self.log.write(b);self.log.flush();self.q.put(b)
             self.q.put(None)
         threading.Thread(target=collect,daemon=True).start()
