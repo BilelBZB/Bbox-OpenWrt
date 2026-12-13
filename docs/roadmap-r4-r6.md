@@ -1,0 +1,9 @@
+# Du laboratoire r3 à la qualification r6
+
+Référence gelée [9f2d6c9](https://github.com/BilelBZB/Bbox-OpenWrt/commit/9f2d6c9d57cba95e01249ae1fe4245f494c2ed41). Développement séparé sur `dev/bbox-wifi7-r4-r6`. Le verrou sources.lock et [les licences](rootfs-licenses.json) restent les références. Les méthodes de regroupement, de diagnostic et d’évaluation sont développées indépendamment. Aucun code ni historique privé n’est importé.
+
+- [R4](https://github.com/BilelBZB/Bbox-OpenWrt/issues/2) mesure cinq démarrages, le coût des appels, les erreurs, les ACL et le comportement sous rafales. Le collecteur s’appuie sur [ubus](https://github.com/jow-/ucode/blob/85922056/lib/ubus.c) et [uloop](https://github.com/jow-/ucode/blob/85922056/lib/uloop.c). Il consomme les événements de [netifd](https://github.com/openwrt/netifd/blob/cbb83a18/ubus.c) et de [procd](https://github.com/openwrt/procd/blob/58eb263d/service/instance.c). Le traitement reste hors chemin des paquets.
+- [R5](https://github.com/BilelBZB/Bbox-OpenWrt/issues/3) compare les files, mesure la garde DHCP, évalue les temporisations sur un corpus distinct. Garder les réglages natifs si le gain est incertain. Aucun apprentissage ou passage en code natif sans justification expérimentale.
+- [R6](https://github.com/BilelBZB/Bbox-OpenWrt/issues/4) réunit les paquets retenus, contrôle les empreintes, la restauration, les mesures et la sécurité. La validation de laboratoire ne qualifie aucune carte.
+
+Les seuils proposés sont un surcoût au repos inférieur à 5 points de CPU et 10 Mio de mémoire résidente, et un objectif de réduction du p95 de 20 % lors des tempêtes à sécurité constante. Une observation sans référence comparable ne démontre aucun gain. Les fonctions adaptatives restent en observation jusqu’à validation humaine. Aucun serveur externe, aucune action radio, aucun flash.
