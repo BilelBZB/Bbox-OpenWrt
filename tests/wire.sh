@@ -17,6 +17,6 @@ sleep 3
 nft -f /usr/share/mana/guard.nft
 ip a
 echo BRIDGE_READY
-sleep 12
+sleep 19
 nft list table netdev mana_guard || true
 echo WIRE_END

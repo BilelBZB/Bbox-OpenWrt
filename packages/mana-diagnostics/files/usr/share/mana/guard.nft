@@ -6,10 +6,13 @@ table netdev mana_guard {
   type filter hook ingress device "eth0" priority -300; policy accept;
   udp sport 67 udp dport 68 counter drop
   ether type vlan vlan type ip ip protocol udp udp sport 67 udp dport 68 counter drop
+  udp sport 547 udp dport 546 counter drop
  }
  chain upstream {
   type filter hook ingress device "eth1" priority -300; policy accept;
   ip saddr 198.18.0.2 udp sport 67 udp dport 68 counter accept
   udp sport 67 udp dport 68 counter drop
+  ip6 saddr fe80::2 udp sport 547 udp dport 546 counter accept
+  udp sport 547 udp dport 546 counter drop
  }
 }

@@ -27,6 +27,9 @@ def dhcp(mac,kind,lease=zero,renew=False,src=authority,to=broadcast):
     data=pack('!BBBBIHH4s4s4s4s16s192xI',1+reply,1,6,0,0x3100+mac[-1]+(256 if renew else 0),0,0 if renew and to!=broadcast else 0x8000,ci,yi,zero,zero,mac,0x63825363)+options+b'\xff'
     return udp(b'\x02\x00\x00\x00\x00\x33' if reply else mac,src if reply else ci,allip if to==broadcast else server,67 if reply else 68,68 if reply else 67,data.ljust(300,b'\0'),to)
 
+def tagged(frame,vid):
+    return frame[:12]+pack('!HH',0x8100,vid)+frame[12:]
+
 def typ(f):
     if len(f)>284 and f[34:38]==pack('!HH',67,68) and f[282:284]==b'5\x01': return f[284]
 
@@ -82,11 +85,11 @@ class Wire:
     def run(self):
         extra=payload()
         extra['etc/rc.local']=P('tests/wire.sh').read_text().encode()
-        target=P('build/wire-r2.cpio.gz')
+        target=P('build/wire-r3.cpio.gz')
         image(extra,target)
         v=VM('wire',self.args,target)
         try:
-            print(v.wait(b'ROUTER_READY',140)[-600:],flush=True)
+            print(v.wait(b'ROUTER_READY',250)[-600:],flush=True)
             a,b=self.s
             for mac in clients:
                 offer=self.exchange(dhcp(mac,1),2)
@@ -98,7 +101,9 @@ class Wire:
                 a.send(arp)
                 list(self.frames(.3))
                 self.exchange(dhcp(mac,3,lease,True,to=ack[6:12]),5)
-                print('lease renewed',socket.inet_ntoa(lease),flush=True)
+                rebound=self.exchange(dhcp(mac,3,lease,True),5)
+                assert rebound[58:62]==lease and rebound[26:30]==server
+                print('lease renewed and rebound',socket.inet_ntoa(lease),flush=True)
             print('PASS T07 local DORA and renewal',flush=True)
             self.dns(mac,lease,ack[6:12])
             print(v.wait(b'BRIDGE_READY',90)[-450:],flush=True)
@@ -110,18 +115,60 @@ class Wire:
             assert not any(f[12:14]==b'\x86\xdd' and ((f[20]==58 and f[54]==134) or (f[20]==17 and f[54:56]==pack('!H',547))) for i,f in seen)
             assert all(any(i==1 and f==q for i,f in seen) for q in (tests[0],tests[-1]))
             print('PASS T06 OFF, T15 two MACs forwarded',flush=True)
-            good=dhcp(mac,5,lease)
-            bad=dhcp(mac,6,src=ip('198.18.0.99'))
-            b.send(good);b.send(bad);a.send(bad)
-            result=list(self.frames(2))
-            assert (0,good) in result
-            print('external ACK delivered; unwanted NAK observations',sum(f==bad for i,f in result),flush=True)
-            stats=v.wait(b'WIRE_END',90)
-            print(stats[-1100:])
-            assert stats.count('packets 1 bytes 328 drop')==2
-            assert all(f!=bad for i,f in result)
-            print('PASS T08 synthetic guard')
+            # Label every probe by transaction id to distinguish both ingress paths in PCAP.
+            index=0
+            def probe(i,f,allow):
+                nonlocal index
+                index+=1
+                frame=wrap(f[:46]+pack('!I',0x72000000+index)+f[50:])
+                (allowed if allow else denied).append((1-i,frame))
+                self.s[i].send(frame)
+            allowed=[]
+            denied=[]
+            for vid in (0,20,30):
+                wrap=lambda f:tagged(f,vid) if vid else f
+                for kind in (2,5,6):
+                    good=dhcp(mac,kind,lease if kind!=6 else zero)
+                    bad=dhcp(mac,kind,lease if kind!=6 else zero,src=ip('198.18.0.99'))
+                    probe(1,good,True)
+                    probe(1,bad,False)
+                    probe(0,bad,False)
+                    probe(0,good,False)
+                for i in (0,1):
+                    for req in tests[:3]:
+                        probe(i,req,True)
+            result=list(self.frames(3))
+            missing=[j for j,q in enumerate(allowed) if q not in result]
+            leak=[j for j,q in enumerate(denied) if q in result]
+            stats=v.wait(b'WIRE_END',100)
+            print(stats[-1600:])
+            print('missing',missing,'leaked',leak)
+            assert not missing and not leak
+            for chain,expected in zip(stats.split('chain ')[1:],(18,9),strict=True):
+                assert sum(map(int,re.findall(r'packets (\d+) bytes \d+ drop',chain)))==expected
+            assert 'packets 9 bytes' in stats
+
         finally:
             v.close()
             for s in self.s:s.close()
+        captures=[capture(P(a.split('file=')[1])) for a in self.args if 'file=reports/' in a]
+        for group,passed in [(allowed,1),(denied,0)]:
+            for i,f in group:
+                assert captures[1-i].count(f)==1 and captures[i].count(f)==passed
+        print('PASS T08 27 authorized frames, 27 blocked, native and VLAN 20/30, PCAP verified')
+
+def capture(path):
+    data=path.read_bytes()
+    print(path,digest(data))
+    assert data[:4]==bytes.fromhex('d4c3b2a1')
+    pos=24
+    frames=[]
+    while pos<len(data):
+        size=unpack('<I',data[pos+8:pos+12])[0]
+        pos+=16
+        frames.append(data[pos:pos+size])
+        pos+=size
+    assert pos==len(data)
+    return frames
+
 if __name__=='__main__': Wire().run()
