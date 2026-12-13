@@ -26,6 +26,7 @@ def scan(name,b):
                 if (name,hashlib.sha256(line.encode()).hexdigest()) in reviewed:continue
                 issues.append((name,i,key))
 commits=git('rev-list','--all').split()
+blobs={}
 for ref in commits:
     scan(ref[:10],git('cat-file','commit',ref))
     for row in git('ls-tree','-rz',ref).split(b'\0'):
@@ -36,7 +37,16 @@ for ref in commits:
         if mode not in (b'100644',b'100755') or not re.match(r'^(?:tools/|docs/|tests/|profiles/lab/|profiles/segments/(?:network|isolation\.nft)$|packages/|hardware/|openwrt/|reports/(?:tests.json|session.md)$|[A-Z_]+\.md$|LICENSE$|sources.lock$|\.gitignore$|\.gitattributes$)',name):
             issues.append((name,'unexpected path'))
         if oid not in seen:
-            scan(name,git('cat-file','blob',oid));seen.add(oid)
+            blobs[oid]=name;seen.add(oid)
+packed=subprocess.check_output(['git','cat-file','--batch'],input=b''.join(o+b'\n' for o in blobs))
+pos=0
+for oid,name in blobs.items():
+    end=packed.index(b'\n',pos)
+    actual,kind,size=packed[pos:end].split()
+    if oid!=actual or kind!=b'blob':raise ValueError(name)
+    pos=end+1
+    scan(name,packed[pos:pos+int(size)])
+    pos+=int(size)+1
 print(len(commits),'commits',len(seen),'blobs',len(issues),'alerts')
 for issue in issues:print(issue)
 sys.exit(bool(issues))

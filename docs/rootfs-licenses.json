@@ -1,0 +1,957 @@
+{
+  "source_sha256": "55e52bb34de582a1ebe56bd50f94ff54ac7c77f5bca9cae807656d1930456da4",
+  "packages": [
+    {
+      "name": "apk-mbedtls",
+      "version": "3.0.5-r3",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1ukbKTKv5sOfMUoOM5pMK9P3paN4="
+    },
+    {
+      "name": "attendedsysupgrade-common",
+      "version": "10",
+      "arch": "noarch",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1ac3Exb2g7b3pV3h04ToPR3REv4I="
+    },
+    {
+      "name": "base-files",
+      "version": "1718~981c978eff",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1tpHsfvm8jDgIApTRVKGLwY1BHZ4="
+    },
+    {
+      "name": "busybox",
+      "version": "1.37.0-r6",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1HtXHT13mPpMDY4XdLydctjGF/ac="
+    },
+    {
+      "name": "ca-bundle",
+      "version": "20260816-r1",
+      "arch": "noarch",
+      "license": "GPL-2.0-or-later MPL-2.0",
+      "apk_checksum": "Q1ydpdzolUshToaQlkVlxr46VJxxY="
+    },
+    {
+      "name": "cgi-io",
+      "version": "2026.07.21~31cb3c89-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-or-later",
+      "apk_checksum": "Q1dsVjSCUZXn08tqRS4dtaHH6xDco="
+    },
+    {
+      "name": "dnsmasq",
+      "version": "2.93-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1ROzmYZYmEmeYlGPnELJjJknM/jY="
+    },
+    {
+      "name": "dropbear",
+      "version": "2025.89-r3",
+      "arch": "x86_64",
+      "license": "MIT",
+      "apk_checksum": "Q1lQOEWuI70llnm2YZOEGb2HrdSe8="
+    },
+    {
+      "name": "e2fsprogs",
+      "version": "1.47.3-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1WdoYLtcsgesiuAfnzYyBNbV/wQE="
+    },
+    {
+      "name": "firewall4",
+      "version": "2025.03.17~b6e51575-r2",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1kBG1t4mnxTyuv+xpjImLcp5tiHs="
+    },
+    {
+      "name": "fstools",
+      "version": "2026.05.23~16718b6e-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1ovr9hR8O/WOlpcPrRrkE2iiW7VA="
+    },
+    {
+      "name": "fwtool",
+      "version": "2025.10.03~04cd252e-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1ccJgnlmDBsNfv9Gbg0V/ugf4mx4="
+    },
+    {
+      "name": "getrandom",
+      "version": "2025.10.30~6f78fa49-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1MFPUMETxv7JGEtSNtqYpIG26yog="
+    },
+    {
+      "name": "grub2",
+      "version": "2.12-r1",
+      "arch": "x86_64",
+      "license": "GPL-3.0-or-later",
+      "apk_checksum": "Q1nH7j7ip1at4zzSnbuG8qO3h+hCo="
+    },
+    {
+      "name": "grub2-bios-setup",
+      "version": "2.12-r1",
+      "arch": "x86_64",
+      "license": "GPL-3.0-or-later",
+      "apk_checksum": "Q1qkh3v6wFsETR0Jy2bvPiZ9/yD+0="
+    },
+    {
+      "name": "grub2-efi",
+      "version": "2.12-r1",
+      "arch": "x86_64",
+      "license": "GPL-3.0-or-later",
+      "apk_checksum": "Q1vpmO3z3MhMrUg+EonIsELpEzW4o="
+    },
+    {
+      "name": "jansson4",
+      "version": "2.14.1-r1",
+      "arch": "x86_64",
+      "license": "MIT",
+      "apk_checksum": "Q1HKFiO1fr5qw3bgYEV8hVvha89JY="
+    },
+    {
+      "name": "jshn",
+      "version": "2026.06.19~7dd12784-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1oDq6+W7TPNVJyKD7Zey0wQi6DUw="
+    },
+    {
+      "name": "jsonfilter",
+      "version": "2026.03.16~b9034210-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1aj/S/U5NdAz2ht4bXXoKFdz59Mg="
+    },
+    {
+      "name": "kernel",
+      "version": "6.12.112~b4125196ecec75391093e1e2edeba490-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1gzhGjkpceZfTLUkw0NFHXNDTXeg="
+    },
+    {
+      "name": "kmod-button-hotplug",
+      "version": "6.12.112-r3",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1VKxi3OYocznEOhvE5gHfB13mwJI="
+    },
+    {
+      "name": "kmod-crypto-crc32c",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1qKb5jLqla6ZWjGLNRwL8ZbEsThE="
+    },
+    {
+      "name": "kmod-crypto-hash",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1tIe64W4g3ayX6pUt2U8NV0Exn34="
+    },
+    {
+      "name": "kmod-fs-vfat",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1MyMWF286z0tdxVyeoJdVhDXrCy0="
+    },
+    {
+      "name": "kmod-input-core",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1gjrtRfpS3bviTzPN3/dQbUic/co="
+    },
+    {
+      "name": "kmod-lib-crc-ccitt",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1iQh3TNKkjDk/6cv7vn939ElV1HE="
+    },
+    {
+      "name": "kmod-lib-crc32c",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1DKEEGUkwdAJGzNLMZCiuREUPpgg="
+    },
+    {
+      "name": "kmod-nf-conntrack",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1kVBQW3wm/cPFGf0/Wz/Q7aS28go="
+    },
+    {
+      "name": "kmod-nf-conntrack6",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1dgy1IQh05j2CokKzVjpyQkGFSLM="
+    },
+    {
+      "name": "kmod-nf-flow",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1l9SB3XnlGT9ytkKy0uS8S9anJ44="
+    },
+    {
+      "name": "kmod-nf-log",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1+NRHY3Q6NdjqgAA/DT2w094UNvk="
+    },
+    {
+      "name": "kmod-nf-log6",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1lBvpJbqBKULF3MgDALU9/T38M6E="
+    },
+    {
+      "name": "kmod-nf-nat",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1UEvqbpoJZO3uM5ly3lZFiTz20yI="
+    },
+    {
+      "name": "kmod-nf-reject",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1Odfys53Ixd8Xx5a17yXYg1/VmPY="
+    },
+    {
+      "name": "kmod-nf-reject6",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1QWexcsXb7DvKIA2gIQOgAqqSJSY="
+    },
+    {
+      "name": "kmod-nfnetlink",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1rhQMlQm6nSiRll+1VDFcftcknPg="
+    },
+    {
+      "name": "kmod-nft-core",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1l97++ZAjsOaoctIfYTw59F96abE="
+    },
+    {
+      "name": "kmod-nft-fib",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1oI+oLBw15oZvoPawonpsyvk7O9Y="
+    },
+    {
+      "name": "kmod-nft-nat",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1iL1eOyXRJV28NTSfT/3oSmMdRdw="
+    },
+    {
+      "name": "kmod-nft-offload",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q17JrGy26L378348fjLhvHDamXWxE="
+    },
+    {
+      "name": "kmod-nls-base",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1OfHrsl6sk2nRucLIXHRsc20JwFI="
+    },
+    {
+      "name": "kmod-nls-cp437",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1Ucp1PX28fsFwaqwgP5H+CYml+6g="
+    },
+    {
+      "name": "kmod-nls-iso8859-1",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1VWooSQwSy0yxsKr3+UO1+xG9sug="
+    },
+    {
+      "name": "kmod-nls-utf8",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1s/N4NWYAhcvtcIFYkeADfLI5edY="
+    },
+    {
+      "name": "kmod-ppp",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1wnUtKnrUlE6KMy7cKvr46VaBw/0="
+    },
+    {
+      "name": "kmod-pppoe",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1avlMja0eqdo3xGVivAhvHWGye38="
+    },
+    {
+      "name": "kmod-pppox",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1arQThFrT9J6ZqpciYxG3dHaKqrY="
+    },
+    {
+      "name": "kmod-slhc",
+      "version": "6.12.112-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1XRVYtMEJBdxxDHypYwTotPdUw1w="
+    },
+    {
+      "name": "libblkid1",
+      "version": "2.41.5-r1",
+      "arch": "x86_64",
+      "license": "LGPL-2.1-or-later",
+      "apk_checksum": "Q1cAqe13PZBJYOSxFkunkVzYwoplo="
+    },
+    {
+      "name": "libblobmsg-json20260213",
+      "version": "2026.06.19~7dd12784-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1j1KMh3swXYV8i295sea3gRR5HJQ="
+    },
+    {
+      "name": "libc",
+      "version": "1.2.5-r5",
+      "arch": "x86_64",
+      "license": "GPL-3.0-with-GCC-exception",
+      "apk_checksum": "Q15ldJQSeyMLfayTTshn0JKFZldlc="
+    },
+    {
+      "name": "libcomerr0",
+      "version": "1.47.3-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1hVOWWaoqB/lhHVLddAtAOlz/YbU="
+    },
+    {
+      "name": "libe2p2",
+      "version": "1.47.3-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1Iwam4ejeYwcPRy87fcJRz/LSqtE="
+    },
+    {
+      "name": "libext2fs2",
+      "version": "1.47.3-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1GxlGSEs5L1j/7dma51zuBNS73OA="
+    },
+    {
+      "name": "libf2fs6",
+      "version": "1.16.0-r4",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1dBQ0NSjac2jlHYex9w56r66bO4g="
+    },
+    {
+      "name": "libgcc1",
+      "version": "14.3.0-r5",
+      "arch": "x86_64",
+      "license": "GPL-3.0-with-GCC-exception",
+      "apk_checksum": "Q1RHKjbleT877P2njkaEq5zms/MxU="
+    },
+    {
+      "name": "libiwinfo-data",
+      "version": "2026.05.26~66bdd1a0-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1q+Hfjjmkw6sCzTlIf/EzpyWwOcw="
+    },
+    {
+      "name": "libiwinfo20230701",
+      "version": "2026.05.26~66bdd1a0-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1QZnpS74p4BcWgqkPSUu2KyvtX0Y="
+    },
+    {
+      "name": "libjson-c5",
+      "version": "0.18-r1",
+      "arch": "x86_64",
+      "license": "MIT",
+      "apk_checksum": "Q1mzFNSitUXJT0ZiU8j2zvbRbY+Pw="
+    },
+    {
+      "name": "libjson-script20260213",
+      "version": "2026.06.19~7dd12784-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1FSxSssSZNPyTM+JKgjNl8JLTtIY="
+    },
+    {
+      "name": "liblucihttp-ucode",
+      "version": "2023.03.15~9b5b683f-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q18TDdF22UXveCDmJKdARk1y1PAtw="
+    },
+    {
+      "name": "liblucihttp0",
+      "version": "2023.03.15~9b5b683f-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1W29MAvjU2obmot20gzbjSs+uzQA="
+    },
+    {
+      "name": "libmbedtls21",
+      "version": "3.6.7-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-or-later",
+      "apk_checksum": "Q1VhWov2d/aQLOoeSAIgLxDnnpJF4="
+    },
+    {
+      "name": "libmnl0",
+      "version": "1.0.5-r1",
+      "arch": "x86_64",
+      "license": "LGPL-2.1+",
+      "apk_checksum": "Q1x5sVcTRQRFEJ1mFEJRLQg3R1aF4="
+    },
+    {
+      "name": "libnftnl11",
+      "version": "1.3.1-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-or-later",
+      "apk_checksum": "Q1dFtERShnxxU51Mrs65MZtzeSSsU="
+    },
+    {
+      "name": "libnl-tiny1",
+      "version": "2025.12.02~40493a65-r1",
+      "arch": "x86_64",
+      "license": "LGPL-2.1",
+      "apk_checksum": "Q1TaA2AjGLJ92pkOGhNoNWLEoPBSg="
+    },
+    {
+      "name": "libpthread",
+      "version": "1.2.5-r5",
+      "arch": "x86_64",
+      "license": "GPL-3.0-with-GCC-exception",
+      "apk_checksum": "Q1CqhlgCO6Op3yYjOxseGoC4rmm1o="
+    },
+    {
+      "name": "librt",
+      "version": "1.2.5-r5",
+      "arch": "x86_64",
+      "license": "GPL-3.0-with-GCC-exception",
+      "apk_checksum": "Q11lBmV8mPZI78Z95O3DhCtgfjt5I="
+    },
+    {
+      "name": "libsmartcols1",
+      "version": "2.41.5-r1",
+      "arch": "x86_64",
+      "license": "LGPL-2.1-or-later",
+      "apk_checksum": "Q1v42WjFiSbMdQWNHIIt9K1UCgFdc="
+    },
+    {
+      "name": "libss2",
+      "version": "1.47.3-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1XMIJzXG8IW5ULWnluTl1p3Mxtg0="
+    },
+    {
+      "name": "libubox20260213",
+      "version": "2026.06.19~7dd12784-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1Y2yfQKmENvtERJZkTHFmxVgiABY="
+    },
+    {
+      "name": "libubus20251202",
+      "version": "2026.06.28~24864e78-r2",
+      "arch": "x86_64",
+      "license": "LGPL-2.1",
+      "apk_checksum": "Q1RADbU85L3AOaX8l/lFtQt8QXinQ="
+    },
+    {
+      "name": "libuci20250120",
+      "version": "2025.12.02~66127cd7-r1",
+      "arch": "x86_64",
+      "license": "LGPL-2.1",
+      "apk_checksum": "Q1yN6FGMJ5YT1vkP/06mgmWq0yxJ8="
+    },
+    {
+      "name": "libuclient20201210",
+      "version": "2026.06.07~daad21fa-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1nFSG/Xs+kubWDmCmx0/COVVDebo="
+    },
+    {
+      "name": "libucode20230711",
+      "version": "2026.01.16~85922056-r2",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1mcjT0MPVEwS57bea67O1FmOe4eg="
+    },
+    {
+      "name": "libudebug",
+      "version": "2026.01.16~875e1a7a",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q17d/WE9dvIyP8VzePq9TeR74wvJs="
+    },
+    {
+      "name": "libustream-mbedtls20201210",
+      "version": "2026.03.01~99f1c0db-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1DkIq0FDF0aX0GjW82SlQKacux5o="
+    },
+    {
+      "name": "libuuid1",
+      "version": "2.41.5-r1",
+      "arch": "x86_64",
+      "license": "BSD-3-Clause",
+      "apk_checksum": "Q1cIrxSWVQgFEjFOLUmCNSBY/QA4g="
+    },
+    {
+      "name": "logd",
+      "version": "2025.10.30~6f78fa49-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1P7JKSj1Z84AmlqI3Gd5YBz09PLI="
+    },
+    {
+      "name": "luci",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q1Q3iuNVu4t+Ax/5bYLZwPIkCgOng="
+    },
+    {
+      "name": "luci-app-attendedsysupgrade",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1/e2YTy1mB2p7a7Ejnz/Ja4ilM50="
+    },
+    {
+      "name": "luci-app-firewall",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q1sjSPPFZRDsLSuzEC2epeWFLYoMU="
+    },
+    {
+      "name": "luci-app-package-manager",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q13GH0JY+4bXqhsC++/AR+BfehZ6Y="
+    },
+    {
+      "name": "luci-base",
+      "version": "26.288.56989~75a306d",
+      "arch": "x86_64",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q1gHeVNH1pUyEWwEX3RFFKFFCqT5M="
+    },
+    {
+      "name": "luci-lib-uqr",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "MIT",
+      "apk_checksum": "Q1b86LHosZy5IeuO/imEfyL7Z8dtY="
+    },
+    {
+      "name": "luci-light",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q1Yu4YNHITQkcnXqeMMaMaTWZd4hw="
+    },
+    {
+      "name": "luci-mod-admin-full",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q1cv6PaXLJhvYD3Z+I5D1pSvuq/Ts="
+    },
+    {
+      "name": "luci-mod-network",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q1mSl7Q56OPrKu7uf3UmrllMaqFMA="
+    },
+    {
+      "name": "luci-mod-status",
+      "version": "26.288.56989~75a306d",
+      "arch": "x86_64",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q1xA+2ERMfj7jzV7giQo9YEa2MSIw="
+    },
+    {
+      "name": "luci-mod-system",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q18Xcbl7ReaPw22uSHLZ7Wiw8Zn4U="
+    },
+    {
+      "name": "luci-proto-ipv6",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q1yxbD230mAiU0hSugsMiJDDE3oBQ="
+    },
+    {
+      "name": "luci-proto-ppp",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q1QKIRamJEXnk0NnIcqRqwWC+kR8k="
+    },
+    {
+      "name": "luci-ssl",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q17T8uEyxNSisDloarOpYTHwoJGes="
+    },
+    {
+      "name": "luci-theme-bootstrap",
+      "version": "26.288.56989~75a306d",
+      "arch": "noarch",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q1e0l1w0kK0zP93VYnvY8XRs6Y7zk="
+    },
+    {
+      "name": "mkf2fs",
+      "version": "1.16.0-r4",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1u5OkMqFRyyw20K5ZBSuj8M5GsQo="
+    },
+    {
+      "name": "mtd",
+      "version": "27",
+      "arch": "x86_64",
+      "license": "GPL-2.0+",
+      "apk_checksum": "Q1JsB5l5EzOqkd09RQAE9fjc3C5ZM="
+    },
+    {
+      "name": "netifd",
+      "version": "2026.02.26~cbb83a18-r2",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1mGYxfcB8ltYHSm1u5AAJ6Um7Uiw="
+    },
+    {
+      "name": "nftables-json",
+      "version": "1.1.6-r2",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1hHtNhyo5S21kqV8HcJBzXVRB8fw="
+    },
+    {
+      "name": "odhcp6c",
+      "version": "2026.06.27~10a52220-r3",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1/yPSGXKyXVyajThsT48+e0AH86U="
+    },
+    {
+      "name": "odhcpd-ipv6only",
+      "version": "2026.06.29~5d7be43f-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1p7yo6fPjlHZU8/RAqYYjmcjPXhE="
+    },
+    {
+      "name": "openwrt-keyring",
+      "version": "2025.12.10~f0670054-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1rVBU3fFp9sXDyvthwn/faQapLiM="
+    },
+    {
+      "name": "owut",
+      "version": "2026.08.30~9b51eeec-r1",
+      "arch": "noarch",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q19BYnOfaLNLW911gjqJcBxeAXynI="
+    },
+    {
+      "name": "partx-utils",
+      "version": "2.41.5-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0-or-later",
+      "apk_checksum": "Q10NswYgIHZzEOBF4Uwim8copk7u8="
+    },
+    {
+      "name": "ppp",
+      "version": "2.5.2-r4",
+      "arch": "x86_64",
+      "license": "BSD-4-Clause",
+      "apk_checksum": "Q13tKCWIUK8oHDF0urzQdtxKrjP1E="
+    },
+    {
+      "name": "ppp-mod-pppoe",
+      "version": "2.5.2-r4",
+      "arch": "x86_64",
+      "license": "BSD-4-Clause",
+      "apk_checksum": "Q1JOgUj+PzR+0N0FUUDZciXgoRfoI="
+    },
+    {
+      "name": "procd",
+      "version": "2026.03.13~58eb263d-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1g9aHOMsCAW/u05+C6dRYAxOnbHk="
+    },
+    {
+      "name": "procd-seccomp",
+      "version": "2026.03.13~58eb263d-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1Bayfqh79zAIOFIpHIqAAbdxeiAo="
+    },
+    {
+      "name": "procd-ujail",
+      "version": "2026.03.13~58eb263d-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q1SiG3TAggix52SKMTvIbB5x81t70="
+    },
+    {
+      "name": "px5g-mbedtls",
+      "version": "11",
+      "arch": "x86_64",
+      "license": "LGPL-2.1",
+      "apk_checksum": "Q1vo1/sOU5/ZuoJSZAUmi7tBmqflY="
+    },
+    {
+      "name": "rpcd",
+      "version": "2026.10.04~d99f703e-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1qzYjOvyDfgKbXu8yzAaZWcZC4RI="
+    },
+    {
+      "name": "rpcd-mod-file",
+      "version": "2026.10.04~d99f703e-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1Sbu6GVL9Yi0q1VnykR0zNKH7p2U="
+    },
+    {
+      "name": "rpcd-mod-iwinfo",
+      "version": "2026.10.04~d99f703e-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q16xeKu8bkE3DAMotlzxl7B+uwHd8="
+    },
+    {
+      "name": "rpcd-mod-luci",
+      "version": "20240305-r1",
+      "arch": "x86_64",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q1iLP5Lgxdq8BcG6LbbCWkmOPXGqc="
+    },
+    {
+      "name": "rpcd-mod-rpcsys",
+      "version": "2026.10.04~d99f703e-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1/tBXBWgMchfAHDfippA9hAoMvtM="
+    },
+    {
+      "name": "rpcd-mod-rrdns",
+      "version": "20170710",
+      "arch": "x86_64",
+      "license": "Apache-2.0",
+      "apk_checksum": "Q1VTMBfnudl7cc24ejhKDzJKiaXKE="
+    },
+    {
+      "name": "rpcd-mod-ucode",
+      "version": "2026.10.04~d99f703e-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1r814aYdNwtlGQoQ/Whrh8zw7WKY="
+    },
+    {
+      "name": "ubox",
+      "version": "2025.10.30~6f78fa49-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0",
+      "apk_checksum": "Q12P2g8erIgMSYAtEm3RcPV4TYPG4="
+    },
+    {
+      "name": "ubus",
+      "version": "2026.06.28~24864e78-r2",
+      "arch": "x86_64",
+      "license": "LGPL-2.1",
+      "apk_checksum": "Q1HqSIXs+auSHD5KAaEffLvSnonQ8="
+    },
+    {
+      "name": "ubusd",
+      "version": "2026.06.28~24864e78-r2",
+      "arch": "x86_64",
+      "license": "LGPL-2.1",
+      "apk_checksum": "Q1hIX/6SBf/7Ddvw0sskbCBY7esbE="
+    },
+    {
+      "name": "uci",
+      "version": "2025.12.02~66127cd7-r1",
+      "arch": "x86_64",
+      "license": "LGPL-2.1",
+      "apk_checksum": "Q11QjvkB37y8gfbNZjbsCkeQGfylw="
+    },
+    {
+      "name": "uclient-fetch",
+      "version": "2026.06.07~daad21fa-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1CbmABOfHymkx/2s9Y+wyPn/S4Ac="
+    },
+    {
+      "name": "ucode",
+      "version": "2026.01.16~85922056-r2",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q17v6Qahx0NGQw24ve3txpdZoO9bA="
+    },
+    {
+      "name": "ucode-mod-fs",
+      "version": "2026.01.16~85922056-r2",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1y9ymZX2NTdxZiCUdLoqvcmRwhLc="
+    },
+    {
+      "name": "ucode-mod-html",
+      "version": "1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q19TbU//e6LvdKgRh+Tn6oG3TtFS4="
+    },
+    {
+      "name": "ucode-mod-log",
+      "version": "2026.01.16~85922056-r2",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1dPVElGGry+WyF9dFGeYz0YtgW7A="
+    },
+    {
+      "name": "ucode-mod-math",
+      "version": "2026.01.16~85922056-r2",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q17kEFBxncO0g4E2UN6oBXg5udiwQ="
+    },
+    {
+      "name": "ucode-mod-ubus",
+      "version": "2026.01.16~85922056-r2",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q12o9Sk5AVcy8jGfQBXlcI6A4waQo="
+    },
+    {
+      "name": "ucode-mod-uci",
+      "version": "2026.01.16~85922056-r2",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1yFo5XN7In2yYXISLs3rvgHGHCAw="
+    },
+    {
+      "name": "ucode-mod-uclient",
+      "version": "2026.06.07~daad21fa-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1G41kTpQrWlGNsIgNsiM5z7x8x4I="
+    },
+    {
+      "name": "ucode-mod-uloop",
+      "version": "2026.01.16~85922056-r2",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1MKSKq9Ev9FCJDYQUBKaw/LBUiAM="
+    },
+    {
+      "name": "uhttpd",
+      "version": "2026.08.24~373145f7-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1pKG9Si1HIzinCxoz2+Pdgk7jEFA="
+    },
+    {
+      "name": "uhttpd-mod-ubus",
+      "version": "2026.08.24~373145f7-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1Sqjpgle772dvF4DxAUEtJV5lrbQ="
+    },
+    {
+      "name": "urandom-seed",
+      "version": "3",
+      "arch": "x86_64",
+      "license": "GPL-2.0-only",
+      "apk_checksum": "Q1CXBVu3Xps80Ak187LQEFaiTBE1k="
+    },
+    {
+      "name": "urngd",
+      "version": "2025.10.03~f17e33d9-r1",
+      "arch": "x86_64",
+      "license": "GPL-2.0 BSD-3-Clause",
+      "apk_checksum": "Q1kmenWs96tGaaY4ZJ3QRLptK6l6U="
+    },
+    {
+      "name": "usign",
+      "version": "2025.10.03~c4c72b1b-r1",
+      "arch": "x86_64",
+      "license": "ISC",
+      "apk_checksum": "Q1xFKwrfXnX7ph4CzBLW7ondcRETA="
+    },
+    {
+      "name": "zlib",
+      "version": "1.3.1-r1",
+      "arch": "x86_64",
+      "license": "Zlib",
+      "apk_checksum": "Q1lFe/65wzodD7YoIYtl6/5za0rOo="
+    }
+  ]
+}
