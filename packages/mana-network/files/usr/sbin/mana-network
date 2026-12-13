@@ -25,6 +25,7 @@ reply() {
     json_init
     json_add_boolean ok "$1"
     json_add_string message "$2"
+    json_add_string transaction "$(cat "$state/phase" 2>/dev/null || echo UNKNOWN)"
     json_add_boolean pending "$active"
     json_add_int remaining "$left"
     json_add_int free_kb "$(awk '/^MemAvailable:/{print $2}' /proc/meminfo)"
@@ -143,10 +144,13 @@ install_config() {
 rollback() {
     verify && install_config "$before" >&2 && mv "$pending" "$state/reverted" ||
         fail "Restauration incomplète. Vérifier la console série."
+    record ROLLED_BACK || event UNAVAILABLE
     logger -t mana-network "Retour à la sauvegarde"
 }
 
 target || fail "Cette commande exige le banc x86 isolé."
+mkdir -p "$state" || exit 1
+. /usr/share/mana/journal.sh
 if [ "$1" = watch ]; then
     echo "$$" > /var/run/mana-network.pid
     while :; do
@@ -162,9 +166,10 @@ exec 9>/tmp/mana-network.lock
 flock -n 9 || fail "Transaction concurrente en cours."
 remaining
 case "$1" in
+    recover) [ ! -e "$state/phase" ] || exit 1; recover; exit $? ;;
     status) success "Banc virtuel. Radio inconnue." ;;
     tick)
-        if [ "$active" = 1 ] && [ "$left" = 0 ]; then rollback; fi
+        if [ "$active" = 1 ] && [ "$left" = 0 ]; then record EXPIRED || event UNAVAILABLE; rollback; fi
         exit 0 ;;
     rollback)
         [ "$active" = 1 ] || fail "Aucune transaction."
@@ -175,6 +180,15 @@ case "$1" in
         if [ "$left" = 0 ] || ! healthy; then
             rollback
             fail "Délai expiré ou état dégradé. Retour arrière effectué."
+        fi
+        profile=$(uci -q get mana.main.profile)
+        dns=$(uci -q get mana.main.dns)
+        dhcp=$(uci -q get mana.main.dhcp)
+        remaining
+        if [ "$left" = 0 ] || ! (cd /etc/config && sha256sum -c "$state/proposed" >/dev/null) ||
+            ! candidate || ! same || ! record CONFIRMED; then
+            rollback
+            fail "Intégrité, délai ou stockage invalide."
         fi
         mv "$pending" "$state/confirmed" || fail "Confirmation impossible."
         logger -t mana-network "Configuration confirmée"
@@ -210,9 +224,11 @@ kill -0 "$(cat /var/run/mana-network.pid 2>/dev/null)" 2>/dev/null ||
     fail "Service de restauration indisponible."
 backup || fail "Échec de sauvegarde."
 verify || fail "Sauvegarde invalide."
+(cd "$stage" && sha256sum $configs > "$state/proposed") || fail "Empreinte impossible."
+record PROPOSED || fail "Support persistant invalide."
 echo "$(cat /proc/sys/kernel/random/boot_id) $(($(now)+60))" > "$state/deadline" &&
     mv "$state/deadline" "$pending" || fail "Impossible d’armer la restauration."
-if ! install_config "$stage" >&2; then
+if ! record PENDING || ! install_config "$stage" >&2; then
     rollback
     fail "Échec du contrôle de santé, configuration restaurée."
 fi

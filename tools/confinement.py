@@ -5,9 +5,13 @@ def verify(cmd):
     args=cmd.strip().split()
     if args.count('-nic')!=1 or args[args.index('-nic')+1]!='none':
         raise ValueError('default NIC')
-    if set(args)&{'-net','-redir','-incoming','-chardev','-readconfig','-drive','-hda','-fsdev','-virtfs'}:
+    if set(args)&{'-net','-redir','-incoming','-chardev','-readconfig','-hda','-fsdev','-virtfs'}:
         raise ValueError('external backend')
+    if args.count('-drive')>1:raise ValueError('multiple disks')
     for i,a in enumerate(args):
+        if a=='-drive' and not re.fullmatch(r'if=none,file=persistent/mana-\d+\.raw,format=raw,id=state,cache=writethrough',args[i+1]):
+            raise ValueError('unexpected drive')
+        if a=='-device' and args[i+1]=='virtio-blk-pci,drive=state,serial=MANA-R3' and '-drive' in args:continue
         if a=='-netdev' and not re.fullmatch(r'dgram,id=p[01],local.type=inet,local.host=127\.0\.0\.1,local.port=\d+,remote.type=inet,remote.host=127\.0\.0\.1,remote.port=\d+',args[i+1]):
             raise ValueError('unconfined datagram backend')
         if a=='-device' and not args[i+1].startswith('virtio-net-pci,netdev=p'):
@@ -16,11 +20,11 @@ def verify(cmd):
             raise ValueError('unexpected control transport')
 
 if __name__=='__main__':
-    for bad in ['-nic user','-nic none -netdev tap','-nic none -netdev dgram,local.host=0.0.0.0','-nic none -monitor tcp:localhost:1234']:
+    for bad in ['-nic none -drive file=bad','-nic user','-nic none -netdev tap','-nic none -netdev dgram,local.host=0.0.0.0','-nic none -monitor tcp:localhost:1234']:
         try:verify(bad)
         except ValueError:continue
         raise AssertionError('unsafe argument accepted')
-    for kind in ('compile','backend','extra','smoke','wire','segments'):
+    for kind in ('compile','backend','extra','smoke','wire','segments','t14-confirm'):
         log=sorted(Path('reports').glob(kind+'-*.log'))[-1]
         data=log.read_text(errors='replace')
         verify(data.splitlines()[0])

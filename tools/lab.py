@@ -1,7 +1,7 @@
 """Assemble a newc ramdisk and boot it without host networking."""
 from pathlib import Path as P
 import tarfile, gzip, stat, subprocess, threading, time, sys, re, hashlib, queue
-out=P("artifacts/lab")
+out=P("artifacts/r3/lab")
 out.mkdir(parents=True,exist_ok=True)
 ram=out/"NON-INSTALLABLE-SUR-BBOX.cpio.gz"
 kernel=out/"kernel.bin"
@@ -45,11 +45,14 @@ def image(extra, target=ram):
     target.write_bytes(gzip.compress(buf,compresslevel=3,mtime=0))
 
 class VM:
-    def __init__(self,label='boot',net=None, target=ram):
+    def __init__(self,label='boot',net=None, target=ram,case=''):
+        if case and not re.fullmatch('[a-z]+',case): raise ValueError(case)
+        P('reports').mkdir(exist_ok=True)
         self.log=open('reports/'+label+'-'+str(time.time_ns())+'.log','wb')
-        args=['cache/qemu/qemu-system-x86_64.exe','-L','cache/qemu/share','-accel','tcg','-m','384','-display','none','-monitor','none','-serial','stdio','-no-reboot','-nic','none','-kernel',str(kernel),'-initrd',str(target),'-append','console=ttyS0 rdinit=/init panic=1']+(net or [])
+        args=['cache/qemu/qemu-system-x86_64.exe','-L','cache/qemu/share','-accel','tcg','-m','384','-display','none','-monitor','none','-serial','stdio','-no-reboot','-nic','none','-kernel',str(kernel),'-initrd',str(target),'-append','console=ttyS0 rdinit=/init panic=1'+(' mana_case='+case if case else '')]+(net or [])
         self.log.write((' '.join(args)+'\n').encode())
         self.q=queue.Queue()
+        self.log.flush()
         self.p=subprocess.Popen(args,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         def collect():
             while b:=self.p.stdout.read1(8192):
@@ -64,6 +67,7 @@ class VM:
             except queue.Empty: part=None
             if not part: raise RuntimeError(b[-900:])
             b+=part
+            if b"LAB_FAILED" in b and s==b"LAB_READY":raise RuntimeError(b[-1300:])
         return b.decode(errors='replace').replace('\r','')
     def close(self):
         if self.p.poll() is None: self.p.terminate()

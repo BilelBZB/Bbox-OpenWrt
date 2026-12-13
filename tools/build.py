@@ -1,6 +1,6 @@
 from lab import *
 import io,zlib,base64
-pkg=P('artifacts/packages')
+pkg=P('artifacts/r3/packages')
 pkg.mkdir(exist_ok=True)
 def compiler():
     data=P('cache/static.apk').read_bytes()
@@ -16,7 +16,7 @@ def compiler():
 
 def batch(script,extra,label):
     extra['etc/rc.local']=('exec >/dev/ttyS0 2>&1\necho MANA_START\n(\nset -ex\n'+script+'\n)\necho MANA_EXIT=$?\necho MANA_DONE\n').encode()
-    tmp=P('build',label+'.cpio.gz')
+    tmp=P('build',label+'-r3.cpio.gz')
     tmp.parent.mkdir(exist_ok=True)
     image(extra,tmp)
     v=VM(label,target=tmp)
@@ -41,7 +41,7 @@ def build():
                 extra['builder/'+name+'/'+rel]=b
         if name=='mana-diagnostics':
             script+='ucode -c -s -o mana-diagnostics/usr/share/mana/policy.ucb mana-diagnostics/usr/share/mana/policy.uc\n'
-        script+=f"""./apk mkpkg --info name:{name} --info version:0.1.0-r2 --info arch:noarch --info license:GPL-2.0-only --info 'depends:{deps}' --files {name} -o {name}.apk
+        script+=f"""./apk mkpkg --info name:{name} --info version:0.1.0-r3 --info arch:noarch --info license:GPL-2.0-only --info 'depends:{deps}' --files {name} -o {name}.apk
 sha256sum {name}.apk
 set +x
 echo BEGIN-{name}
@@ -54,5 +54,5 @@ set -x
     for n in names:
         b=bytes.fromhex(log.split('BEGIN-'+n+'\n')[1].split('FIN-'+n)[0])
         if digest(b)+'  '+n+'.apk' not in log: raise ValueError(n)
-        (pkg/(n+'-0.1.0-r2.apk')).write_bytes(b)
+        (pkg/(n+'-0.1.0-r3.apk')).write_bytes(b)
 if __name__=='__main__': build()
