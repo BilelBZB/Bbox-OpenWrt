@@ -1,0 +1,87 @@
+"""Cold ABBA BAAB pairs. No concurrent QEMU work during measurement."""
+from hybrid import *
+from state_disk import new_disk,attach
+from profile_lab import summary
+from confinement import verify
+from statistics import mean,median
+from datetime import datetime,timezone
+import ctypes
+def host():
+    a,b,c=[ctypes.c_ulonglong() for _ in range(3)]
+    if not ctypes.windll.kernel32.GetSystemTimes(*map(ctypes.byref,(a,b,c))):raise OSError()
+    return a.value,b.value+c.value
+
+def run(mode):
+    data=variant(mode)
+    data['etc/mana-observe']=b'1'
+    data['etc/mana-persistent']=b'3'
+    data['etc/rc.local']=P('tests/paired8.sh').read_bytes()
+    data['tests/profile.uc']=P('tests/profile.uc').read_bytes().replace(b'i<11',b'i<110').replace(b'if (i)',b'if (i>=10)')
+    data['tests/storm.uc']=P('tests/storm.uc').read_bytes()
+    target=P('build')/f'paired8-{mode}-{time.time_ns()}.gz'
+    image(data,target)
+    then=datetime.now(timezone.utc).isoformat()
+    idle,total=host()
+    vm=VM('paired8-'+mode,attach(new_disk()),target)
+    try:
+        verify(P(vm.log.name).read_text(errors='replace').splitlines()[0])
+        s=vm.wait(b'END_R8',420)
+    finally:vm.close()
+    end_idle,end_total=host()
+    if 'CHECKED_R8' not in s or 'R8_RC=0' not in s:raise RuntimeError(s[-600:])
+    cpu=[list(map(int,l.split()[1:9])) for l in s.splitlines() if l.startswith('cpu ')]
+    worker=list(map(int,re.findall(r'WORKER (\d+)',s)))
+    assert len(cpu)==len(worker)==8
+    busy=[100*(1-(b[3]-a[3])/(sum(b)-sum(a))) for a,b in zip(cpu,cpu[1:])]
+    rpc=list(map(int,re.findall(r'^RPC (\d+)',s,re.M)))
+    assert len(rpc)==100
+    storms=[json.loads(line[6:]) for line in s.splitlines() if line.startswith('STORM ')]
+    assert len(storms)==6 and 'PASS storm' in s
+    warmup=storms.pop(0)
+    for r in storms:
+        assert r['received']==1010 and r['critical']==len(r['latency_us'])==10 and r['pending']==0
+    raw=next(l[9:] for l in s.splitlines() if l.startswith('SNAPSHOT '))
+    assert len(raw.encode())<=16500 and json.loads(raw)['sha256']==digest(raw.split('"facts":',1)[1][:-1].encode())
+    row=dict(mode=mode,utc=then,host_cpu_pct=100*(1-(end_idle-idle)/(end_total-total)),
+        initramfs_sha256=digest(target.read_bytes()),log_sha256=digest(P(vm.log.name).read_bytes()),
+        ready_s=float(re.search(r'READY_TIME ([0-9.]+)',s)[1]),idle_pct=busy[:5],worker_ticks=worker,
+        load_cpu_pct=busy[-1],rss=list(map(int,re.findall(r'VmRSS:\s*(\d+)',s))),
+        peak=list(map(int,re.findall(r'VmHWM:\s*(\d+)',s))),rpc_us=rpc,storms=storms,warmup=warmup,
+        latency=summary([x for r in storms for x in r['latency_us']]),rpc=summary(rpc))
+    assert len(row['rss'])==len(row['peak'])==2
+    P(vm.log.name).with_suffix('.json').write_text(json.dumps(row))
+    print(mode,row['latency'],row['rpc']['p95'],row['rss'],flush=True)
+    return row
+
+def aggregate(rows):
+    out={}
+    for mode in ('ucode','rust'):
+        group=[r for r in rows if r['mode']==mode]
+        storms=[s for r in group for s in r['storms']]
+        out[mode]=dict(boot=summary([r['ready_s'] for r in group]),
+          host=summary([r['host_cpu_pct'] for r in group]),
+          idle_mean=mean(x for r in group for x in r['idle_pct']),
+          idle=summary([x for r in group for x in r['idle_pct']]),
+          worker_ticks=summary([r['worker_ticks'][-1]-r['worker_ticks'][-2] for r in group]),
+          rss=summary([r['rss'][-1] for r in group]),peak=summary([max(r['peak']) for r in group]),
+          rpc=summary([x for r in group for x in r['rpc_us']]),
+          latency=summary([x for s in storms for x in s['latency_us']]),
+          throughput=summary([s['received']*1e6/s['duration_us'] for s in storms]),
+          settle=summary([s['settle_us'] for s in storms]),
+          received=sum(s['received'] for s in storms),critical=sum(s['critical'] for s in storms))
+    return out
+def main():
+    rows=[run('ucode' if mode=='A' else 'rust') for mode in 'ABBABAAB']
+    stats=aggregate(rows)
+    a,b=stats['ucode'],stats['rust']
+    wins=sum(all(pair['rust']['latency'][k]<pair['ucode']['latency'][k] for k in ('p95','p99'))
+        for i in range(0,8,2) if (pair:={r['mode']:r for r in rows[i:i+2]}))
+    gates=dict(critical=a['critical']==b['critical']==200,accounted=a['received']==b['received']==20200,
+        latency=all(b['latency'][k]<a['latency'][k] for k in ('p95','p99')),repeatability=wins>=3,
+        rpc=b['rpc']['p95']<=a['rpc']['p95'],idle=b['idle_mean']<=a['idle_mean']+.5,
+        rss=b['rss']['median']<=a['rss']['median']*1.10,peak=b['peak']['median']<=a['peak']['median']*1.10)
+    obj=dict(command='python tools/paired8.py',order='ABBABAAB',pair_wins=wins,stats=stats,gates=gates,
+        candidate=digest(candidate.read_bytes()),rows=rows)
+    P('docs/paired8.json').write_text(json.dumps(obj,indent=2)+'\n',newline='\n')
+    print('PASS accounting',gates)
+if __name__=='__main__':main()

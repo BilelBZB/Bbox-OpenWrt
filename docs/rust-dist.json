@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://static.rust-lang.org/dist/2025-11-10/rustc-1.91.1-x86_64-pc-windows-msvc.tar.xz",
+    "sha256": "e4a033c385c55f8c5271922dfc442f78fba41318148f96d45d9755baa074d0d9",
+    "license": "MIT OR Apache-2.0, see distribution notices"
+  },
+  {
+    "url": "https://static.rust-lang.org/dist/2025-11-10/cargo-1.91.1-x86_64-pc-windows-msvc.tar.xz",
+    "sha256": "c4c92176d661c270a5f052bd934aa879846edcfe0fe2ca3fb0107c71a21a2f0c",
+    "license": "MIT OR Apache-2.0, see distribution notices"
+  },
+  {
+    "url": "https://static.rust-lang.org/dist/2025-11-10/rust-std-1.91.1-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "2023ed689529516d7bd5533738ca6d205b2561f8d51947dabeeb39dd51a024c9",
+    "license": "MIT OR Apache-2.0, see distribution notices"
+  },
+  {
+    "url": "https://static.rust-lang.org/dist/2025-11-10/rustfmt-1.91.1-x86_64-pc-windows-msvc.tar.xz",
+    "sha256": "4d76a2cdf96b910e37a6f28d81197d843f2fc11a5fae9fb3ef1c3d36e1eb3d12",
+    "license": "MIT OR Apache-2.0, see distribution notices"
+  }
+]
