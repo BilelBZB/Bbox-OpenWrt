@@ -56,5 +56,5 @@ def run():
     assert set(info['imports'])<=allowed
     info.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),
                 libucode_sha256=hashlib.sha256(abi).hexdigest(),reproduced=True)
-    P('docs/elf10.json' if '--r10' in __import__('sys').argv else 'docs/elf8.json').write_text(json.dumps(info,indent=2)+'\n',newline='\n')
+    P('docs/elf11.json' if '--r11' in __import__('sys').argv else 'docs/elf10.json' if '--r10' in __import__('sys').argv else 'docs/elf8.json').write_text(json.dumps(info,indent=2)+'\n',newline='\n')
 if __name__=='__main__':run()

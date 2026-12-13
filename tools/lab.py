@@ -8,6 +8,7 @@ edition='r6-final' if release=='r6' and os.getenv('MANA_CANDIDATE')=='2' else re
 if release=='r7' and os.getenv('MANA_CANDIDATE')=='rust':edition='r8'
 if release=='r7' and os.getenv('MANA_CANDIDATE')=='cached':edition='r9'
 if release=='r7' and os.getenv('MANA_CANDIDATE')=='default10':edition='r10'
+if release=='r7' and os.getenv('MANA_CANDIDATE')=='default11':edition='r11'
 out=P("artifacts",edition,"lab")
 out.mkdir(parents=True,exist_ok=True)
 ram=out/"NON-INSTALLABLE-SUR-BBOX.cpio.gz"

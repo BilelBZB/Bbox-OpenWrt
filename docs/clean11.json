@@ -1,0 +1,16 @@
+{
+  "files": 1098,
+  "tree": "8c13de17ad5652630dba66f08c7e7de85c1c015136268a14345187e0aff58ee3",
+  "modes": {
+    "rust": {
+      "bytes": 5120410,
+      "sha256": "cfae7c3e7038c87dcc0d23af70a9deb27cf140fb639d22eddc2a0fb422b3d785",
+      "log": "436b6c3f503bef1dda9f43e43501920375d1cf4128436782d8d31a1ecbdc9f2e"
+    },
+    "ucode": {
+      "bytes": 5120411,
+      "sha256": "433088f762def0d83d9acf18232778fd2ec73e67acb0464df2bbe936c090cf83",
+      "log": "02c147c3c2bc583e39ec46c6784d3db50f883581217267c998cd0d22f8e11654"
+    }
+  }
+}
