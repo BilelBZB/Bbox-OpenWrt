@@ -17,9 +17,10 @@ def main():
         raise ValueError('lab only')
     if not data['checks'] or any(c['status']!='PASS' or c['exit_code']!=0 for c in data['checks']):
         raise ValueError('unverified run')
+    subprocess.run([sys.executable,'tools/check_evidence.py'],check=True)
     subprocess.run([sys.executable,'tools/manifest.py'],check=True)
     root=Path('artifacts/r3')
-    items=[report,Path('sources.lock'),Path('LICENSE'),Path('NEXT_SESSION.md'),Path('README.md')]
+    items=[report,Path('sources.lock'),Path('LICENSE'),Path('NEXT_SESSION.md'),Path('README.md'),Path('STATUS.md'),Path('reports/session.md'),Path('AGENTS.md')]
     for suffix in ('architecture.md','persistence.md','dhcp.md','cake.md','cake-r3.json','provenance.md','rootfs-licenses.json'):
         items.append(Path('docs',suffix))
     # Include the audited source files at HEAD. Fail on any local change.
