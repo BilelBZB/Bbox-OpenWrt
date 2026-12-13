@@ -1,9 +1,9 @@
 {
   "command": "python tools/diff8.py --cached",
   "rc": 0,
-  "apk": "c5476fed94c3bc249ea9e136e062c4362d3e16fc0ed625cc38260ef847e2ca58",
+  "apk": "11d8e77cceda804ce34ab820ed82f576c403af2ad4fb8757333cfcaa39ae5e13",
   "fixture": "3724bc48f3df6cbf9d6b9f66706d0dbdc78d6688a082df02945e36bad0d2f175",
-  "log_sha256": "07fdb6824cebf8b7eaac1b702ace7a5b9e66e8281e61fc9f5d4c6c23d6839426",
+  "log_sha256": "f1b06cf48179013f9025870046c99c3c72ca1ad50fce188f881d63ce2559c669",
   "inputs": 20464,
   "barriers": 556,
   "accepted": 20333,

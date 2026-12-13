@@ -113,7 +113,7 @@ def main():
         if p not in [ram,apk]:assert sha(p)==ref['components'][p.name]['sha256']
     files=['sources.lock','docs/rust-dist.json','docs/rootfs-licenses.json','docs/r9.json','docs/r7.json','docs/control8.json','packages/mana-events-rust/Cargo.lock']
     for f in files:assert P(f).read_bytes()==subprocess.check_output(['git','show',BASE+':'+f]),f
-    files+=['docs/interrupted10.json','docs/rc1/r10.json','docs/rc1/series10-0.json','docs/rc1/series10-1.json']
+    files+=['docs/resume10.json','docs/interrupted10.json','docs/rc1/r10.json','docs/rc1/series10-0.json','docs/rc1/series10-1.json']
     files+=['docs/'+n+'.json' for n in ('elf10','diff10','adapter10','fault10','stress10','clean10','series10-0','series10-1','pathbench10','transit10','cake10','observer-ab-r10','security10','trust-r7')]
     files+=['docs/gates-r10.md']+subprocess.check_output(['git','ls-files','--','packages','tools','tests','profiles/lab']).decode().splitlines()
     dump('r10',dict(previous_candidate='docs/rc1/r10.json',base=BASE,default='rust',fallback='ucode',hardware_tested=False,flash_allowed=False,verdict=verdict,
