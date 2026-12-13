@@ -24,10 +24,21 @@ if __name__=='__main__':
         try:verify(bad)
         except ValueError:continue
         raise AssertionError('unsafe argument accepted')
-    for kind in ('compile','backend','extra','smoke','wire','segments','t14-confirm'):
-        log=sorted(Path('reports').glob(kind+'-*.log'))[-1]
+    checked=0
+    for log in Path('reports').glob('*.log'):
+        with log.open('rb') as fd:
+            first=fd.readline(8192)
+        if first.startswith(b'cache/qemu/qemu-system-x86_64.exe ') and b'-kernel artifacts/r3/lab/kernel.bin ' in first.replace(b'\\',b'/'):
+            verify(first.decode())
+            checked+=1
+    print('Recorded R3 kernel launch checks',checked)
+    for kind in ('compile','backend','extra','smoke','wire','segments','t14-confirm','dhcp6','cake-left','cake-right','browser'):
+        log=sorted(Path('reports').glob(kind+'-[0-9]*.log'))[-1]
         data=log.read_text(errors='replace')
-        verify(data.splitlines()[0])
+        command=data.splitlines()[0]
+        if '-kernel artifacts/r3/lab/kernel.bin ' not in command.replace('\\','/'):
+            raise ValueError('not an R3 guest: '+kind)
+        verify(command)
         if kind=='backend':
             rows=[l for l in data.splitlines() if 'LISTEN' in l and 'uhttpd' in l]
             if len(rows)!=1 or '127.0.0.1:80 ' not in rows[0]:raise ValueError('management listener')
