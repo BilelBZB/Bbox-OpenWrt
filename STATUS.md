@@ -1,3 +1,15 @@
+# Bbox-OpenWrt R10 · candidate QEMU non qualifiée
+
+**Rust est actif dès le démarrage de l’image standard**, sans marqueur. Ucode est fourni dans le même paquet et prend le relais après deux arrêts imprévus ou si le module échoue au contrôle d’intégrité. L’image de secours démarre directement sur ucode.
+
+20 suites fonctionnelles réussies couvrant 29 objectifs R3. La promotion qualifiée est refusée car le p95 RPC en contention dépasse la marge dans les deux campagnes et le CPU sous charge dépasse le budget dans la seconde. La variante de priorité réduite échoue au repos. Les versions antérieures sont conservées.
+
+[Qualification, utilisation et reconstruction](docs/qualification-r10.md) · [Rapport](docs/r10.json) · [Seuils](docs/gates-r10.md) · [Issue 8](https://github.com/BilelBZB/Bbox-OpenWrt/issues/8)
+
+OpenWrt 25.12.6 x86/64, laboratoire uniquement. **Aucun flash.** `hardware_tested=false`, `flash_allowed=false`.
+
+## Archives R9 et antérieures
+
 # R9 — qualification logicielle réussie
 
 [Qualification et reconstruction](docs/qualification-r9.md) · [Résultats et empreintes](docs/r9.json) · [Série 1](docs/series9-0.json) · [Série 2](docs/series9-1.json) · [Issue #7](https://github.com/BilelBZB/Bbox-OpenWrt/issues/7)

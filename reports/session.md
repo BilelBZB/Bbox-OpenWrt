@@ -55,3 +55,11 @@ Référence 47ee84c reproduite. Module Rust et paquet reconstruits deux fois. 20
 ## R9 · 13 décembre 2026
 
 R8 ccd0818 vérifiée dans un worktree distinct. Le profilage ubus a mis en évidence le coût des reconstructions de la réponse de statut de l’observateur. Mise en cache avec invalidation sur chaque observation et chaque vidange. Le même module Rust est conservé. R9 réussit les douze critères dans deux séries de douze démarrages, avec une forte variabilité de la charge hôte. Les 20 suites directes et les deux différentiels réussissent. Le compteur noyau exact de réveils et le volume des allocations internes restent indisponibles. L’observateur est facultatif. Aucun flash. [Rapport R9](../docs/qualification-r9.md) et [preuves](../docs/r9.json).
+
+## 2026-12-13 · R10
+
+**Promotion qualifiée refusée.** Rust gagne sept paires sur huit pour les événements prioritaires. Le RPC sous contention dépasse la marge dans les deux séries (+18,9 % et +15,0 %). La deuxième dépasse aussi le budget CPU de charge (+3,87 points pour +2 permis). Cette mesure inclut le générateur et l’invité entier. Le temps de démarrage varie entre 18,5 et 51,7 s et la charge hôte entre 11 et 42 %. Les deux p95 chargés les plus défavorables de Rust sont concentrés sur un démarrage par série. Les compteurs du processus observateur restent constants pendant les RPC au repos. La variabilité du banc ne suffit pas à invalider un échec.
+
+**Correction évaluée puis écartée.** tools/nice10.py injecte uniquement dans la VM instrumentée une priorité nice +5 via procd pour Rust et vérifie le champ 19 de /proc/PID/stat. Huit nouveaux démarrages, même ordre que la première série. Le p95 chargé passe (139,475 contre 171,032 ms), mais au repos le p95 atteint 77,959 contre 66,236 ms et le p99 93,389 contre 73,402 ms. Voir nice10.json. Ce réglage ne fait pas partie de l’APK livré. Avant toute promotion, instrumenter séparément les temps d’attente dans la boucle et le traitement de mana.network pendant la contention et reproduire sur un hôte réservé à fréquence stable. Requalifier tout nouveau paquet avec le protocole intégral.
+
+Voir docs/qualification-r10.md, docs/resume10.json et docs/rc1/. Aucun flash ni connexion domestique.

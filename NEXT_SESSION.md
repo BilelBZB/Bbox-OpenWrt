@@ -1,3 +1,21 @@
+# Bbox-OpenWrt R10 · candidate QEMU non qualifiée
+
+**Rust est actif dès le démarrage de l’image standard**, sans marqueur. Ucode est fourni dans le même paquet et prend le relais après deux arrêts imprévus ou si le module échoue au contrôle d’intégrité. L’image de secours démarre directement sur ucode.
+
+20 suites fonctionnelles réussies couvrant 29 objectifs R3. La promotion qualifiée est refusée car le p95 RPC en contention dépasse la marge dans les deux campagnes et le CPU sous charge dépasse le budget dans la seconde. La variante de priorité réduite échoue au repos. Les versions antérieures sont conservées.
+
+[Qualification, utilisation et reconstruction](docs/qualification-r10.md) · [Rapport](docs/r10.json) · [Seuils](docs/gates-r10.md) · [Issue 8](https://github.com/BilelBZB/Bbox-OpenWrt/issues/8)
+
+OpenWrt 25.12.6 x86/64, laboratoire uniquement. **Aucun flash.** `hardware_tested=false`, `flash_allowed=false`.
+
+**Promotion qualifiée refusée.** Rust gagne sept paires sur huit pour les événements prioritaires. Le RPC sous contention dépasse la marge dans les deux séries (+18,9 % et +15,0 %). La deuxième dépasse aussi le budget CPU de charge (+3,87 points pour +2 permis). Cette mesure inclut le générateur et l’invité entier. Le temps de démarrage varie entre 18,5 et 51,7 s et la charge hôte entre 11 et 42 %. Les deux p95 chargés les plus défavorables de Rust sont concentrés sur un démarrage par série. Les compteurs du processus observateur restent constants pendant les RPC au repos. La variabilité du banc ne suffit pas à invalider un échec.
+
+**Correction évaluée puis écartée.** tools/nice10.py injecte uniquement dans la VM instrumentée une priorité nice +5 via procd pour Rust et vérifie le champ 19 de /proc/PID/stat. Huit nouveaux démarrages, même ordre que la première série. Le p95 chargé passe (139,475 contre 171,032 ms), mais au repos le p95 atteint 77,959 contre 66,236 ms et le p99 93,389 contre 73,402 ms. Voir nice10.json. Ce réglage ne fait pas partie de l’APK livré. Avant toute promotion, instrumenter séparément les temps d’attente dans la boucle et le traitement de mana.network pendant la contention et reproduire sur un hôte réservé à fréquence stable. Requalifier tout nouveau paquet avec le protocole intégral.
+
+Reprendre sur dev/bbox-wifi7-r10-rust-default. Conserver les preuves RC1 et RC2, les caches et les disques de test. Vérifier le manifeste public avec python tools/qualify10.py --read avant modification.
+
+## Archives R9 et antérieures
+
 # Reprise sur dev/bbox-wifi7-r9-rust-perf
 
 [Qualification et reconstruction](docs/qualification-r9.md) · [Résultats et empreintes](docs/r9.json) · [Série 1](docs/series9-0.json) · [Série 2](docs/series9-1.json) · [Issue #7](https://github.com/BilelBZB/Bbox-OpenWrt/issues/7)
