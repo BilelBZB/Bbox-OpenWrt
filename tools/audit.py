@@ -1,9 +1,14 @@
 """Read all reachable commit metadata, paths and blobs before publishing.
 Use in conjunction with manual review. Never print matched secret values.
 """
-import re, subprocess, sys
+import re, subprocess, sys, hashlib
 def git(*a):
     return subprocess.check_output(['git',*a])
+# Exact reviewed lines: input lookup and fictitious radio test name.
+reviewed={
+    ('hardware/radio.py','b4290411ba41ff97a23a109586f41059e9ffa75d1fe30ab4d7ec1c3582c48d99'),
+    ('hardware/test_radio.py','aef57743e303ded7f98074d300900d409a0d626c188d3d7a560c17e74006a743')
+}
 issues=[]
 seen=set()
 patterns={
@@ -17,7 +22,9 @@ def scan(name,b):
     s=b.decode('utf-8-sig').replace('lab@mana.invalid','')
     for key,pat in patterns.items():
         for i,line in enumerate(s.splitlines(),1):
-            if re.search(pat,line,re.I):issues.append((name,i,key))
+            if re.search(pat,line,re.I):
+                if (name,hashlib.sha256(line.encode()).hexdigest()) in reviewed:continue
+                issues.append((name,i,key))
 commits=git('rev-list','--all').split()
 for ref in commits:
     scan(ref[:10],git('cat-file','commit',ref))
