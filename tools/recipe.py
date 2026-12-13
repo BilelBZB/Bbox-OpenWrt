@@ -3,7 +3,7 @@ def payload():
     extra={}
     checks=[]
     for n in names:
-        rev='r8' if edition=='r8' and n=='mana-events' else release
+        rev=edition if edition in ('r8','r9') and n=='mana-events' else release
         f=pkg/(n+'-0.1.0-'+rev+'.apk')
         extra['mana/'+f.name]=b=f.read_bytes()
         checks.append(digest(b)+'  '+f.name)
@@ -31,7 +31,7 @@ echo LAB_FAILED
     if release in ('r6','r7'):
         # Read-only observer is opt-in. The main data path is independent of it.
         extra['etc/rc.d/S11mana-install']+=b'if test -f /etc/mana-observe; then /etc/init.d/mana-events start; fi\n'
-    if edition=='r8' and os.getenv('MANA_R8_OBSERVE')=='1':
+    if edition in ('r8','r9') and os.getenv('MANA_R8_OBSERVE')=='1':
         extra['etc/mana-observe']=b'1'
     return extra
 

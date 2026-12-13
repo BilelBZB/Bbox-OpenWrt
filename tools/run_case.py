@@ -13,7 +13,7 @@ def run(name,cmd):
     b=prefix.with_suffix(".txt").read_bytes()
     record=dict(candidate=os.getenv('MANA_CANDIDATE','1'),release=os.getenv('MANA_RELEASE','r3'),command=' '.join(cmd),start=start,finish=datetime.now(timezone.utc).isoformat(),
                 exit_code=result.returncode,local_log=prefix.with_suffix(".txt").as_posix(),log_sha256=hashlib.sha256(b).hexdigest())
-    if record["candidate"]=="rust":record["observe_requested"]=os.getenv("MANA_R8_OBSERVE")=="1"
+    if record["candidate"] in ("rust","cached"):record["observe_requested"]=os.getenv("MANA_R8_OBSERVE")=="1"
     prefix.with_suffix(".json").write_text(json.dumps(record,indent=2)+'\n')
     print(name,result.returncode,b[-200:],flush=True)
     return result.returncode

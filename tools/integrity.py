@@ -34,5 +34,5 @@ echo PASS_INTEGRITY
 
 if __name__=='__main__':
     corrupt('mana-network-')
-    if edition=='r8':
+    if edition in ('r8','r9'):
         corrupt('mana-events-')
