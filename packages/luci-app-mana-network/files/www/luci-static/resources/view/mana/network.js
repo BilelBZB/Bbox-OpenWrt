@@ -65,7 +65,7 @@ return view.extend({
 
 	render(initial) {
 		const writable = L.hasViewPermission() === true;
-		let current = null, busy = false, approved = null;
+		let current = null, busy = false, approved = null, recoveryReads = 0;
 		const profile = select('profile', modes);
 		const dns = select('dns', Object.fromEntries(dnsHosts.map(ip => [ip, ip])));
 		const dhcp = select('dhcp', dhcpRoles);
@@ -107,7 +107,11 @@ return view.extend({
 		}
 
 		function display(state) {
+			// The watchdog may hold the transaction lock while restoring services.
+			// Retry only reads after a pending state. Never replay a mutation.
+			if (current?.pending) recoveryReads = 6;
 			current = validStatus(state) ? state : null;
+			if (current) recoveryReads = 0;
 			approved = null;
 			if (!current) {
 				error.textContent = 'État indisponible. Vérifiez le service MANA et vos droits, puis actualisez.';
@@ -175,7 +179,12 @@ return view.extend({
 		});
 		display(initial);
 		poll.add(() => {
-			if (!busy && current?.pending) return request('status');
+			if (busy) return;
+			if (current?.pending) return request('status');
+			if (!current && recoveryReads > 0) {
+				recoveryReads--;
+				return request('status');
+			}
 		}, 3);
 
 		return E('div', { style: 'overflow-wrap:anywhere' }, [

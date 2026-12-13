@@ -28,10 +28,11 @@ def batch(script,extra,label):
     finally: v.close()
 
 names={'mana-diagnostics':'ucode jsonfilter','mana-network':'uci rpcd dnsmasq firewall4','luci-app-mana-network':'luci-base mana-network'}
-def build():
+def build(selected=None):
+    targets=names if not selected else {name:names[name] for name in selected}
     extra={'builder/apk':compiler()}
     script="echo 1 >/proc/sys/kernel/printk\ncd /builder\n./apk --version\nucode -h || true\n"
-    for name,deps in names.items():
+    for name,deps in targets.items():
         src=P('packages',name,'files')
         for p in sorted(src.rglob('*')):
             if p.is_file():
@@ -51,8 +52,8 @@ echo FIN-{name}
 set -x
 """
     log=batch(script,extra,'compile')
-    for n in names:
+    for n in targets:
         b=bytes.fromhex(log.split('BEGIN-'+n+'\n')[1].split('FIN-'+n)[0])
         if digest(b)+'  '+n+'.apk' not in log: raise ValueError(n)
         (pkg/(n+'-0.1.0-r3.apk')).write_bytes(b)
-if __name__=='__main__': build()
+if __name__=='__main__': build(sys.argv[1:])

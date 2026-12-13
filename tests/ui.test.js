@@ -164,3 +164,17 @@ test('T23 · combinaison DHCP incohérente refusée sans modification implicite'
 	await h.click(preview);
 	assert.deepEqual(h.calls.at(-1), ['preview','bridge','198.18.0.2','external']);
 });
+
+test('T23 · lecture automatique bornée après verrou de restauration', async () => {
+	for (const recover of [true, false]) {
+		const h = await harness({ state: { ...data, pending: true, remaining: 1 } });
+		h.fail = true;
+		await h.poll();
+		assert.ok(h.by(preview).disabled);
+		h.state = data;
+		h.fail = !recover;
+		for (let i = 0; i < 10; i++) await h.poll();
+		assert.equal(h.by(preview).disabled, !recover);
+		assert.deepEqual(h.calls.map(c => c[0]), Array(recover ? 3 : 8).fill('status'));
+	}
+});
