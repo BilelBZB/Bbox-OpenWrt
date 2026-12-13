@@ -5,7 +5,7 @@ from build import names,pkg
 from confinement import verify
 from pathlib import Path
 dist=P('packages/mana-events-distribution')
-apk=pkg/'mana-events-0.1.0-r10.apk'
+apk=pkg/'mana-events-0.1.1-r10.apk'
 def policy(engine):
     assert engine in ('rust','ucode')
     return ('schema=1\nengine='+engine+'\n').encode()
@@ -22,6 +22,7 @@ def main():
         assert dest.read_bytes()==f.read_bytes()
     assert digest(native.read_bytes())==json.loads(P('docs/elf10.json').read_bytes())['sha256']
     selector=(dist/'select-engine').read_bytes()
+    selector=selector.replace(b'@NATIVE@',digest(native.read_bytes()).encode())
     for mode in ('rust','ucode'):
         selector=selector.replace(('@'+mode.upper()+'@').encode(),digest(policy(mode)).encode())
     extra={'builder/apk':compiler(),'builder/events/usr/lib/ucode/mana_rust.so':native.read_bytes(),
@@ -39,7 +40,7 @@ sh -n events/usr/share/mana/select-engine
 for n in events fallback; do
     ucode -c -s -o events/usr/share/mana/$n.ucb events/usr/share/mana/$n.uc
 done
-./apk mkpkg --info name:mana-events --info version:0.1.0-r10 --info arch:x86_64 --info license:GPL-2.0-only --info 'depends:ucode ucode-mod-ubus ucode-mod-uloop' --files events -o events.apk
+./apk mkpkg --info name:mana-events --info version:0.1.1-r10 --info arch:x86_64 --info license:GPL-2.0-only --info 'depends:ucode ucode-mod-ubus ucode-mod-uloop' --files events -o events.apk
 sha256sum events.apk
 set +x
 echo APK_START

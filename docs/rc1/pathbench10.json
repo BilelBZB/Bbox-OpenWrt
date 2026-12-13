@@ -1,0 +1,381 @@
+{
+  "refused": {
+    "CHECK_RC": "1",
+    "APPLY_RC": "1"
+  },
+  "bridge_hook": true,
+  "forward_hits": {
+    "inet": 0,
+    "bridge": 18
+  },
+  "collector": "crash, respawn, removal",
+  "flow_offloading": false,
+  "flow_offloading_hw": false,
+  "samples": [
+    {
+      "index": 1,
+      "guard": "off",
+      "direction": "eth0-eth1",
+      "packets": 144,
+      "duration_ms": 28.3947,
+      "payload_mbps": 40.570951621253265,
+      "p50_us": 1501.55,
+      "p95_us": 2573.1,
+      "p99_us": 2966.8,
+      "lost": 0
+    },
+    {
+      "index": 1,
+      "guard": "off",
+      "direction": "eth1-eth0",
+      "packets": 144,
+      "duration_ms": 33.1196,
+      "payload_mbps": 34.783028780540825,
+      "p50_us": 1847.7,
+      "p95_us": 3570.9,
+      "p99_us": 4086.3,
+      "lost": 0
+    },
+    {
+      "index": 2,
+      "guard": "on",
+      "direction": "eth1-eth0",
+      "packets": 144,
+      "duration_ms": 26.4257,
+      "payload_mbps": 43.59392561029604,
+      "p50_us": 1616.4499999999998,
+      "p95_us": 2322.3,
+      "p99_us": 2760.0,
+      "lost": 0
+    },
+    {
+      "index": 2,
+      "guard": "on",
+      "direction": "eth0-eth1",
+      "packets": 144,
+      "duration_ms": 32.1003,
+      "payload_mbps": 35.88751506995262,
+      "p50_us": 1927.6999999999998,
+      "p95_us": 2701.8,
+      "p99_us": 3100.0,
+      "lost": 0
+    },
+    {
+      "index": 3,
+      "guard": "on",
+      "direction": "eth0-eth1",
+      "packets": 144,
+      "duration_ms": 26.5563,
+      "payload_mbps": 43.37953705900295,
+      "p50_us": 1693.15,
+      "p95_us": 2107.9,
+      "p99_us": 2341.9,
+      "lost": 0
+    },
+    {
+      "index": 3,
+      "guard": "on",
+      "direction": "eth1-eth0",
+      "packets": 144,
+      "duration_ms": 27.0046,
+      "payload_mbps": 42.6593987690986,
+      "p50_us": 1579.95,
+      "p95_us": 2229.8,
+      "p99_us": 2613.6,
+      "lost": 0
+    },
+    {
+      "index": 4,
+      "guard": "off",
+      "direction": "eth1-eth0",
+      "packets": 144,
+      "duration_ms": 23.9337,
+      "payload_mbps": 48.13296732222766,
+      "p50_us": 1441.5,
+      "p95_us": 2084.6,
+      "p99_us": 2330.8,
+      "lost": 0
+    },
+    {
+      "index": 4,
+      "guard": "off",
+      "direction": "eth0-eth1",
+      "packets": 144,
+      "duration_ms": 24.915,
+      "payload_mbps": 46.23720650210716,
+      "p50_us": 1620.4499999999998,
+      "p95_us": 2269.7,
+      "p99_us": 2434.1,
+      "lost": 0
+    },
+    {
+      "index": 5,
+      "guard": "off",
+      "direction": "eth0-eth1",
+      "packets": 144,
+      "duration_ms": 24.112,
+      "payload_mbps": 47.777040477770406,
+      "p50_us": 1410.85,
+      "p95_us": 2025.4,
+      "p99_us": 2403.1,
+      "lost": 0
+    },
+    {
+      "index": 5,
+      "guard": "off",
+      "direction": "eth1-eth0",
+      "packets": 144,
+      "duration_ms": 29.3192,
+      "payload_mbps": 39.29165870828672,
+      "p50_us": 1618.95,
+      "p95_us": 3036.6,
+      "p99_us": 3402.5,
+      "lost": 0
+    },
+    {
+      "index": 6,
+      "guard": "on",
+      "direction": "eth1-eth0",
+      "packets": 144,
+      "duration_ms": 29.3202,
+      "payload_mbps": 39.29031861992756,
+      "p50_us": 1641.0,
+      "p95_us": 2580.6,
+      "p99_us": 3090.7,
+      "lost": 0
+    },
+    {
+      "index": 6,
+      "guard": "on",
+      "direction": "eth0-eth1",
+      "packets": 144,
+      "duration_ms": 25.561,
+      "payload_mbps": 45.06865928563045,
+      "p50_us": 1534.15,
+      "p95_us": 2358.4,
+      "p99_us": 2520.8,
+      "lost": 0
+    },
+    {
+      "index": 7,
+      "guard": "on",
+      "direction": "eth0-eth1",
+      "packets": 144,
+      "duration_ms": 29.1398,
+      "payload_mbps": 39.53355891255259,
+      "p50_us": 1605.45,
+      "p95_us": 2432.2,
+      "p99_us": 3223.1,
+      "lost": 0
+    },
+    {
+      "index": 7,
+      "guard": "on",
+      "direction": "eth1-eth0",
+      "packets": 144,
+      "duration_ms": 38.1217,
+      "payload_mbps": 30.219009120789472,
+      "p50_us": 2275.95,
+      "p95_us": 3217.8,
+      "p99_us": 3481.7,
+      "lost": 0
+    },
+    {
+      "index": 8,
+      "guard": "off",
+      "direction": "eth1-eth0",
+      "packets": 144,
+      "duration_ms": 29.3482,
+      "payload_mbps": 39.2528332231619,
+      "p50_us": 1741.8,
+      "p95_us": 2644.1,
+      "p99_us": 3341.7,
+      "lost": 0
+    },
+    {
+      "index": 8,
+      "guard": "off",
+      "direction": "eth0-eth1",
+      "packets": 144,
+      "duration_ms": 24.0701,
+      "payload_mbps": 47.860208308233034,
+      "p50_us": 1473.25,
+      "p95_us": 1937.1,
+      "p99_us": 2062.5,
+      "lost": 0
+    },
+    {
+      "index": 9,
+      "guard": "off",
+      "direction": "eth0-eth1",
+      "packets": 144,
+      "duration_ms": 23.7417,
+      "payload_mbps": 48.52222039702296,
+      "p50_us": 1463.1999999999998,
+      "p95_us": 2083.7,
+      "p99_us": 2308.3,
+      "lost": 0
+    },
+    {
+      "index": 9,
+      "guard": "off",
+      "direction": "eth1-eth0",
+      "packets": 144,
+      "duration_ms": 32.239,
+      "payload_mbps": 35.73311827289928,
+      "p50_us": 1970.85,
+      "p95_us": 2881.4,
+      "p99_us": 3171.2,
+      "lost": 0
+    },
+    {
+      "index": 10,
+      "guard": "on",
+      "direction": "eth1-eth0",
+      "packets": 144,
+      "duration_ms": 23.6195,
+      "payload_mbps": 48.77325938313682,
+      "p50_us": 1525.0500000000002,
+      "p95_us": 1876.5,
+      "p99_us": 2037.5,
+      "lost": 0
+    },
+    {
+      "index": 10,
+      "guard": "on",
+      "direction": "eth0-eth1",
+      "packets": 144,
+      "duration_ms": 24.3748,
+      "payload_mbps": 47.261926251702576,
+      "p50_us": 1428.25,
+      "p95_us": 1886.1,
+      "p99_us": 2198.0,
+      "lost": 0
+    }
+  ],
+  "summary": {
+    "eth0-eth1": {
+      "off": {
+        "payload_mbps": {
+          "median": 47.777040477770406,
+          "p95": 48.52222039702296,
+          "sample_variance": 10.580854060853433
+        },
+        "p50_us": {
+          "median": 1473.25,
+          "p95": 1620.4499999999998,
+          "sample_variance": 6084.907999999995
+        },
+        "p95_us": {
+          "median": 2083.7,
+          "p95": 2573.1,
+          "sample_variance": 63681.18999999999
+        },
+        "p99_us": {
+          "median": 2403.1,
+          "p95": 2966.8,
+          "sample_variance": 109659.69800000003
+        }
+      },
+      "on": {
+        "payload_mbps": {
+          "median": 43.37953705900295,
+          "p95": 47.261926251702576,
+          "sample_variance": 20.549385676178474
+        },
+        "p50_us": {
+          "median": 1605.45,
+          "p95": 1927.6999999999998,
+          "sample_variance": 35701.665499999974
+        },
+        "p95_us": {
+          "median": 2358.4,
+          "p95": 2701.8,
+          "sample_variance": 97627.31700000004
+        },
+        "p99_us": {
+          "median": 2520.8,
+          "p95": 3223.1,
+          "sample_variance": 210821.34299999994
+        }
+      }
+    },
+    "eth1-eth0": {
+      "off": {
+        "payload_mbps": {
+          "median": 39.2528332231619,
+          "p95": 48.13296732222766,
+          "sample_variance": 27.763265577054884
+        },
+        "p50_us": {
+          "median": 1741.8,
+          "p95": 1970.85,
+          "sample_variance": 41848.76924999999
+        },
+        "p95_us": {
+          "median": 2881.4,
+          "p95": 3570.9,
+          "sample_variance": 295881.08700000006
+        },
+        "p99_us": {
+          "median": 3341.7,
+          "p95": 4086.3,
+          "sample_variance": 395209.915
+        }
+      },
+      "on": {
+        "payload_mbps": {
+          "median": 42.6593987690986,
+          "p95": 48.77325938313682,
+          "sample_variance": 47.253828729145944
+        },
+        "p50_us": {
+          "median": 1616.4499999999998,
+          "p95": 2275.95,
+          "sample_variance": 95842.14949999994
+        },
+        "p95_us": {
+          "median": 2322.3,
+          "p95": 3217.8,
+          "sample_variance": 250041.24500000002
+        },
+        "p99_us": {
+          "median": 2760.0,
+          "p95": 3481.7,
+          "sample_variance": 291729.5349999999
+        }
+      }
+    }
+  },
+  "status": "PASS",
+  "command": "python -B tools/pathbench.py",
+  "started": "2026-12-13T19:33:47.798597+00:00",
+  "finished": "2026-12-13T19:35:35.080883+00:00",
+  "exit_code": 0,
+  "hardware_tested": false,
+  "flash_allowed": false,
+  "synthetic_dhcp": 312,
+  "pcap_verified": 3432,
+  "payload_bytes": 1000,
+  "batch": 12,
+  "rounds": 12,
+  "warmup_batches": 1,
+  "repetitions_per_mode": 5,
+  "sha256": {
+    "tools/pathbench.py": "407cbe9cc4df1f29179ac3009484d262254a3232ad8f3121918340d8683cec3e",
+    "tests/pathbench.sh": "9692fdcf528b55ca5a6a7af27f40069f3a6b362dda2f3d04813fd37056bf8e84",
+    "packages/mana-diagnostics/files/usr/share/mana/guard.nft": "4fec4ed28fdf0605ed537f01cf6415d55a56b3e234f05ed9ce417db81c380a05",
+    "build/pathbench-1797190427798597100.cpio.gz": "8da08f058698981e6d1bb4b25db3cfd261856978aec794042bbfeff596736a03",
+    "reports/pathbench-1797190429301324700.log": "b08582ebdbf2a7fdcc733915aaeb8115e27b3e9c6a985598261e9c03094044ef",
+    "cache/kernel.bin": "8f70595f3a6eec3112e007450a1a600153904deffa52ab368712342583cb387c",
+    "cache/root.tar.gz": "55e52bb34de582a1ebe56bd50f94ff54ac7c77f5bca9cae807656d1930456da4",
+    "cache/qemu/qemu-system-x86_64.exe": "6700be1cc6d3051238aaaa4f6886d21ac9cc8c425aa9a4e5dc559ceff229acd3",
+    "reports/pathbench-port0-1797190429301324700.pcap": "5a500ad3e6412e28d1e384d4a83baa0eb6473c9d55625180fe54b352f5dd0535",
+    "reports/pathbench-port1-1797190429301324700.pcap": "ee1e630e9fc853be8c5a85a9f5f4fb0178d114949deb8205b0d81ecd0baa4042",
+    "artifacts/r10/packages/mana-diagnostics-0.1.0-r7.apk": "8064d40a8477cfd31a88d37b01d4866f8aa0821d0dc2ee35b779ca26c79d5483",
+    "artifacts/r10/packages/mana-network-0.1.0-r7.apk": "d655f75c31896447f127f50d235fb04ff28bc1253e8351bc1f5125a88aa621b0",
+    "artifacts/r10/packages/luci-app-mana-network-0.1.0-r7.apk": "b30ca3234f125f2d70dae685bc14aac41f99fdd2f264ff415899405426f8cc18",
+    "artifacts/r10/packages/mana-events-0.1.0-r10.apk": "c5476fed94c3bc249ea9e136e062c4362d3e16fc0ed625cc38260ef847e2ca58",
+    "build/keys/bridge.apk": "f4c33a1df64441b06c49a8961b52dafc3d367c81ddaf4a947be87079140b535a"
+  }
+}

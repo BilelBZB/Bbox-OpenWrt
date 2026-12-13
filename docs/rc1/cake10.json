@@ -1,0 +1,465 @@
+{
+  "method": {
+    "guest": "OpenWrt 25.12.6 x86-64 QEMU TCG 384MiB each",
+    "mtu": 1500,
+    "traffic": "wget from uhttpd via virtio QEMU loopback datagram",
+    "direction": "up left->right, down right->left",
+    "concurrent_tcp": 1,
+    "payload_bytes_per_connection": 1048576,
+    "minimum_duration_s": 4,
+    "icmp_bytes": 56,
+    "interval_s": 1,
+    "snaplen": 96,
+    "script_sha256": "95761b9f4d4aed73ee22cf2767de3d68003c62a3a441d051836ebd09960dab88"
+  },
+  "runs": [
+    {
+      "direction": "up",
+      "repetition": 1,
+      "utc": "2026-12-13T19:44:33.158746+00:00",
+      "rate_mbit": "none",
+      "consecutive_connections": 17,
+      "duration_s": 4.13,
+      "goodput_mbit_s": 34.529,
+      "idle": {
+        "sent": 3,
+        "lost": 0,
+        "mean_ms": 11.05,
+        "max_ms": 26.277,
+        "samples_ms": [
+          26.277,
+          3.976,
+          2.898
+        ]
+      },
+      "loaded": {
+        "sent": 5,
+        "lost": 0,
+        "mean_ms": 8.584,
+        "max_ms": 16.271,
+        "samples_ms": [
+          15.18,
+          2.382,
+          16.271,
+          4.608,
+          4.477
+        ]
+      },
+      "retransmissions": 0,
+      "drops": 0,
+      "peak_backlog_packets": 0,
+      "samples": 16
+    },
+    {
+      "direction": "down",
+      "repetition": 1,
+      "utc": "2026-12-13T19:44:39.811164+00:00",
+      "rate_mbit": "none",
+      "consecutive_connections": 18,
+      "duration_s": 4.0,
+      "goodput_mbit_s": 37.749,
+      "idle": {
+        "sent": 3,
+        "lost": 0,
+        "mean_ms": 4.293,
+        "max_ms": 5.621,
+        "samples_ms": [
+          5.621,
+          3.674,
+          3.585
+        ]
+      },
+      "loaded": {
+        "sent": 4,
+        "lost": 0,
+        "mean_ms": 4.198,
+        "max_ms": 7.036,
+        "samples_ms": [
+          3.717,
+          7.036,
+          2.98,
+          3.06
+        ]
+      },
+      "retransmissions": 0,
+      "drops": 0,
+      "peak_backlog_packets": 0,
+      "samples": 16
+    },
+    {
+      "direction": "up",
+      "repetition": 1,
+      "utc": "2026-12-13T19:44:46.297839+00:00",
+      "rate_mbit": "4",
+      "consecutive_connections": 2,
+      "duration_s": 4.77,
+      "goodput_mbit_s": 3.517,
+      "idle": {
+        "sent": 3,
+        "lost": 0,
+        "mean_ms": 5.3,
+        "max_ms": 5.588,
+        "samples_ms": [
+          5.588,
+          5.522,
+          4.79
+        ]
+      },
+      "loaded": {
+        "sent": 5,
+        "lost": 0,
+        "mean_ms": 12.738,
+        "max_ms": 38.688,
+        "samples_ms": [
+          9.193,
+          38.688,
+          4.696,
+          5.463,
+          5.649
+        ]
+      },
+      "retransmissions": 4,
+      "drops": 4,
+      "peak_backlog_packets": 8,
+      "samples": 18
+    },
+    {
+      "direction": "down",
+      "repetition": 1,
+      "utc": "2026-12-13T19:44:53.569613+00:00",
+      "rate_mbit": "4",
+      "consecutive_connections": 2,
+      "duration_s": 4.77,
+      "goodput_mbit_s": 3.517,
+      "idle": {
+        "sent": 3,
+        "lost": 0,
+        "mean_ms": 4.592,
+        "max_ms": 6.328,
+        "samples_ms": [
+          6.328,
+          4.413,
+          3.035
+        ]
+      },
+      "loaded": {
+        "sent": 5,
+        "lost": 0,
+        "mean_ms": 4.705,
+        "max_ms": 6.835,
+        "samples_ms": [
+          3.012,
+          5.666,
+          5.531,
+          6.835,
+          2.479
+        ]
+      },
+      "retransmissions": 7,
+      "drops": 7,
+      "peak_backlog_packets": 10,
+      "samples": 18
+    },
+    {
+      "direction": "up",
+      "repetition": 1,
+      "utc": "2026-12-13T19:45:00.814821+00:00",
+      "rate_mbit": "2",
+      "consecutive_connections": 1,
+      "duration_s": 4.58,
+      "goodput_mbit_s": 1.832,
+      "idle": {
+        "sent": 3,
+        "lost": 0,
+        "mean_ms": 3.144,
+        "max_ms": 3.303,
+        "samples_ms": [
+          2.84,
+          3.29,
+          3.303
+        ]
+      },
+      "loaded": {
+        "sent": 5,
+        "lost": 0,
+        "mean_ms": 4.359,
+        "max_ms": 6.195,
+        "samples_ms": [
+          3.193,
+          4.868,
+          4.055,
+          6.195,
+          3.486
+        ]
+      },
+      "retransmissions": 12,
+      "drops": 8,
+      "peak_backlog_packets": 7,
+      "samples": 18
+    },
+    {
+      "direction": "down",
+      "repetition": 1,
+      "utc": "2026-12-13T19:45:07.932923+00:00",
+      "rate_mbit": "2",
+      "consecutive_connections": 1,
+      "duration_s": 4.53,
+      "goodput_mbit_s": 1.852,
+      "idle": {
+        "sent": 3,
+        "lost": 0,
+        "mean_ms": 3.546,
+        "max_ms": 3.889,
+        "samples_ms": [
+          3.889,
+          3.582,
+          3.168
+        ]
+      },
+      "loaded": {
+        "sent": 5,
+        "lost": 0,
+        "mean_ms": 6.44,
+        "max_ms": 9.822,
+        "samples_ms": [
+          3.675,
+          5.3,
+          7.444,
+          9.822,
+          5.96
+        ]
+      },
+      "retransmissions": 1,
+      "drops": 1,
+      "peak_backlog_packets": 6,
+      "samples": 17
+    },
+    {
+      "direction": "up",
+      "repetition": 2,
+      "utc": "2026-12-13T19:45:14.676649+00:00",
+      "rate_mbit": "2",
+      "consecutive_connections": 1,
+      "duration_s": 4.57,
+      "goodput_mbit_s": 1.836,
+      "idle": {
+        "sent": 3,
+        "lost": 0,
+        "mean_ms": 3.053,
+        "max_ms": 3.579,
+        "samples_ms": [
+          2.706,
+          2.874,
+          3.579
+        ]
+      },
+      "loaded": {
+        "sent": 5,
+        "lost": 0,
+        "mean_ms": 8.513,
+        "max_ms": 12.191,
+        "samples_ms": [
+          12.191,
+          8.758,
+          4.347,
+          9.085,
+          8.183
+        ]
+      },
+      "retransmissions": 14,
+      "drops": 5,
+      "peak_backlog_packets": 6,
+      "samples": 17
+    },
+    {
+      "direction": "down",
+      "repetition": 2,
+      "utc": "2026-12-13T19:45:21.444899+00:00",
+      "rate_mbit": "2",
+      "consecutive_connections": 1,
+      "duration_s": 4.51,
+      "goodput_mbit_s": 1.86,
+      "idle": {
+        "sent": 3,
+        "lost": 0,
+        "mean_ms": 3.016,
+        "max_ms": 3.547,
+        "samples_ms": [
+          2.241,
+          3.259,
+          3.547
+        ]
+      },
+      "loaded": {
+        "sent": 5,
+        "lost": 0,
+        "mean_ms": 6.675,
+        "max_ms": 8.074,
+        "samples_ms": [
+          6.713,
+          7.57,
+          6.88,
+          8.074,
+          4.136
+        ]
+      },
+      "retransmissions": 3,
+      "drops": 3,
+      "peak_backlog_packets": 6,
+      "samples": 17
+    },
+    {
+      "direction": "up",
+      "repetition": 2,
+      "utc": "2026-12-13T19:45:28.178084+00:00",
+      "rate_mbit": "4",
+      "consecutive_connections": 2,
+      "duration_s": 4.66,
+      "goodput_mbit_s": 3.6,
+      "idle": {
+        "sent": 3,
+        "lost": 0,
+        "mean_ms": 3.062,
+        "max_ms": 3.595,
+        "samples_ms": [
+          3.595,
+          2.83,
+          2.76
+        ]
+      },
+      "loaded": {
+        "sent": 5,
+        "lost": 0,
+        "mean_ms": 5.513,
+        "max_ms": 9.263,
+        "samples_ms": [
+          9.263,
+          4.303,
+          4.46,
+          6.455,
+          3.086
+        ]
+      },
+      "retransmissions": 9,
+      "drops": 9,
+      "peak_backlog_packets": 8,
+      "samples": 18
+    },
+    {
+      "direction": "down",
+      "repetition": 2,
+      "utc": "2026-12-13T19:45:35.381352+00:00",
+      "rate_mbit": "4",
+      "consecutive_connections": 2,
+      "duration_s": 4.61,
+      "goodput_mbit_s": 3.639,
+      "idle": {
+        "sent": 3,
+        "lost": 0,
+        "mean_ms": 2.933,
+        "max_ms": 3.174,
+        "samples_ms": [
+          3.174,
+          2.797,
+          2.827
+        ]
+      },
+      "loaded": {
+        "sent": 5,
+        "lost": 0,
+        "mean_ms": 4.657,
+        "max_ms": 5.937,
+        "samples_ms": [
+          3.327,
+          5.484,
+          5.937,
+          3.367,
+          5.171
+        ]
+      },
+      "retransmissions": 7,
+      "drops": 7,
+      "peak_backlog_packets": 6,
+      "samples": 18
+    },
+    {
+      "direction": "up",
+      "repetition": 2,
+      "utc": "2026-12-13T19:45:42.506912+00:00",
+      "rate_mbit": "none",
+      "consecutive_connections": 16,
+      "duration_s": 4.0,
+      "goodput_mbit_s": 33.554,
+      "idle": {
+        "sent": 3,
+        "lost": 0,
+        "mean_ms": 3.074,
+        "max_ms": 3.243,
+        "samples_ms": [
+          3.048,
+          3.243,
+          2.932
+        ]
+      },
+      "loaded": {
+        "sent": 4,
+        "lost": 0,
+        "mean_ms": 4.998,
+        "max_ms": 11.198,
+        "samples_ms": [
+          4.073,
+          11.198,
+          2.909,
+          1.81
+        ]
+      },
+      "retransmissions": 0,
+      "drops": 0,
+      "peak_backlog_packets": 0,
+      "samples": 16
+    },
+    {
+      "direction": "down",
+      "repetition": 2,
+      "utc": "2026-12-13T19:45:48.925107+00:00",
+      "rate_mbit": "none",
+      "consecutive_connections": 18,
+      "duration_s": 4.18,
+      "goodput_mbit_s": 36.123,
+      "idle": {
+        "sent": 3,
+        "lost": 0,
+        "mean_ms": 3.885,
+        "max_ms": 4.138,
+        "samples_ms": [
+          3.562,
+          3.955,
+          4.138
+        ]
+      },
+      "loaded": {
+        "sent": 5,
+        "lost": 0,
+        "mean_ms": 5.93,
+        "max_ms": 12.121,
+        "samples_ms": [
+          3.776,
+          7.887,
+          3.306,
+          2.559,
+          12.121
+        ]
+      },
+      "retransmissions": 0,
+      "drops": 0,
+      "peak_backlog_packets": 0,
+      "samples": 16
+    }
+  ],
+  "evidence": {
+    "reports/cake-left-1797191042360510200.log": "2a3951ef2df27e90b2c3813ab89b22fbe1bcd02fd979f69eb76f1cbac713fc75",
+    "reports/cake-1797191041610258600-left.pcap": "d455dc71e6bd7fd9f441436acdf2f8ea73e3cca5fbe0a640b2edf0ac8a1f33c9",
+    "reports/cake-right-1797191042430511600.log": "2628b73f95b4adc59db363b356644b1172eb52c8add52d750fa5d05e34f99ec6",
+    "reports/cake-1797191041610258600-right.pcap": "edf9b300018a6a29771d60f83b713a9e5b7a5b07bed00e9749769bf4357b5463"
+  }
+}

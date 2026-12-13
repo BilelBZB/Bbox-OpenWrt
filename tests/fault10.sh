@@ -65,7 +65,12 @@ lib=/usr/lib/ucode/mana_rust.so
 mv "$lib" "$lib.fixture"
 $service start
 check missing ucode
-$service stop
+# Only a disposable RAM guest. Keep the intact file and verify no native attempt.
+printf 'invalid ELF' > "$lib"
+$service rearm
+check corrupt ucode
+test "$(cat /var/run/mana-events-attempt)" = 0
+mv "$lib" "$lib.invalid"
 mv "$lib.fixture" "$lib"
 $service rearm
 check final rust

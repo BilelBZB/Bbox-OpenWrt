@@ -39,8 +39,8 @@ def common():
     assert set(d['modes'])=={'ucode','rust'}
     fault=load('docs/fault10.json')
     assert fault['states']==[[n,v] for n,v in zip(
-        'default crash-first crash-second crash-third restored explicit bad-schema ambiguous missing final'.split(),
-        'rust rust ucode ucode rust ucode ucode ucode ucode rust'.split())]
+        'default crash-first crash-second crash-third restored explicit bad-schema ambiguous missing corrupt final'.split(),
+        'rust rust ucode ucode rust ucode ucode ucode ucode ucode rust'.split())]
     stress=load('docs/stress10.json')
     assert len(stress['rows'])==64 and all(r['received']==1010 and r['critical']==len(r['latency_us'])==10 and r['pending']==0 for r in stress['rows'])
     assert max(stress['peak'])<4096 and stress['rss'][-1]<=stress['rss'][0]+256
@@ -64,6 +64,11 @@ def common():
 def main():
     if not __debug__:raise ValueError('enable assertions')
     local='--read' not in sys.argv
+    previous=load('docs/rc1/r10.json')
+    assert previous['verdict']=='candidate-only' and not previous['gates'][1]['rpc']
+    for i in range(2):
+        history=load(f'docs/rc1/series10-{i}.json')
+        assert evaluate(history['rows'],i)==history
     gates=series(local)
     verdict='qualified-qemu' if all(all(g.values()) for g in gates) else 'candidate-only'
     if not local:
@@ -108,9 +113,10 @@ def main():
         if p not in [ram,apk]:assert sha(p)==ref['components'][p.name]['sha256']
     files=['sources.lock','docs/rust-dist.json','docs/rootfs-licenses.json','docs/r9.json','docs/r7.json','docs/control8.json','packages/mana-events-rust/Cargo.lock']
     for f in files:assert P(f).read_bytes()==subprocess.check_output(['git','show',BASE+':'+f]),f
+    files+=['docs/interrupted10.json','docs/rc1/r10.json','docs/rc1/series10-0.json','docs/rc1/series10-1.json']
     files+=['docs/'+n+'.json' for n in ('elf10','diff10','adapter10','fault10','stress10','clean10','series10-0','series10-1','pathbench10','transit10','cake10','observer-ab-r10','security10','trust-r7')]
     files+=['docs/gates-r10.md']+subprocess.check_output(['git','ls-files','--','packages','tools','tests','profiles/lab']).decode().splitlines()
-    dump('r10',dict(base=BASE,default='rust',fallback='ucode',hardware_tested=False,flash_allowed=False,verdict=verdict,
+    dump('r10',dict(previous_candidate='docs/rc1/r10.json',base=BASE,default='rust',fallback='ucode',hardware_tested=False,flash_allowed=False,verdict=verdict,
         environment='OpenWrt 25.12.6 x86/64, TCG 1 vCPU and 384 MiB per guest',
         gates=gates,checks=checks,r3_coverage=coverage,previous_failures=failed,builds=sorted(builds),
         limits=dict(bbox='BLOCKED',qosify='SKIPPED',hardware_offload='SKIPPED',local_signature='unsigned'),

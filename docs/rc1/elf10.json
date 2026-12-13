@@ -1,0 +1,33 @@
+{
+  "imports": [
+    "_ucv_string_get",
+    "abort",
+    "bcmp",
+    "memcpy",
+    "uc_vm_stack_peek",
+    "ucv_array_new",
+    "ucv_array_push",
+    "ucv_cfunction_new",
+    "ucv_int64_get",
+    "ucv_int64_new",
+    "ucv_object_add",
+    "ucv_object_get",
+    "ucv_object_length",
+    "ucv_object_new",
+    "ucv_string_length",
+    "ucv_string_new_length",
+    "ucv_type"
+  ],
+  "exports": [
+    "uc_module_entry"
+  ],
+  "needed": [],
+  "bind_now": true,
+  "relro": true,
+  "non_executable_stack": true,
+  "wx": false,
+  "bytes": 10896,
+  "sha256": "fd1dae705b64147f5a8b4f8809899fb927153e0b7c6341cb5e9210e41bfc0f69",
+  "libucode_sha256": "d20aa7d509e525df26e5354735a51ab038ce1f8e91d993424accf823db587b1f",
+  "reproduced": true
+}

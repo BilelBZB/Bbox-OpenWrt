@@ -4,7 +4,8 @@ def payload():
     checks=[]
     for n in names:
         rev=edition if edition in ('r8','r9','r10') and n=='mana-events' else release
-        f=pkg/(n+'-0.1.0-'+rev+'.apk')
+        version='0.1.1' if rev=='r10' else '0.1.0'
+        f=pkg/(n+'-'+version+'-'+rev+'.apk')
         extra['mana/'+f.name]=b=f.read_bytes()
         checks.append(digest(b)+'  '+f.name)
     extra['mana/checks']=('\n'.join(checks)+'\n').encode()

@@ -17,10 +17,12 @@ def main():
         assert sha(path)==meta['sha256']
         objects['lab/'+path.relative_to(ram.parent.parent).as_posix().removeprefix('lab/')]=path.read_bytes()
         if path.suffix=='.apk':
-            name,rev=path.stem.rsplit('-0.1.0-',1)
-            sbom.append(dict(name=name,version='0.1.0-'+rev,license='GPL-2.0-only',arch='x86_64',**meta))
+            name,version,rev=path.stem.rsplit('-',2)
+            sbom.append(dict(name=name,version=version+'-'+rev,license='GPL-2.0-only',arch='x86_64',**meta))
     assert len(objects)==6 and len(sbom)==140
     assert objects['lab/'+ram.name]==copies['rust'].read_bytes()
+    objects['recovery/ucode.cpio.gz']=copies['ucode'].read_bytes()
+    assert digest(objects['recovery/ucode.cpio.gz'])==load('docs/clean10.json')['modes']['ucode']['sha256']
     print('PASS R10 rust image',sha(ram),'inventory',len(sbom))
     if '--check' in sys.argv:return
     if git('status','--porcelain'):raise RuntimeError('commit qualification first')

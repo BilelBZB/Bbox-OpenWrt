@@ -13,6 +13,6 @@ def main():
     finally:v.close()
     print(s[-650:])
     rows=re.findall(r'^PASS (\S+) (rust|ucode)$',s,re.M)
-    assert 'FAULT_RC=0' in s and 'PASS_FAULT10' in s and len(rows)==10
+    assert 'FAULT_RC=0' in s and 'PASS_FAULT10' in s and len(rows)==11
     P('docs/fault10.json').write_text(json.dumps(dict(command='python tools/fault10.py',apk=digest(apk.read_bytes()),states=rows,log=digest(P(v.log.name).read_bytes())),indent=2)+'\n',newline='\n')
 if __name__=='__main__':main()
