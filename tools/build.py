@@ -28,10 +28,10 @@ def batch(script,extra,label):
     finally: v.close()
 
 names={'mana-diagnostics':'ucode jsonfilter','mana-network':'uci rpcd dnsmasq firewall4','luci-app-mana-network':'luci-base mana-network'}
-if release=='r6':
+if release in ('r6','r7'):
     names['mana-events']='ucode ucode-mod-ubus ucode-mod-uloop'
 def build(selected=None,revision=release):
-    if revision not in ("r4","r6"):raise ValueError(revision)
+    if revision not in ("r4","r6","r7"):raise ValueError(revision)
     dest=P("artifacts",edition if revision==release else revision,"packages")
     dest.mkdir(exist_ok=True,parents=True)
     targets=names if not selected else {name:names[name] for name in selected}

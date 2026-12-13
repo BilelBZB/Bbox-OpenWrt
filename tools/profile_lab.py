@@ -6,8 +6,8 @@ def summary(x):
     y=sorted(x)
     return dict(n=len(x),median=statistics.median(x),p95=y[math.ceil(.95*len(y))-1],p99=y[math.ceil(.99*len(y))-1],variance=statistics.pvariance(x))
 def measure(stage):
-    if stage not in ['r3','r4','r6']:raise ValueError(stage)
-    if stage in ['r3','r6']:
+    if stage not in ['r3','r4','r6','r7']:raise ValueError(stage)
+    if stage in ['r3','r6','r7']:
         from recipe import payload as source
     else:
         from adaptive import extended as source

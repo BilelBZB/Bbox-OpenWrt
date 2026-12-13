@@ -27,7 +27,7 @@ done
 logread | grep -E 'dnsmasq|ujail|netifd' | tail -20
 echo LAB_FAILED
 """
-    if release=='r6':
+    if release in ('r6','r7'):
         # Read-only observer is opt-in. The main data path is independent of it.
         extra['etc/rc.d/S11mana-install']+=b'if test -f /etc/mana-observe; then /etc/init.d/mana-events start; fi\n'
     return extra

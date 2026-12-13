@@ -25,13 +25,38 @@ reply() {
     json_init
     json_add_boolean ok "$1"
     json_add_string message "$2"
-    json_add_string transaction "$(cat "$state/phase" 2>/dev/null || echo UNKNOWN)"
+    read -r phase_value 2>/dev/null < "$state/phase" || phase_value=UNKNOWN
+    json_add_string transaction "$phase_value"
     json_add_boolean pending "$active"
     json_add_int remaining "$left"
-    json_add_int free_kb "$(awk '/^MemAvailable:/{print $2}' /proc/meminfo)"
-    for k in profile dhcp dns; do
-        json_add_string "$k" "$(uci -q get mana.main.$k)"
-    done
+    available=0
+    while read -r key value units; do
+        if [ "$key" = MemAvailable: ]; then available=$value; break; fi
+    done < /proc/meminfo
+    json_add_int free_kb "$available"
+    # One UCI process under the existing lock. Never evaluate config as shell.
+    values=$(uci -q batch <<'UCI'
+get mana.main.profile
+get mana.main.dhcp
+get mana.main.dns
+UCI
+)
+    {
+        IFS= read -r current_profile
+        IFS= read -r current_dhcp
+        IFS= read -r current_dns
+        IFS= read -r overflow || overflow=
+    } <<VALUES
+$values
+VALUES
+    if [ -n "$overflow" ] || ! tuple_ok "$current_profile" "$current_dns" "$current_dhcp"; then
+        json_add_boolean ok 0
+        json_add_string error E_CONFIG
+        set -- 0
+    fi
+    json_add_string profile "$current_profile"
+    json_add_string dhcp "$current_dhcp"
+    json_add_string dns "$current_dns"
     json_dump
     exit $((1 - $1))
 }
@@ -39,7 +64,7 @@ fail() { reply 0 "$1"; }
 success() { reply 1 "$1"; }
 
 target() {
-    [ "$(cat /etc/mana-lab 2>/dev/null)" = x86-64 ] &&
+    read -r lab 2>/dev/null < /etc/mana-lab && [ "$lab" = x86-64 ] &&
         [ "$(uname -m)" = x86_64 ] && [ -d /sys/class/net ]
 }
 validate() {
@@ -148,9 +173,9 @@ rollback() {
     logger -t mana-network "Retour à la sauvegarde"
 }
 
-target || fail "Cette commande exige le banc x86 isolé."
-mkdir -p "$state" || exit 1
 . /usr/share/mana/journal.sh
+target || fail "Cette commande exige le banc x86 isolé."
+[ -d "$state" ] || mkdir -p "$state" || exit 1
 if [ "$1" = watch ]; then
     echo "$$" > /var/run/mana-network.pid
     while :; do

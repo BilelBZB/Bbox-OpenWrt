@@ -1,7 +1,7 @@
 # R3: two independently checksummed records on a dedicated virtual disk.
 # No pending UCI content or credentials are serialized. Caller holds flock.
 disk=/dev/vda
-bootid=$(cat /proc/sys/kernel/random/boot_id)
+read -r bootid < /proc/sys/kernel/random/boot_id || exit 1
 durable() { [ -f /etc/mana-persistent ]; }
 medium() {
     durable && [ -b "$disk" ] &&
